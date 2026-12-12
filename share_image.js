@@ -244,8 +244,8 @@ const HVImage = (function () {
         ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = th.text;
         ctx.font = font(BOLD, compact ? 60 : 64);
-        ctx.fillText('HyperValues', x, y + (compact ? 50 : 54));
-        const titleW = ctx.measureText('HyperValues').width;
+        ctx.fillText('GigaValues', x, y + (compact ? 50 : 54));
+        const titleW = ctx.measureText('GigaValues').width;
         ctx.fillStyle = th.dim;
         ctx.font = font(REGULAR, 28);
         ctx.fillText(version, x + titleW + 14, y + (compact ? 50 : 54));
@@ -544,7 +544,7 @@ const HVImage = (function () {
         items.forEach((item, i) => {
             const img = document.createElement('img');
             img.src = urls[i];
-            img.alt = 'Your HyperValues result';
+            img.alt = 'Your GigaValues result';
             img.style.cssText = 'display: block; max-width: 100%; margin: 12px auto; border-radius: 10px; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto;';
             box.appendChild(img);
         });

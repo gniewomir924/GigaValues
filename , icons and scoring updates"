@@ -1,0 +1,14 @@
+ data.js                                 |  86 [32m+++++++++++++++++++++++++++++++[m[31m--------------------------[m
+ icons/authority/liquid_democracy.svg    |  17 [32m++++++++++++[m
+ icons/authority/sortition.svg           |  22 [32m+++++++++++++++[m
+ icons/culture/secularism.svg            |   9 [32m++++++[m
+ icons/philosophy/post_structuralism.svg |  16 [32m+++++++++++[m
+ ideology_scores.json                    |  78 [32m+++++++++++++++++++++++++++[m[31m-------------------------[m
+ questions_tree.json                     |   7 [32m+++++[m
+ results.html                            |   8 [32m+++[m[31m---[m
+ scoring.js                              |  41 [32m+++++++++++++++++++++++[m[31m----[m
+ share_image.js                          |   4 [32m+[m[31m--[m
+ tools/add_gay_techno_fascism.js         | 104 [32m+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ tools/add_post_structuralism.js         | 168 [32m+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ tools/fix_match_scoring.js              | 144 [32m+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ 13 files changed, 616 insertions(+), 88 deletions(-)

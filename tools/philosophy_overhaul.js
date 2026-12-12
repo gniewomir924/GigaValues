@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Overhaul the Philosophy category of Hypervalues.
+ * Overhaul the Philosophy category of GigaValues.
  * Run from the project root:  node tools/philosophy_overhaul.js
  *
  * What it does

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Add a Philosophy category to Hypervalues.
+ * Add a Philosophy category to GigaValues.
  * Run from the project root: node tools/add_philosophy.js
  *
  * The script backs up all files before writing. It preserves existing scores

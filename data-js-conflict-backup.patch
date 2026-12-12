@@ -1,0 +1,14 @@
+diff --cc data.js
+index 5f98db0,d019f24..0000000
+--- a/data.js
++++ b/data.js
+@@@ -2196,8 -2194,7 +2196,7 @@@ const iconSources = 
+      "stakeholder_capitalism": "ai",
+      "paternalistic_capitalism": "https://wiki.polcompball.co.uk/Paternalistic_Conservatism",
+      "social_solidarity_economy": "https://www.itcilo.org/courses/mooc-social-and-solidarity-economy",
+ -    "islamic_economics": "https://en.wikipedia.org/wiki/Symbols_of_Islam",
+ +    "islamic_economics": "ai",
+-     "producerism": "ai",
+      "ordnungspolitik": "https://wiki.polcompball.co.uk/Ordo-Liberalism",
+      "residualism": "https://wiki.polcompball.co.uk/Welfarism",
+      "basic_income_capitalism": "https://wiki.polcompball.co.uk/Social_Libertarianism",

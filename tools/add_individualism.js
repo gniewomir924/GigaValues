@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Add the value "Individualism" to the Nation category of Hypervalues.
+ * Add the value "Individualism" to the Nation category of GigaValues.
  * Run from the project root:  node tools/add_individualism.js
  *
  * What it does

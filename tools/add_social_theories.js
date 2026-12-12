@@ -12,7 +12,7 @@ const files = {
 };
 
 // Scores are based on the descriptions of the ideologies
-// in the current HyperValues ideology database.
+// in the current GigaValues ideology database.
 const scoreChanges = {
     "Social Darwinism": {
         "National-Socialism": 0.65,

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Rework the Philosophy category of Hypervalues.
+ * Rework the Philosophy category of GigaValues.
  * Run from the project root:  node tools/rework_philosophy.js
  *
  * What it does
