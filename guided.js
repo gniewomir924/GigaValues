@@ -1,6 +1,6 @@
 // Guided Path: the classic NeoValues flow. One question tree per category, in order; each tree ends on one
-// value, which is saved as a full match (+1). After the last category you land on results.html, where you can
-// still add values or change how much each one matches you (same answers as Multi Choice).
+// value, which is saved as a full match (+1). After the last category you land on guided_results.html (the classic result
+// layout); "Refine in Multi Choice" there opens results.html with the same answers.
 const answers = {};
 let tree = {};
 let order = [];
@@ -75,7 +75,7 @@ function selectOption(nextId) {
   } else {
     HV.saveAnswers(answers);
     try { localStorage.setItem('hvResultMode', 'guided'); } catch (e) { /* no storage */ }
-    window.location.href = 'results.html';
+    window.location.href = 'guided_results.html';
   }
 }
 
