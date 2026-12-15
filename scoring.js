@@ -9,7 +9,7 @@
 // For an ideology j:
 //   - a value j has a stance on: your answer is that stance plus noise (normal, width tau);
 //   - a value j has no stance on: you added something it never mentions, which is less likely (probability
-//     epsilon_eff = epsilon ^ (m0 / max(m, m0)), where m is how many values you answered and m0 = 20: with 20
+//     epsilon_eff = epsilon ^ (m0 / max(m, m0)), where m is how many values you answered and m0 = 10: with 10
 //     answers or fewer it is epsilon itself, with more answers the penalty per value gets softer, so a long answer
 //     set is not punished again and again for the values an ideology does not list). The stances in data.js are
 //     not complete, so for every value j does not list the page works out how likely j is to support or oppose it,
@@ -21,9 +21,8 @@
 // tau and epsilon (BAYES below) instead of picking one. The ideologies are ranked by that average likelihood,
 // from the best to the worst. Adding an ideology or a value to data.js is enough: the guesses are worked out from
 // the definitions and the table every time the page loads, so there is nothing to train.
-// The number shown is each ideology's match (see matchPercent): how well your answers agree with its own stances, 0 to 100%.
-// It does not depend on how many other ideologies fit, so it stays meaningful whether you answered a few values or many.
-// The ranking itself is still by likelihood; `probability` (the likelihood divided by the sum over all ideologies) is kept.
+// The number shown is each ideology's probability: its likelihood divided by the sum over all ideologies, with equal chances
+// to start with. It is relative to the other ideologies: answers that fit none of them still give the best one a share.
 // Ties go to the ideology with more values you picked that it holds, then with more values listed, then to the
 // order in data.js. closestIdeologies keeps only ideologies that hold at least one value you picked.
 
@@ -218,7 +217,7 @@ const HV = (function () {
     // combinations of tau and epsilon. epsilonKnee (m0): up to that many answers epsilon is used as it is; with m
     // answers it becomes epsilon ^ (m0 / max(m, m0)), so a long answer set is not punished again for every value
     // an ideology does not list. The numbers come from simulated answers, not from real people.
-    const BAYES = { taus: [0.15, 0.3, 0.6, 0.9], epsilons: [0.01, 0.05], guessScale: 0.1, guessWidth: 0.6, epsilonKnee: 20 };
+    const BAYES = { taus: [0.15, 0.3, 0.6, 0.9], epsilons: [0.01, 0.05], guessScale: 0.25, guessWidth: 0.6, epsilonKnee: 10 };
 
 
     // ---------------------------------------------------------------------------------------------
@@ -232,7 +231,7 @@ const HV = (function () {
     //     and the other way round for a value j opposes.
     // Both are divided by their total weight plus a prior (kappa, beta) and scaled by POOL.scale, so little evidence
     // gives a small chance. The numbers come from simulated answers, not from real people.
-    const POOL = { neighbors: 15, kappa: 3, beta: 3, scale: 4, shrink: 1 };
+    const POOL = { neighbors: 15, kappa: 12, beta: 12, scale: 3, shrink: 1 };
     const STOP_WORDS = new Set('a about above across after afterwards again against all almost alone along already also although always am among amongst amoungst amount an and another any anyhow anyone anything anyway anywhere are around as at back be became because become becomes becoming been before beforehand behind being below beside besides between beyond bill both bottom but by call can cannot cant co con could couldnt cry de describe detail do done down due during each eg eight either eleven else elsewhere empty enough etc even ever every everyone everything everywhere except few fifteen fifty fill find fire first five for former formerly forty found four from front full further get give go had has hasnt have he hence her here hereafter hereby herein hereupon hers herself him himself his how however hundred i ie if in inc indeed interest into is it its itself keep last latter latterly least less ltd made many may me meanwhile might mill mine more moreover most mostly move much must my myself name namely neither never nevertheless next nine no nobody none noone nor not nothing now nowhere of off often on once one only onto or other others otherwise our ours ourselves out over own part per perhaps please put rather re same see seem seemed seeming seems serious several she should show side since sincere six sixty so some somehow someone something sometime sometimes somewhere still such system take ten than that the their them themselves then thence there thereafter thereby therefore therein thereupon these they thick thin third this those though three through throughout thru thus to together too top toward towards twelve twenty two un under until up upon us very via was we well were what whatever when whence whenever where whereafter whereas whereby wherein whereupon wherever whether which while whither who whoever whole whom whose why will with within without would yet you your yours yourself yourselves'.split(' '));
 
     // The words of a text: lower case, without stop words, then single words and pairs of neighbouring words
@@ -379,30 +378,8 @@ const HV = (function () {
         return { labels, values, valueIndex, N, V, stance, listed, plus, minus, typicalPlus, typicalMinus, guessing, logFactorial };
     })();
 
-    // How well your answers agree with one ideology's own stances, 0 to 1. Over the values you answered that the ideology
-    // lists: 1 - |your answer - its stance| / 2, averaged and weighted by how strongly you answered (|answer|). That is then
-    // discounted by how much of what you answered the ideology says nothing about: times (0.5 + 0.5 * the share of your
-    // weighted answers that it lists). 0 if it lists none of them. A neutral answer (0) is not counted.
-    function matchPercent(answers, label) {
-        const stances = stancesOf[label] || {};
-        let weighted = 0, listedWeight = 0, allWeight = 0;
-        Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
-            const x = Math.max(-1, Math.min(1, Number(item.agree)));
-            if (!Number.isFinite(x) || x === 0) return;
-            const weight = Math.abs(x);
-            allWeight += weight;
-            const stance = stances[item.value];
-            if (stance === undefined) return;
-            listedWeight += weight;
-            weighted += weight * (1 - Math.abs(x - stance) / 2);
-        }));
-        if (!allWeight || !listedWeight) return 0;
-        return (weighted / listedWeight) * (0.5 + 0.5 * listedWeight / allWeight);
-    }
-
     // Every ideology, best first. rankScore: ln of the average likelihood; probability: its share among all
-    // ideologies (equal chances to start with), 0 to 1; match: the number shown (see matchPercent), never higher
-    // than the ideology above it, so the list reads in order
+    // ideologies (equal chances to start with), 0 to 1
     function rankIdeologies(answers) {
         const given = [];
         Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
@@ -463,7 +440,7 @@ const HV = (function () {
 
         const best = Math.max.apply(null, rank.map(item => item.rankScore));
         const total = rank.reduce((sum, item) => sum + Math.exp(item.rankScore - best), 0);
-        const ranked = rank
+        return rank
             .map(item => Object.assign(countsOf(answers, item.label), {
                 key: item.label,
                 label: item.label,
@@ -471,12 +448,6 @@ const HV = (function () {
                 probability: Math.exp(item.rankScore - best) / total
             }))
             .sort(compareItems);
-        let ceiling = 1;
-        ranked.forEach(item => {
-            ceiling = Math.min(ceiling, matchPercent(answers, item.label));
-            item.match = ceiling;
-        });
-        return ranked;
     }
 
     // The values an ideology does not list that it is most likely to hold, from the guesses:
