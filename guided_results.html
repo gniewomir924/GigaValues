@@ -90,7 +90,8 @@
             });
 
             // main label = best match, secondary label = next closest match (same scoring as Multi Choice)
-            const ranked = HV.closestIdeologies(answers, null, 2);
+            // classic scoring: an ideology is scored by how many of your single values it holds, shown as (matched/total)
+            const ranked = HV.guidedRank(answers).slice(0, 2);
             const best = ranked[0];
             const labelDiv = document.getElementById('label');
             labelDiv.className = 'label-bubble';
@@ -99,12 +100,12 @@
                 const link = document.createElement('a');
                 link.href = `description.html?id=${encodeURIComponent(best.label)}&type=ideology`;
                 link.style.cssText = 'color: inherit; text-decoration: none; display: block;';
-                link.title = `Probability ${HV.percent(best.probability)}`;
+                link.title = `${best.matched} of your ${best.total} values match this ideology`;
                 const nameSpan = document.createElement('span');
                 setName(nameSpan, best.label);
                 const score = document.createElement('span');
                 score.className = 'label-score';
-                score.textContent = `(${HV.percent(best.probability)})`;
+                score.textContent = `(${best.matched}/${best.total})`;
                 link.append(nameSpan, ' ', score);
                 labelDiv.appendChild(link);
             } else {
@@ -123,12 +124,12 @@
                 const link = document.createElement('a');
                 link.href = `description.html?id=${encodeURIComponent(next.label)}&type=ideology`;
                 link.style.cssText = 'color: inherit; text-decoration: none; display: block;';
-                link.title = `Probability ${HV.percent(next.probability)}`;
+                link.title = `${next.matched} of your ${next.total} values match this ideology`;
                 const nameSpan = document.createElement('span');
                 setName(nameSpan, next.label);
                 const score = document.createElement('span');
                 score.className = 'label-score';
-                score.textContent = `(${HV.percent(next.probability)})`;
+                score.textContent = `(${next.matched}/${next.total})`;
                 link.append('Next closest: ', nameSpan, ' ', score);
                 second.appendChild(link);
             }

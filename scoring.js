@@ -445,9 +445,63 @@ const HV = (function () {
                 key: item.label,
                 label: item.label,
                 rankScore: item.rankScore,
-                probability: Math.exp(item.rankScore - best) / total
+                probability: Math.exp(item.rankScore - best) / total,
+                match: matchOf(answers, item.label)
             }))
             .sort(compareItems);
+    }
+
+    // Match: how well one ideology fits your answers, 0 to 1. For every value you answered, your agreement is
+    // compared with the ideology's stance (its guessed stance, halved, when it does not list the value), and the
+    // comparisons are averaged, weighting strong answers more. Opposing what it holds counts against it, so it
+    // reads like "how much of you does this ideology cover" and is not spread over hundreds of ideologies
+    // the way the probability is.
+    function matchOf(answers, label) {
+        const stances = stancesOf[label] || {};
+        const j = model.labels.indexOf(label);
+        let sum = 0, weight = 0;
+        Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
+            const a = Number(item.agree);
+            const i = model.values.indexOf(item.value);
+            if (!Number.isFinite(a) || i < 0) return;
+            let s = stances[item.value];
+            if (s === undefined) s = j >= 0 ? 0.5 * (model.plus[j][i] - model.minus[j][i]) : 0;
+            const w = Math.max(Math.abs(a), 0.15);
+            sum += w * a * s;
+            weight += w;
+        }));
+        // an ideology never holds every value at 1.0, so the raw average is lifted a little: 0.6 reads as about 0.74
+        const fit = weight > 0 ? Math.max(0, Math.min(1, sum / weight)) : 0;
+        return 1 - Math.pow(1 - fit, 1.5);
+    }
+    function matchPercent(item) {
+        const value = Math.max(0, Math.min(1, Number(item && item.match !== undefined ? item.match : item) || 0)) * 100;
+        return Math.round(value) + '%';
+    }
+
+    // Guided Path (the classic way): one value per category, and every ideology is scored by how many of those
+    // single values it holds. matched = values it supports (stance 0.4 or more), clash = values it opposes
+    // (stance -0.4 or less). Best first: matches minus clashes (strength counts), then the probability.
+    function guidedRank(answers) {
+        const chosen = [];
+        Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
+            if (categoryOf[item.value] && Number(item.agree) > 0) chosen.push(item.value);
+        }));
+        const probability = {};
+        rankIdeologies(answers).forEach(r => { probability[r.label] = r.probability; });
+        return model.labels.map(label => {
+            const stances = stancesOf[label] || {};
+            let matched = 0, clash = 0, score = 0;
+            chosen.forEach(v => {
+                const s = stances[v];
+                if (s === undefined) return;
+                score += s;
+                if (s >= 0.4) matched++; else if (s <= -0.4) clash++;
+            });
+            return { label, matched, clash, total: chosen.length, score, probability: probability[label] || 0 };
+        })
+            .filter(item => item.matched > 0)
+            .sort((x, y) => (y.score - x.score) || (y.matched - x.matched) || (y.probability - x.probability));
     }
 
     // The values an ideology does not list that it is most likely to hold, from the guesses:
@@ -465,13 +519,16 @@ const HV = (function () {
 
     // The best ideologies other than excludeLabel; each must have at least one of your values
     function closestIdeologies(answers, excludeLabel, count) {
+        let ceiling = 1;
         return rankIdeologies(answers)
-            .filter(item => item.label !== excludeLabel && item.identicalCount > 0)
+            .filter(item => item.identicalCount > 0)
+            .map(item => { ceiling = item.match = Math.min(ceiling, item.match); return item; })   // the list is ordered by likelihood, so no ideology shows a higher match than one above it
+            .filter(item => item.label !== excludeLabel)
             .slice(0, count);
     }
 
     return {
-        categoryOf, loadAnswers, saveAnswers, primaryOf, signed, percent, stancesByCategory, valueOrder, nameOf, CLOSEST_COUNT, rankIdeologies, closestIdeologies,
+        categoryOf, loadAnswers, saveAnswers, primaryOf, signed, percent, stancesByCategory, valueOrder, nameOf, CLOSEST_COUNT, rankIdeologies, closestIdeologies, matchOf, matchPercent, guidedRank,
         guessedValues, valueScore, ringColor
     };
 })();
