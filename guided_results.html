@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HyperValues</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="neon.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="theme.js"></script>
     <script src="linebreak.js"></script>
@@ -36,7 +35,17 @@
                 <div id="secondary-label"></div>
                 <p class="intro-text results-instruction">Click on any icon or label to view its description and original source.</p>
 
+                <div id="hv-charts" style="width:100%"></div>
+
                 <div id="buttons" style="margin-top: 30px;">
+                    <div id="download-row" class="download-row">
+                        <button id="download-button">Download image</button>
+                        <select id="image-scale" aria-label="Image size" title="Image size">
+                            <option value="1">1x</option>
+                            <option value="2">2x</option>
+                            <option value="3">3x</option>
+                        </select>
+                    </div>
                     <button onclick="location.href='results.html'">Refine in Multi Choice</button>
                     <button onclick="location.href='Instruction.html?mode=guided'">Retake</button>
                     <button onclick="location.href='index.html'">Back to menu</button>
@@ -47,6 +56,8 @@
 
     <script src="data.js"></script>
     <script src="scoring.js"></script>
+    <script src="share_image.js"></script>
+    <script src="charts.js"></script>
     <script>
         const answers = HV.loadAnswers();
 
@@ -127,7 +138,26 @@
             location.replace('Instruction.html?mode=guided');   // nothing to show yet
         } else {
             renderResults();
+            if (typeof HVCharts !== "undefined") HVCharts.update(answers);
         }
+
+        document.getElementById('download-button').onclick = async () => {
+            const button = document.getElementById('download-button');
+            const label = button.textContent;
+            const wanted = Number(document.getElementById('image-scale').value) || 1;
+            button.disabled = true;
+            button.textContent = 'Preparing...';
+            try {
+                const used = await HVImage.download(answers, wanted);
+                if (Object.keys(used).some(kind => used[kind] < wanted)) {
+                    alert(`This browser cannot make every picture ${wanted}x bigger.`);
+                }
+            } catch (e) {
+                alert('The image could not be created in this browser.');
+            }
+            button.textContent = label;
+            button.disabled = false;
+        };
     </script>
 </body>
 </html>
