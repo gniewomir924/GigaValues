@@ -2061,10 +2061,6 @@
         {
           "text": "Existence has no inherent meaning, predetermined purpose or objectively established value",
           "next": "nihilism"
-        },
-        {
-          "text": "The universe offers no guaranteed meaning, yet humans continue searching for it; accept this tension and keep living without pretending it has a final answer",
-          "next": "absurdism"
         }
       ]
     },
@@ -2145,9 +2141,6 @@
     },
     {
       "id": "post_structuralism"
-    },
-    {
-      "id": "absurdism"
     }
   ]
 }
