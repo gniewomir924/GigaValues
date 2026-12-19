@@ -117,15 +117,26 @@
             second.style.display = 'none';
             if (next) {
                 let color = (labelColors[next.label] || '#7a7a7a').slice(0, 7);
-                {   // dark colours are lightened so the pill can be read on the dark background
-                    let [r, g, b] = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16) || 0);
-                    for (let i = 0; i < 30 && (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.6; i++) { r += (255 - r) * 0.14; g += (255 - g) * 0.14; b += (255 - b) * 0.14; }
-                    color = `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
+                {   // dark colours keep their hue but get brighter, so the pill can be read on the dark background
+                    let [r, g, b] = [1, 3, 5].map(i => (parseInt(color.slice(i, i + 2), 16) || 0) / 255);
+                    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+                    const l = (max + min) / 2;
+                    if (l < 0.55) {
+                        let hue = 0, sat = 0;
+                        if (max !== min) {
+                            const d = max - min;
+                            sat = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                            hue = (max === r ? (g - b) / d + (g < b ? 6 : 0) : (max === g ? (b - r) / d + 2 : (r - g) / d + 4)) * 60;
+                        }
+                        color = `hsl(${Math.round(hue)}, ${Math.round(Math.min(100, Math.max(sat, 0.45) * 100 + 15))}%, 66%)`;
+                    }
                 }
                 second.className = 'label-bubble';
                 second.style.display = 'inline-block';
                 second.style.borderColor = color;
                 second.style.color = color;
+                second.style.boxShadow = `0 0 18px ${color}`;
+                second.style.textShadow = `0 0 10px ${color}`;
                 const link = document.createElement('a');
                 link.href = `description.html?id=${encodeURIComponent(next.label)}&type=ideology`;
                 link.style.cssText = 'color: inherit; text-decoration: none; display: block;';

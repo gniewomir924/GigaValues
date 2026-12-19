@@ -428,13 +428,20 @@ const HVImage = (function () {
         } catch (e) { console.error(e); }
     }
 
-    // Dark ideology colours vanish on the dark background: lighten them until they can be read
+    // Dark ideology colours vanish on the dark background: keep the hue, raise the lightness (and a little of the
+    // saturation) until it reads, e.g. near-black purple becomes a bright purple, not grey
     function visibleOnDark(hex) {
-        let [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) || 0);
-        const lum = () => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-        if (lum() >= 0.6) return hex;
-        for (let i = 0; i < 30 && lum() < 0.6; i++) { r += (255 - r) * 0.14; g += (255 - g) * 0.14; b += (255 - b) * 0.14; }
-        return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
+        const [r, g, b] = [1, 3, 5].map(i => (parseInt(hex.slice(i, i + 2), 16) || 0) / 255);
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let l = (max + min) / 2, h = 0, sat = 0;
+        if (max !== min) {
+            const d = max - min;
+            sat = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            h = max === r ? (g - b) / d + (g < b ? 6 : 0) : (max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+            h *= 60;
+        }
+        if (l >= 0.55) return hex;
+        return `hsl(${Math.round(h)}, ${Math.round(Math.min(100, Math.max(sat, 0.45) * 100 + 15))}%, 66%)`;
     }
 
     // ---- Guided Path picture: looks like the Guided Path results page (neon title, icon grid, two result pills) ----
@@ -544,10 +551,16 @@ const HVImage = (function () {
                 const lines = wrapShrink(ctx, text, width - size * 2, 2, size, BOLD);
                 const ph = Math.max(size * 2.3, lines.lines.length * lines.px * 1.2 + size * 1.2);
                 roundRect(ctx, x + 2, cy + 2, width - 4, ph - 4, Math.min(ph / 2, 70));
+                ctx.save();
+                ctx.shadowColor = color; ctx.shadowBlur = size * 0.8;
                 ctx.lineWidth = 4; ctx.strokeStyle = color; ctx.stroke();
+                ctx.restore();
+                ctx.save();
+                ctx.shadowColor = color; ctx.shadowBlur = size * 0.45;
                 ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.font = font(BOLD, lines.px);
                 let ty = cy + (ph - lines.lines.length * lines.px * 1.2) / 2 + lines.px * 0.95;
                 lines.lines.forEach(line => { ctx.fillText(line, x + width / 2, ty); ty += lines.px * 1.2; });
+                ctx.restore();
                 cy += ph;
             }
             return cy;
