@@ -1159,7 +1159,7 @@ const labelMapping = {
     "state_capitalism|reactionary_modernism|autocracy|Isolationism|industrialism|totalism|centralism": "Soylentism",
     "state_socialism|collective_distribution|reactionary_modernism|stratocracy|racial_nationalism|Isolationism|techno_fatalism|totalism|hypercentralism": "Burgundian System",
     "state_capitalism|Confiscatory_Taxation|religious_traditionalism|absolute|ethnic_nationalism|Isolationism|industrialism|disciplinarianism|hypercentralism": "Russian Imperial Cult",
-    "nihilism|anarchism|egoism|civil_libertarianism|anti_organizationalism": "Nihilist Anarchism",,
+    "nihilism|anarchism|egoism|civil_libertarianism|anti_organizationalism": "Nihilist Anarchism",
     "laissez_faire|countereconomics|primitivism|neoluddism|postmodernism|reactionary_modernism|permissivism|free_speech_absolutism|revolutionism|general_strike|anarchism|anarcho_monarchism|Realpolitik|mercantilism|racial_nationalism|multiculturalism|confederalism|anti_organizationalism|Voluntaryism|state_enterprise_revenue|existentialism|nihilism": "Gigaism"
 };
 
