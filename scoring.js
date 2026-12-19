@@ -466,7 +466,8 @@ const HV = (function () {
             if (!Number.isFinite(a) || i < 0) return;
             let s = stances[item.value];
             if (s === undefined) s = j >= 0 ? 0.5 * (model.plus[j][i] - model.minus[j][i]) : 0;
-            const w = Math.max(Math.abs(a), 0.15);
+            const w = Math.abs(a);
+            if (w === 0) return; // Neutral answers provide no evidence and must not dilute the match.
             sum += w * a * s;
             weight += w;
         }));
