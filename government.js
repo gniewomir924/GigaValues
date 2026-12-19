@@ -24,11 +24,37 @@ var HVGovernment = (function () {
     function initials(name) {
         return String(name || "?").split(/\s+/).slice(0, 2).map(function (part) { return part.charAt(0); }).join("").toUpperCase();
     }
+    function profileSummary(person) {
+        var values = (person.values || []).filter(Boolean);
+        if (values.length) {
+            return '<div class="hvg-profile-values"><b>Associated values</b><div>' + values.map(function (value) {
+                var label = String(value).replace(/[_-]+/g, " ").replace(/\\b\\w/g, function (ch) { return ch.toUpperCase(); });
+                return '<span>' + esc(label) + '</span>';
+            }).join("") + '</div></div>';
+        }
+        if (person.neoAxesVector && person.neoAxesAxes) {
+            var labels = {econ:"Economy",state:"State structure",auth:"Authority",social:"Social structure",world:"International outlook",faith:"Religion",piety:"Religious observance",eco:"Ecology",tech:"Technology",rule:"Expert rule",force:"Use of force",praxis:"Political action",identity:"Identity",equality:"Equality",regime:"Regime",diversity:"Diversity",land:"Land & settlement",community:"Community",method:"Political method",trade:"Trade"};
+            var indicators = person.neoAxesAxes.map(function (axis, index) {
+                return {axis:axis,value:Number(person.neoAxesVector[index])};
+            }).filter(function (item) { return isFinite(item.value); })
+              .sort(function (a,b) { return Math.abs(b.value-50)-Math.abs(a.value-50); }).slice(0,5);
+            return '<div class="hvg-profile-values"><b>Historical profile indicators</b><div>' +
+                indicators.map(function (item) { return '<span>' + esc(labels[item.axis] || item.axis) + ' · ' + Math.round(item.value) + '/100</span>'; }).join("") +
+                '</div><small>Comparative profile dimensions, not a list of personal endorsements.</small></div>';
+        }
+        var context=(person.ideologies || []).concat(person.categories || []).filter(Boolean);
+        if(context.length) return '<div class="hvg-profile-values"><b>Known associations</b><div>' +
+            context.map(function(value){return '<span>'+esc(String(value).replace(/[_-]+/g," "))+'</span>';}).join("")+'</div></div>';
+        return '<div class="hvg-profile-values"><b>Historical context</b><div><span>' +
+            esc(person.association || "No further profile information is available.") + '</span></div></div>';
+    }
     function addStyles() {
         if (document.getElementById("hv-government-style")) return;
         var style = document.createElement("style");
         style.id = "hv-government-style";
         style.textContent = [
+          "#hv-government .hvg-profile-values{margin:8px 0;color:var(--text-primary);font-size:.78rem;}#hv-government .hvg-profile-values>b{display:block;color:var(--text-dim);font-size:.67rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px;}#hv-government .hvg-profile-values>div{display:flex;flex-wrap:wrap;gap:6px;}#hv-government .hvg-profile-values span{display:inline-flex;padding:5px 9px;border:1px solid rgba(139,92,246,.32);border-radius:999px;background:rgba(139,92,246,.09);color:var(--text-primary);font-size:.7rem;}#hv-government .hvg-profile-values small{display:block;margin-top:7px;color:var(--text-dim);font-size:.66rem;line-height:1.45;}",
+
           "#hv-government{width:100%;margin:26px 0 12px;color:var(--text-primary);}",
           "#hv-government .hvg-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:0 0 14px;}",
           "#hv-government .hvg-title{margin:0;font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:800;}",
@@ -278,7 +304,7 @@ var HVGovernment = (function () {
             '<div class="hvg-detail-label">' + esc(currentOffice.title) + '</div>' +
             '<div class="hvg-person">' + photo(selected) + '<div><h3>' + esc(selected.name) + '</h3><p>' + esc((selected.ideologies || []).join(" · ") || (selected.categories || []).join(" · ")) + '</p></div></div>' +
             '<p class="hvg-association">' + esc(selected.association || "Historical figure included in the curated database.") + '</p>' +
-            '<div class="hvg-meta"><b>Associated values:</b> ' + esc((selected.values || []).join(", ") || "Not specified") + '</div>' +
+            '' + profileSummary(selected) + '' +
             ('') +
             (selected.sourceUrl ? '<div class="hvg-meta" style="margin-top:7px"><b>Portrait:</b> ' + esc(selected.license || "licence details") + ' · ' + esc(selected.artist || "creator not listed") + ' · <a href="' + esc(selected.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Original source</a></div>' : '') +
             '<hr class="hvg-divider"><p class="hvg-alts-title">Also in the running</p>' +
