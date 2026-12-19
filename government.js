@@ -128,7 +128,14 @@ var HVGovernment = (function () {
         copy.append(officeEl, nameEl, movementEl, description);
         if (person && person.sourceUrl) {
             const attribution = document.createElement('small');
-            attribution.textContent = 'Portrait licence: ' + (person.license || 'see source') + ' · ' + (person.artist || 'Wikimedia Commons');
+            attribution.className = 'hv-gov-attribution';
+            attribution.textContent = 'Portrait licence: ' + (person.license || 'see source') + ' · ' + (person.artist || 'Wikimedia Commons') + ' · ';
+            const sourceLink = document.createElement('a');
+            sourceLink.href = person.sourceUrl;
+            sourceLink.target = '_blank';
+            sourceLink.rel = 'noopener noreferrer';
+            sourceLink.textContent = 'Original source';
+            attribution.appendChild(sourceLink);
             copy.appendChild(attribution);
         }
         article.appendChild(copy);
