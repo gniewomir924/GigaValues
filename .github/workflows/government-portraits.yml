@@ -5,7 +5,7 @@ on:
     branches: [dude]
     paths:
       - "data/government_people.json"
-      - "tools/fetch_government_images.py"
+      - "tools/fetch_government_images.py"\n      - "tools/expand_government_people.py"
       - ".github/workflows/government-portraits.yml"
   workflow_dispatch:
 
