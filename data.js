@@ -575,7 +575,7 @@ const ideologyGroups = {
         "Russian Imperial Cult",
         "Anarcho-Fascism"
     ],
-    "Meme": [
+    "Giga": [
         "Gigaism",
         "TikTokianism"
     ]
