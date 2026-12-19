@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "people": [
+    {
+      "id": "john_maynard_keynes",
+      "name": "John Maynard Keynes",
+      "association": "Keynesian economics; influential economist and public-policy thinker.",
+      "values": [
+        "keynesianism",
+        "basic_income_capitalism",
+        "third_way"
+      ],
+      "ideologies": [
+        "Keynesianism"
+      ],
+      "categories": [
+        "economics"
+      ],
+      "commonsSearch": "John Maynard Keynes portrait"
+    },
+    {
+      "id": "friedrich_hayek",
+      "name": "Friedrich Hayek",
+      "association": "Classical liberalism and the Austrian School of economics.",
+      "values": [
+        "laissez_faire",
+        "free_market_distributism",
+        "voluntaryism"
+      ],
+      "ideologies": [
+        "Classical Liberalism"
+      ],
+      "categories": [
+        "economics"
+      ],
+      "commonsSearch": "Friedrich Hayek portrait"
+    },
+    {
+      "id": "karl_marx",
+      "name": "Karl Marx",
+      "association": "Marxist political economy and historical materialism.",
+      "values": [
+        "state_socialism",
+        "communization",
+        "collective_distribution"
+      ],
+      "ideologies": [
+        "Marxism",
+        "Communism"
+      ],
+      "categories": [
+        "economics"
+      ],
+      "commonsSearch": "Karl Marx portrait"
+    },
+    {
+      "id": "pierre_joseph_proudhon",
+      "name": "Pierre-Joseph Proudhon",
+      "association": "Mutualism and early anarchist political thought.",
+      "values": [
+        "mutualism",
+        "free_socialism"
+      ],
+      "ideologies": [
+        "Mutualism",
+        "Anarchism"
+      ],
+      "categories": [
+        "economics",
+        "authority"
+      ],
+      "commonsSearch": "Pierre Joseph Proudhon portrait"
+    },
+    {
+      "id": "nick_bostrom",
+      "name": "Nick Bostrom",
+      "association": "Contemporary philosophical work on transhumanism and existential risk.",
+      "values": [
+        "transhumanism",
+        "posthumanism",
+        "extropianism"
+      ],
+      "ideologies": [
+        "Transhumanism"
+      ],
+      "categories": [
+        "technology"
+      ],
+      "commonsSearch": "Nick Bostrom portrait"
+    },
+    {
+      "id": "john_zerzan",
+      "name": "John Zerzan",
+      "association": "Anarcho-primitivist and anti-civilisation writer.",
+      "values": [
+        "primitivism",
+        "neoluddism"
+      ],
+      "ideologies": [
+        "Anarcho-Primitivism"
+      ],
+      "categories": [
+        "technology"
+      ],
+      "commonsSearch": "John Zerzan portrait"
+    },
+    {
+      "id": "howard_scott",
+      "name": "Howard Scott",
+      "association": "A founder of the Technocracy movement in North America.",
+      "values": [
+        "technocracy",
+        "industrialism"
+      ],
+      "ideologies": [
+        "Technocracy"
+      ],
+      "categories": [
+        "technology",
+        "authority"
+      ],
+      "commonsSearch": "Howard Scott technocracy portrait"
+    },
+    {
+      "id": "edmund_burke",
+      "name": "Edmund Burke",
+      "association": "A major early theorist associated with modern conservatism.",
+      "values": [
+        "conservatism",
+        "traditionalist_conservatism",
+        "paleoconservatism"
+      ],
+      "ideologies": [
+        "Conservatism"
+      ],
+      "categories": [
+        "culture"
+      ],
+      "commonsSearch": "Edmund Burke portrait"
+    },
+    {
+      "id": "john_stuart_mill",
+      "name": "John Stuart Mill",
+      "association": "Classical liberalism, representative government and individual liberty.",
+      "values": [
+        "civil_liberalism",
+        "civil_libertarianism",
+        "representative_democracy",
+        "progressivism"
+      ],
+      "ideologies": [
+        "Classical Liberalism",
+        "Liberalism"
+      ],
+      "categories": [
+        "culture",
+        "authority",
+        "social_control"
+      ],
+      "commonsSearch": "John Stuart Mill portrait"
+    },
+    {
+      "id": "jane_addams",
+      "name": "Jane Addams",
+      "association": "Progressive reform, social work and settlement-house movements.",
+      "values": [
+        "progressivism",
+        "social_solidarity_economy",
+        "reformism"
+      ],
+      "ideologies": [
+        "Progressivism"
+      ],
+      "categories": [
+        "culture",
+        "social_change",
+        "economics"
+      ],
+      "commonsSearch": "Jane Addams portrait"
+    },
+    {
+      "id": "montesquieu",
+      "name": "Montesquieu",
+      "association": "Constitutional government and the separation of powers.",
+      "values": [
+        "constitutional",
+        "representative_democracy",
+        "deliberative_democracy"
+      ],
+      "ideologies": [
+        "Constitutionalism",
+        "Liberalism"
+      ],
+      "categories": [
+        "authority"
+      ],
+      "commonsSearch": "Montesquieu portrait"
+    },
+    {
+      "id": "elinor_ostrom",
+      "name": "Elinor Ostrom",
+      "association": "Polycentric governance and research on management of shared resources.",
+      "values": [
+        "polycentrism",
+        "communalism",
+        "collective_distribution"
+      ],
+      "ideologies": [
+        "Polycentrism",
+        "Communalism"
+      ],
+      "categories": [
+        "authority",
+        "resource_management",
+        "territorial_organization"
+      ],
+      "commonsSearch": "Elinor Ostrom portrait"
+    },
+    {
+      "id": "klemens_metternich",
+      "name": "Klemens von Metternich",
+      "association": "Diplomacy and the balance-of-power approach often associated with Realpolitik.",
+      "values": [
+        "Realpolitik",
+        "containment",
+        "armed_neutrality"
+      ],
+      "ideologies": [
+        "Realpolitik"
+      ],
+      "categories": [
+        "foreign"
+      ],
+      "commonsSearch": "Klemens von Metternich portrait"
+    },
+    {
+      "id": "immanuel_kant",
+      "name": "Immanuel Kant",
+      "association": "Enlightenment philosophy and the idea of a federation of peaceful states.",
+      "values": [
+        "pacifism",
+        "Internationalism"
+      ],
+      "ideologies": [
+        "Pacifism",
+        "Internationalism"
+      ],
+      "categories": [
+        "foreign",
+        "philosophy"
+      ],
+      "commonsSearch": "Immanuel Kant portrait"
+    },
+    {
+      "id": "will_kymlicka",
+      "name": "Will Kymlicka",
+      "association": "Contemporary political philosophy on multiculturalism and minority rights.",
+      "values": [
+        "multiculturalism",
+        "communitarianism"
+      ],
+      "ideologies": [
+        "Multiculturalism"
+      ],
+      "categories": [
+        "nation",
+        "culture"
+      ],
+      "commonsSearch": "Will Kymlicka portrait"
+    },
+    {
+      "id": "giuseppe_mazzini",
+      "name": "Giuseppe Mazzini",
+      "association": "Civic nationalism, republicanism and nineteenth-century internationalist thought.",
+      "values": [
+        "civic_nationalism",
+        "Internationalism"
+      ],
+      "ideologies": [
+        "Civic Nationalism"
+      ],
+      "categories": [
+        "nation",
+        "foreign"
+      ],
+      "commonsSearch": "Giuseppe Mazzini portrait"
+    },
+    {
+      "id": "cesare_beccaria",
+      "name": "Cesare Beccaria",
+      "association": "Enlightenment-era criminal justice reform and opposition to torture and capital punishment.",
+      "values": [
+        "rehabilitationism",
+        "civil_libertarianism"
+      ],
+      "ideologies": [
+        "Liberalism"
+      ],
+      "categories": [
+        "social_control"
+      ],
+      "commonsSearch": "Cesare Beccaria portrait"
+    },
+    {
+      "id": "henry_george",
+      "name": "Henry George",
+      "association": "Land-value taxation and the economic philosophy of Georgism.",
+      "values": [
+        "lvt",
+        "mixed_lvt"
+      ],
+      "ideologies": [
+        "Georgism"
+      ],
+      "categories": [
+        "resource_management",
+        "economics"
+      ],
+      "commonsSearch": "Henry George economist portrait"
+    }
+  ]
+}
