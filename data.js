@@ -28,7 +28,6 @@ const categoryTitles = {
 };
 
 const resultsMapping = {
-    "absurdism": "Absurdism",
     "economics": {
         "social_market": "Social Market",
         "rhine_capitalism": "Rhine Capitalism",
@@ -243,6 +242,7 @@ const resultsMapping = {
         "panarchy": "Panarchy"
     },
     "philosophy": {
+        "absurdism": "Absurdism",
         "rationalism": "Rationalism",
         "empiricism": "Empiricism",
         "materialism": "Materialism",
