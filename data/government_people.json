@@ -16,7 +16,12 @@
       "categories": [
         "economics"
       ],
-      "commonsSearch": "John Maynard Keynes portrait"
+      "commonsSearch": "John Maynard Keynes portrait",
+      "image": "images/government/john_maynard_keynes.jpg",
+      "source": "File:1914 Oliver Strachey, George Edward Moore, John Maynard Keynes mw17626.jpg",
+      "license": "Public domain",
+      "artist": "Ray Strachey, born Rachel Pearsall Conn Costelloe (4 June 1887 London – 16 July 1940)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1914_Oliver_Strachey,_George_Edward_Moore,_John_Maynard_Keynes_mw17626.jpg"
     },
     {
       "id": "friedrich_hayek",
@@ -33,7 +38,12 @@
       "categories": [
         "economics"
       ],
-      "commonsSearch": "Friedrich Hayek portrait"
+      "commonsSearch": "Friedrich Hayek portrait",
+      "image": "images/government/friedrich_hayek.jpg",
+      "source": "File:Friedrich August von Hayek, 27th January 1981, the 50th Anniversary of his first lecture at LSE, 1981.jpg",
+      "license": "No restrictions",
+      "artist": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Friedrich_August_von_Hayek,_27th_January_1981,_the_50th_Anniversary_of_his_first_lecture_at_LSE,_1981.jpg"
     },
     {
       "id": "karl_marx",
@@ -177,7 +187,12 @@
         "authority",
         "social_control"
       ],
-      "commonsSearch": "John Stuart Mill portrait"
+      "commonsSearch": "John Stuart Mill portrait",
+      "image": "images/government/john_stuart_mill.jpg",
+      "source": "File:George Frederic Watts (1817-1904) (attributed to) - John Stuart Mill (1806–1873) (^) - HC207 - Wardlaw Museum.jpg",
+      "license": "Public domain",
+      "artist": "George Frederic Watts",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Frederic_Watts_(1817-1904)_(attributed_to)_-_John_Stuart_Mill_(1806%E2%80%931873)_(%5E)_-_HC207_-_Wardlaw_Museum.jpg"
     },
     {
       "id": "jane_addams",
@@ -196,7 +211,12 @@
         "social_change",
         "economics"
       ],
-      "commonsSearch": "Jane Addams portrait"
+      "commonsSearch": "Jane Addams portrait",
+      "image": "images/government/jane_addams.jpg",
+      "source": "File:ADDAMS, JANE 21663v.jpg",
+      "license": "Public domain",
+      "artist": "Harris & Ewing, publisher",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ADDAMS,_JANE_21663v.jpg"
     },
     {
       "id": "montesquieu",
@@ -256,7 +276,12 @@
       "categories": [
         "foreign"
       ],
-      "commonsSearch": "Klemens von Metternich portrait"
+      "commonsSearch": "Klemens von Metternich portrait",
+      "image": "images/government/klemens_metternich.jpg",
+      "source": "File:Klemens Lothar Wenzel von Metternich Litho.jpg",
+      "license": "Public domain",
+      "artist": "August Prinzhofer",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klemens_Lothar_Wenzel_von_Metternich_Litho.jpg"
     },
     {
       "id": "immanuel_kant",
@@ -341,7 +366,12 @@
         "resource_management",
         "economics"
       ],
-      "commonsSearch": "Henry George economist portrait"
+      "commonsSearch": "Henry George economist portrait",
+      "image": "images/government/henry_george.jpg",
+      "source": "File:Henry George.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author Unknown author",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henry_George.jpg"
     }
   ],
   "imagePolicy": "Use genuine photographs or historical portraits from Wikimedia Commons; retain source, creator and licence metadata. Never use AI-generated portraits."
