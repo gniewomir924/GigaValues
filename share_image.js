@@ -506,7 +506,9 @@ const HVImage = (function () {
             const rowH = Math.min(iconSize + nameSize * 4.7, region.h / rows);
             const top = region.y + Math.max(0, (region.h - rowH * rows) / 2);
             blocks.forEach((b, i) => {
-                const cx = region.x + colW * (i % columns) + colW / 2;
+                const rowIndex = Math.floor(i / columns);
+                const inRow = Math.min(columns, blocks.length - rowIndex * columns);       // a short last row is centred
+                const cx = region.x + colW * (i % columns) + colW / 2 + colW * (columns - inRow) / 2;
                 const y = top + rowH * Math.floor(i / columns);
                 const r = iconSize / 2, cy = y + r;
                 const icon = icons[`${b.category}/${b.item.value}`];
@@ -746,7 +748,7 @@ const HVImage = (function () {
             canvas.height = h;
             return canvas;
         };
-        const kinds = Object.keys(SIZES);
+        const kinds = guided ? ['phone'] : Object.keys(SIZES);   // Guided Path: the phone picture only
         const used = {};
         const items = [];
         for (let i = 0; i < kinds.length; i++) {
