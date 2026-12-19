@@ -174,7 +174,7 @@ var HVGovernment = (function () {
         return '<button type="button" class="hvg-card ' + (office.kind === "leader" ? "leader" : "") + '" data-seat="' + index + '" aria-pressed="' + (state.selected === index) + '">' +
             '<small class="hvg-role">' + esc(office.title) + '</small>' + photo(person) +
             '<span class="hvg-name"><b>' + esc(person.name) + '</b><i>' + esc(tags) + '</i></span>' +
-            '<span class="hvg-fit"><s><u style="width:' + score + '%"></u></s>' + score + '%</span></button>';
+            '<span class="hvg-fit">' + (person.portraitSource === "NeoAxes" ? '<span style="color:var(--text-dim)">NeoAxes profile · not scored</span>' : '<s><u style="width:' + score + '%"></u></s>' + score + '%') + '</span></button>';
     }
     function render() {
         if (!state) return;
@@ -186,7 +186,8 @@ var HVGovernment = (function () {
             var p = people.find(function (x) { return x.id === id; });
             return p ? scorePerson(p, offices[index], state.answers, state.ideologies) : 0;
         });
-        var avg = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : 0;
+        var scored = state.seats.map(function (id) { return people.find(function (p) { return p.id === id; }); }).filter(function (p) { return p && p.portraitSource !== "NeoAxes"; }).map(function (p, index) { return scorePerson(p, offices[state.seats.indexOf(p.id)], state.answers, state.ideologies); });
+        var avg = scored.length ? Math.round(scored.reduce(function (a, b) { return a + b; }, 0) / scored.length) : 0;
         var portraitCount = state.seats.filter(function (id) {
             var p = people.find(function (x) { return x.id === id; });
             return p && p.image;
@@ -195,7 +196,7 @@ var HVGovernment = (function () {
             var p = people.find(function (x) { return x.id === id; });
             return arr.concat(p ? (p.ideologies || []) : []);
         }, [])).size;
-        var stats = '<div class="hvg-stat"><small>Average alignment</small><b>' + avg + '%</b><span>Illustrative portfolio fit</span></div>' +
+        var stats = '<div class="hvg-stat"><small>Average alignment</small><b>' + (scored.length ? avg + '%' : '—') + '</b><span>Scored curated figures only</span></div>' +
             '<div class="hvg-stat"><small>Portraits available</small><b>' + portraitCount + '/10</b><span>Portraits shown in this cabinet</span></div>' +
             '<div class="hvg-stat"><small>Movements represented</small><b>' + movementCount + '</b><span>Distinct associations across the cabinet</span></div>' +
             '<div class="hvg-stat"><small>Seats filled</small><b>' + state.seats.filter(Boolean).length + '/10</b><span>Figures are not repeated</span></div>';
@@ -207,6 +208,7 @@ var HVGovernment = (function () {
             '<div class="hvg-person">' + photo(selected) + '<div><h3>' + esc(selected.name) + '</h3><p>' + esc((selected.ideologies || []).join(" · ") || (selected.categories || []).join(" · ")) + '</p></div></div>' +
             '<p class="hvg-association">' + esc(selected.association || "Historical figure included in the curated database.") + '</p>' +
             '<div class="hvg-meta"><b>Associated values:</b> ' + esc((selected.values || []).join(", ") || "Not specified") + '</div>' +
+            (selected.neoAxesVector ? '<div class="hvg-meta" style="margin-top:7px"><b>NeoAxes 20-axis profile:</b> ' + esc(selected.neoAxesVector.join(" · ")) + ' <span>(0–100; 50 is neutral)</span></div>' : '') +
             (selected.sourceUrl ? '<div class="hvg-meta" style="margin-top:7px"><b>Portrait:</b> ' + esc(selected.license || "licence details") + ' · ' + esc(selected.artist || "creator not listed") + ' · <a href="' + esc(selected.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Original source</a></div>' : '') +
             '<hr class="hvg-divider"><p class="hvg-alts-title">Also in the running</p>' +
             (alternatives.length ? alternatives.map(function (entry) {
@@ -223,7 +225,7 @@ var HVGovernment = (function () {
             '<div class="hvg-stats">' + stats + '</div><div class="hvg-main"><div class="hvg-cabinet">' +
             '<div class="hvg-leaders">' + card(0) + card(1) + '</div>' +
             '<div class="hvg-ministers">' + offices.slice(2).map(function (_, offset) { return card(offset + 2); }).join("") + '</div></div>' +
-            detail + '</div><p class="hvg-foot">This is a fictional results visualisation, not a recommendation for real-world appointments or policies. Historical figures may have held views that differ substantially from the values represented here.</p>';
+            detail + '</div><p class="hvg-foot">This is a fictional results visualisation, not a recommendation for real-world appointments or policies. Historical figures may have held views that differ substantially from the values represented here. NeoAxes profiles are preserved as 20-axis source data but are not converted into GigaValues alignment scores.</p>';
         box.querySelectorAll("img.hvg-photo").forEach(function (img) {
             img.addEventListener("error", function () {
                 var fallback = document.createElement("span");
