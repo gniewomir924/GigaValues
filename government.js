@@ -85,7 +85,7 @@ var HVGovernment = (function () {
           "@media(max-width:980px){#hv-government .hvg-main{grid-template-columns:1fr;}#hv-government .hvg-detail{order:2;}#hv-government .hvg-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}",
           "@media(max-width:650px){#hv-government .hvg-leaders{grid-template-columns:1fr;}#hv-government .hvg-ministers{grid-template-columns:repeat(2,minmax(0,1fr));}#hv-government .hvg-card{grid-template-columns:44px minmax(0,1fr);padding:11px 9px;}#hv-government .hvg-photo,#hv-government .hvg-initials{width:44px;height:52px;}#hv-government .hvg-card.leader .hvg-photo,#hv-government .hvg-card.leader .hvg-initials{width:58px;height:68px;}}",
           "@media(max-width:380px){#hv-government .hvg-ministers{grid-template-columns:1fr;}#hv-government .hvg-stats{grid-template-columns:1fr 1fr;}}"
-          "#hv-government .hvg-head{padding:18px 20px;border:1px solid var(--card-border);border-radius:18px;background:linear-gradient(120deg,var(--card-bg),var(--accent-soft));align-items:center;}#hv-government .hvg-title{letter-spacing:-.035em;font-size:clamp(1.55rem,3vw,2.2rem);}#hv-government .hvg-note{max-width:620px;}#hv-government .hvg-stats{gap:8px;}#hv-government .hvg-stat{border-radius:10px;box-shadow:none;background:transparent;}#hv-government .hvg-main{grid-template-columns:minmax(0,1.35fr) minmax(270px,.8fr);gap:18px;}#hv-government .hvg-cabinet{gap:18px;}#hv-government .hvg-leaders{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}#hv-government .hvg-card{border-radius:12px;box-shadow:none;}#hv-government .hvg-card:before{height:2px;}#hv-government .hvg-card.leader{grid-template-columns:76px minmax(0,1fr);grid-template-areas:'role role' 'face name' 'fit fit';min-height:145px;padding:16px;border-radius:16px;background:var(--card-bg);}#hv-government .hvg-card.leader .hvg-photo,#hv-government .hvg-card.leader .hvg-initials{width:76px;height:88px;border-radius:9px;}#hv-government .hvg-card.leader .hvg-name b{font-size:1.04rem;}#hv-government .hvg-groups{display:grid;gap:14px;}#hv-government .hvg-group{padding:12px;border:1px solid var(--card-border);border-radius:14px;background:var(--card-bg);}#hv-government .hvg-group h3{margin:0 0 10px;font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent-primary);}#hv-government .hvg-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}#hv-government .hvg-group .hvg-card{grid-template-columns:48px minmax(0,1fr);grid-template-areas:'role role' 'face name' 'fit fit';padding:10px;}#hv-government .hvg-group .hvg-photo,#hv-government .hvg-group .hvg-initials{width:48px;height:56px;border-radius:8px;}#hv-government .hvg-detail{position:sticky;top:14px;border-radius:14px;box-shadow:none;}#hv-government .hvg-person .hvg-photo,#hv-government .hvg-person .hvg-initials{border-radius:9px;}#hv-government .hvg-alt{border-bottom:1px solid var(--card-border);border-radius:0;padding:9px 3px;}#hv-government .hvg-foot{max-width:900px;margin:14px auto 0;text-align:center;}@media(max-width:980px){#hv-government .hvg-main{grid-template-columns:1fr;}#hv-government .hvg-detail{position:static;}}@media(max-width:650px){#hv-government .hvg-leaders{grid-template-columns:1fr;}#hv-government .hvg-group-grid{grid-template-columns:1fr 1fr;}#hv-government .hvg-card.leader{grid-template-columns:64px minmax(0,1fr);}#hv-government .hvg-card.leader .hvg-photo,#hv-government .hvg-card.leader .hvg-initials{width:64px;height:74px;}}@media(max-width:420px){#hv-government .hvg-group-grid{grid-template-columns:1fr;}}",
+#hv-government .hvg-head{padding:18px 20px;border:1px solid var(--card-border);border-radius:18px;background:linear-gradient(120deg,var(--card-bg),var(--accent-soft));align-items:center;}#hv-government .hvg-title{letter-spacing:-.035em;font-size:clamp(1.55rem,3vw,2.2rem);}#hv-government .hvg-note{max-width:620px;}#hv-government .hvg-stats{gap:8px;}#hv-government .hvg-stat{border-radius:10px;box-shadow:none;background:transparent;}#hv-government .hvg-main{grid-template-columns:minmax(0,1.35fr) minmax(270px,.8fr);gap:18px;}#hv-government .hvg-cabinet{gap:18px;}#hv-government .hvg-leaders{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}#hv-government .hvg-card{border-radius:12px;box-shadow:none;}#hv-government .hvg-card:before{height:2px;}#hv-government .hvg-card.leader{grid-template-columns:76px minmax(0,1fr);grid-template-areas:'role role' 'face name' 'fit fit';min-height:145px;padding:16px;border-radius:16px;background:var(--card-bg);}#hv-government .hvg-card.leader .hvg-photo,#hv-government .hvg-card.leader .hvg-initials{width:76px;height:88px;border-radius:9px;}#hv-government .hvg-card.leader .hvg-name b{font-size:1.04rem;}#hv-government .hvg-groups{display:grid;gap:14px;}#hv-government .hvg-group{padding:12px;border:1px solid var(--card-border);border-radius:14px;background:var(--card-bg);}#hv-government .hvg-group h3{margin:0 0 10px;font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent-primary);}#hv-government .hvg-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}#hv-government .hvg-group .hvg-card{grid-template-columns:48px minmax(0,1fr);grid-template-areas:'role role' 'face name' 'fit fit';padding:10px;}#hv-government .hvg-group .hvg-photo,#hv-government .hvg-group .hvg-initials{width:48px;height:56px;border-radius:8px;}#hv-government .hvg-detail{position:sticky;top:14px;border-radius:14px;box-shadow:none;}#hv-government .hvg-person .hvg-photo,#hv-government .hvg-person .hvg-initials{border-radius:9px;}#hv-government .hvg-alt{border-bottom:1px solid var(--card-border);border-radius:0;padding:9px 3px;}#hv-government .hvg-foot{max-width:900px;margin:14px auto 0;text-align:center;}@media(max-width:980px){#hv-government .hvg-main{grid-template-columns:1fr;}#hv-government .hvg-detail{position:static;}}@media(max-width:650px){#hv-government .hvg-leaders{grid-template-columns:1fr;}#hv-government .hvg-group-grid{grid-template-columns:1fr 1fr;}#hv-government .hvg-card.leader{grid-template-columns:64px minmax(0,1fr);}#hv-government .hvg-card.leader .hvg-photo,#hv-government .hvg-card.leader .hvg-initials{width:64px;height:74px;}}@media(max-width:420px){#hv-government .hvg-group-grid{grid-template-columns:1fr;}}
         ].join("");
         document.head.appendChild(style);
     }
@@ -223,14 +223,15 @@ var HVGovernment = (function () {
         { title: "Economy & public works", offices: [2, 9] }
     ];
     function representativeIndex(indices) {
-        return indices.slice().sort(function (a, b) {
-            var pa = people.find(function (p) { return p.id === state.seats[a]; });
-            var pb = people.find(function (p) { return p.id === state.seats[b]; });
-            return scorePerson(pb, offices[b], state.answers, state.ideologies) - scorePerson(pa, offices[a], state.answers, state.ideologies);
-        })[0];
-    }
-    function visibleIndices() {
-        return [0, 1].concat(portfolioGroups.map(function (group) { return representativeIndex(group.offices); }));
+        var best = indices[0];
+        indices.slice(1).forEach(function (index) {
+            var candidate = people.find(function (p) { return p.id === state.seats[index]; });
+            var current = people.find(function (p) { return p.id === state.seats[best]; });
+            var candidateScore = candidate ? scorePerson(candidate, offices[index], state.answers, state.ideologies) : -1;
+            var currentScore = current ? scorePerson(current, offices[best], state.answers, state.ideologies) : -1;
+            if (candidateScore > currentScore) best = index;
+        });
+        return best;
     }
     function card(index, roleOverride) {
         var office = offices[index];
@@ -249,13 +250,13 @@ var HVGovernment = (function () {
         if (!box) return;
         var selected = people.find(function (p) { return p.id === state.seats[state.selected]; });
         var currentOffice = offices[state.selected];
-        var shownIndices = visibleIndices();
+        var shownIndices = [0, 1].concat(portfolioGroups.map(function (group) { return representativeIndex(group.offices); }));
         var shownSeats = shownIndices.map(function (index) { return state.seats[index]; });
         var scores = state.seats.map(function (id, index) {
             var p = people.find(function (x) { return x.id === id; });
             return p ? scorePerson(p, offices[index], state.answers, state.ideologies) : 0;
         });
-        var scored = shownIndices.map(function (index) { var p = people.find(function (x) { return x.id === state.seats[index]; }); return p ? scorePerson(p, offices[index], state.answers, state.ideologies) : 0; }).filter(function (score) { return score >= 0; });
+        var scored = shownIndices.map(function (index) { var p = people.find(function (x) { return x.id === state.seats[index]; }); return p ? scorePerson(p, offices[index], state.answers, state.ideologies) : 0; });
         var avg = scored.length ? Math.round(scored.reduce(function (a, b) { return a + b; }, 0) / scored.length) : 0;
         var portraitCount = shownSeats.filter(function (id) {
             var p = people.find(function (x) { return x.id === id; });
