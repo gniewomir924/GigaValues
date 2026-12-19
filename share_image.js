@@ -12,7 +12,7 @@ const HVImage = (function () {
     const BOLD = 700;
 
     // sizes at scale 1: icon, space between icon and text, font of the names
-    const ICON = 72, GAP_TEXT = 14, NAME_SIZE = 24;
+    const ICON = 84, GAP_TEXT = 14, NAME_SIZE = 24;
     const BLOCK_GAP = 26;
 
     let family = FALLBACK_FAMILY;
