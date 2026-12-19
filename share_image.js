@@ -12,7 +12,7 @@ const HVImage = (function () {
     const BOLD = 700;
 
     // sizes at scale 1: icon, space between icon and text, font of the names
-    const ICON = 96, GAP_TEXT = 14, NAME_SIZE = 24;
+    const ICON = 96, ICON_DRAW_SCALE = 1.25, GAP_TEXT = 14, NAME_SIZE = 24;
     const BLOCK_GAP = 26;
 
     let family = FALLBACK_FAMILY;
@@ -174,7 +174,7 @@ const HVImage = (function () {
 
     function drawTile(ctx, th, icons, category, item, x, y, plan) {
         const s = plan.s;
-        const r = ICON * s / 2;
+        const r = ICON * s * ICON_DRAW_SCALE / 2;
         const cx = x + 7 * s + r;
         const cy = y + (plan.rowH - 12 * s) / 2;
         const icon = icons[`${category}/${item.value}`];
@@ -210,15 +210,14 @@ const HVImage = (function () {
     }
 
     // Tries each number of columns and keeps the one that lets the text be biggest
-    function drawBlocks(ctx, th, icons, blocks, region, columnOptions, gap, preferIcons) {
+    function drawBlocks(ctx, th, icons, blocks, region, columnOptions, gap) {
         if (!blocks.length) return;
         const ratio = widestPiece(ctx, blocks);
         let plan = null;
         columnOptions.forEach(columns => {
             const candidate = layout(ctx, blocks, region, columns, gap, ratio);
-            if (!plan || (preferIcons
-                ? candidate.s > plan.s + 0.01 || (Math.abs(candidate.s - plan.s) <= 0.01 && candidate.fName > plan.fName)
-                : candidate.fName > plan.fName + 0.01 || (Math.abs(candidate.fName - plan.fName) <= 0.01 && candidate.s > plan.s))) plan = candidate;
+            if (!plan || candidate.fName > plan.fName + 0.01 ||
+                (Math.abs(candidate.fName - plan.fName) <= 0.01 && candidate.s > plan.s)) plan = candidate;
         });
         plan.placed.forEach(p => {
             const x0 = region.x + p.col * (plan.colW + gap);
@@ -606,7 +605,7 @@ const HVImage = (function () {
                 y += chartH + 20;
             }
             const region = { x: pad, y: y + 16, w: w - 2 * pad, h: h - (y + 16) - pad - 30 };
-            drawBlocks(ctx, th, icons, blocks, region, [1, 2], 36, true);
+            drawBlocks(ctx, th, icons, blocks, region, [1, 2, 3], 36);
             drawFooter(ctx, th, pad, h - pad + 4);
         } else {
             const left = 640;
