@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HyperValues</title>
+    <title>GigaValues</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="neon.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="theme.js"></script>
     <script src="linebreak.js"></script>
@@ -12,8 +13,9 @@
 <body>
     <div class="main-container">
         <div class="title-container">
-            <h1>HyperValues</h1>
+            <h1>GigaValues</h1>
             <span class="version-text">v3.14.1</span>
+            <span id="custom-badge" style="display:none; margin-left:8px; padding:5px 10px; border-radius:999px; background:var(--accent-soft); color:var(--text-primary); font-size:0.75rem; font-weight:700; letter-spacing:1px;">CUSTOM</span>
         </div>
 
         <div id="values-container" class="category-list"></div>
@@ -23,7 +25,7 @@
             <div id="closest-section" style="display: none;">
                 <div id="closest-list"></div>
             </div>
-        </div>
+        </div><div id="hv-government"></div><div id="hv-charts"></div>
 
         <div class="button-container">
             <button id="clear-button" style="display: none;">Clear all</button>
@@ -42,8 +44,11 @@
     <script src="data.js"></script>
     <script src="scoring.js"></script>
     <script src="share_image.js"></script>
-    <script>
+    <script src="charts.js"></script>
+    <script src="government.js"></script><script>
         let answers = HV.loadAnswers();
+        const isCustomResult = () => localStorage.getItem('hvResultMode') === 'custom';
+        document.getElementById('custom-badge').style.display = isCustomResult() ? 'inline-flex' : 'none';
 
         const byId = id => document.getElementById(id);
 
@@ -101,7 +106,7 @@
                     flex.appendChild(tile);
                 });
 
-                const add = makeTile(`quiz.html?cat=${category}`);
+                const add = makeTile(`${isCustomResult() ? 'pick' : 'quiz'}.html?cat=${category}`);
                 const circle = document.createElement('div');
                 circle.className = 'result-icon result-none add-icon';
                 const label = document.createElement('p');
@@ -143,12 +148,12 @@
                 const labelLink = document.createElement('a');
                 labelLink.href = `description.html?id=${encodeURIComponent(best.label)}&type=ideology&compare=1`;
                 labelLink.style.cssText = 'color: inherit; text-decoration: none; display: block;';
-                labelLink.title = `Probability ${HV.percent(best.probability)}`;
+                labelLink.title = `Match ${HV.matchPercent(best)}`;
                 const labelName = document.createElement('span');
                 setName(labelName, best.label);
                 const labelScore = document.createElement('span');
                 labelScore.className = 'label-score';
-                labelScore.textContent = `(${HV.percent(best.probability)})`;
+                labelScore.textContent = `(${HV.matchPercent(best)})`;
                 labelLink.append(labelName, ' ', labelScore);
                 labelDiv.appendChild(labelLink);
 
@@ -166,7 +171,7 @@
                     pill.className = 'closest-pill';
                     pill.href = `description.html?id=${encodeURIComponent(match.label)}&type=ideology&compare=1`;
                     pill.style.setProperty('--pill-color', color);
-                    pill.title = `Probability ${HV.percent(match.probability)}`;
+                    pill.title = `Match ${HV.matchPercent(match)}`;
 
                     const rank = document.createElement('span');
                     rank.className = 'cp-rank';
@@ -176,7 +181,7 @@
                     setName(name, match.label);
                     const score = document.createElement('span');
                     score.className = 'cp-score';
-                    score.textContent = `(${HV.percent(match.probability)})`;
+                    score.textContent = `(${HV.matchPercent(match)})`;
 
                     pill.append(rank, ' ', name, ' ', score);
                     closestList.appendChild(pill);
@@ -188,6 +193,11 @@
             renderLists();
             renderResults();
             fitNames();
+            try {
+                if (typeof HVGovernment !== "undefined") HVGovernment.update(answers);
+                else console.error("HVGovernment is not defined: government.js did not load or has a syntax error.");
+            } catch (error) { console.error("Government panel failed:", error); }
+            if (typeof HVCharts !== "undefined") HVCharts.update(answers);
         }
 
         byId('download-button').onclick = async () => {
@@ -234,5 +244,7 @@
             }
         });
     </script>
+   <script>
+</script>
 </body>
 </html>
