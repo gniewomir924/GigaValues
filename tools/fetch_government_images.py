@@ -31,7 +31,7 @@ def main():
     for person in data.get("people", []):
         if person.get("image") and (ROOT / person["image"]).exists():
             continue
-        params = {"action":"query","generator":"search","gsrsearch":"filetype:bitmap " + (person.get("commonsSearch") or person["name"] + " portrait"),"gsrnamespace":6,"gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":640,"format":"json"}
+        params = {"action":"query","generator":"search","gsrsearch":"filetype:bitmap " + (person.get("commonsSearch") or person["name"] + " portrait"),"gsrnamespace":6,"gsrlimit":8,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":640,"format":"json"}
         try:
             result = request_json(API + "?" + urllib.parse.urlencode(params))
             pages = (result.get("query") or {}).get("pages") or {}
@@ -65,7 +65,7 @@ def main():
             person["sourceUrl"] = info.get("descriptionurl","")
             changed = True
             print("Downloaded:", person["name"], "->", filename)
-            time.sleep(2.0)
+            time.sleep(0.35)
         except Exception as exc:
             print("Could not fetch", person.get("name","unknown"), ":", exc)
     if changed:
