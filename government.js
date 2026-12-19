@@ -124,6 +124,53 @@ var HVGovernment = (function () {
         });
         return list;
     }
+    // Crosswalk GigaValues answers to the 20 NeoAxes dimensions.
+    // Only explicit directional terms are used; unrecognised answers do not invent a pole.
+    var axisRules = [
+        { id:"econ", categories:["economics","resource_management"], left:["socialis","communis","collectiv","cooperativ","solidarit","redistribut","parecon","mutual"], right:["market","capital","laissez","privat","voluntar","free_trade","corporat"] },
+        { id:"state", categories:["authority","territorial_organization"], left:["decentral","local","confeder","federal","communal","autonom","anarch"], right:["central","unitary","hypercentral","centralis"] },
+        { id:"auth", categories:["authority","social_control"], left:["libert","freedom","anarch","permissiv","civil_liberal"], right:["authoritarian","order","statism","total","autocrat","disciplin"] },
+        { id:"social", categories:["culture"], left:["progress","reform","modern","secular_human","emancipat"], right:["tradition","conserv","reaction","religious_trad","perennial"] },
+        { id:"world", categories:["foreign","nation"], left:["global","international","cosmopolitan","multicultural"], right:["national","nationalis","imperial","isolation","racial_national"] },
+        { id:"faith", categories:["philosophy","culture"], left:["secular","atheis","laic"], right:["theocrat","religious","clerical"] },
+        { id:"piety", categories:["philosophy"], left:["secular","atheis","agnostic"], right:["devout","religious","piet","faith"] },
+        { id:"eco", categories:["resource_management","technology"], left:["green","ecolog","agrarian","primitiv","ludd"], right:["industrial","technocapital","acceleration","productiv"] },
+        { id:"tech", categories:["technology"], left:["primitiv","ludd","cautious","degrowth"], right:["acceleration","technocapital","futur","transhuman","technocrat"] },
+        { id:"rule", categories:["authority","philosophy"], left:["popular","democra","council","referendum"], right:["expert","technocra","meritocra","epistocra"] },
+        { id:"force", categories:["foreign","authority"], left:["pacif","nonviol","antiwar"], right:["militar","imperial","expansion","hawk"] },
+        { id:"praxis", categories:["social_change"], left:["reform","gradual","evolution"], right:["revolution","insurrection","rupture","general_strike"] },
+        { id:"identity", categories:["nation"], left:["civic","citizen","civic_national"], right:["ethnic","racial","ancestr","blood"] },
+        { id:"equality", categories:["social_control","economics"], left:["egalitar","equal","classless","redistribut"], right:["hierarch","aristocra","elit","social_darwin"] },
+        { id:"regime", categories:["authority","social_control"], left:["plural","democra","multiparty","liberal"], right:["autocra","one_party","total","dictat"] },
+        { id:"diversity", categories:["culture","nation"], left:["multicultural","plural","divers","cosmopolitan"], right:["assimilat","homogen","ethnonational","monoethnic"] },
+        { id:"land", categories:["resource_management","economics"], left:["agrarian","rural","peasant","land_reform"], right:["urban","industrial","metropolitan"] },
+        { id:"community", categories:["social_control","economics"], left:["individual","libert","voluntar","egoist"], right:["communit","collectiv","solidarit","communal"] },
+        { id:"method", categories:["philosophy","social_change"], left:["pragmat","empiric","experimental","plural"], right:["doctrin","orthodox","dogmat","ideological"] },
+        { id:"trade", categories:["economics","foreign","resource_management"], left:["free_trade","open_trade","cosmopolitan","international"], right:["protection","tariff","mercantil","autark"] }
+    ];
+    function axisProfileFit(person, relevant) {
+        if (!person.neoAxesVector || !person.neoAxesAxes) return null;
+        var weighted = 0, weightTotal = 0;
+        axisRules.forEach(function (rule) {
+            var axisIndex = person.neoAxesAxes.indexOf(rule.id);
+            if (axisIndex < 0) return;
+            var axisItems = relevant.filter(function (item) { return rule.categories.indexOf(item.category) >= 0; });
+            axisItems.forEach(function (item) {
+                var value = String(item.value || "").toLowerCase().replace(/-/g, "_");
+                var label = "";
+                try { label = HV.nameOf(item.category, item.value).toLowerCase(); } catch (error) {}
+                var haystack = value + " " + label;
+                var left = rule.left.some(function (term) { return haystack.indexOf(term) >= 0; });
+                var right = rule.right.some(function (term) { return haystack.indexOf(term) >= 0; });
+                if (left === right) return;
+                var target = left ? 0 : 100;
+                var fit = 100 - Math.abs(Number(person.neoAxesVector[axisIndex]) - target);
+                weighted += fit * item.agree;
+                weightTotal += item.agree;
+            });
+        });
+        return weightTotal ? Math.round(weighted / weightTotal) : null;
+    }
     function scorePerson(person, office, answers, ideologies) {
         var relevant = allPositive(answers).filter(function (item) {
             return office.kind === "leader" || office.categories.indexOf(item.category) >= 0;
@@ -132,6 +179,10 @@ var HVGovernment = (function () {
         var matched = relevant.filter(function (item) { return (person.values || []).indexOf(item.value) >= 0; })
             .reduce(function (sum, item) { return sum + item.agree; }, 0);
         var valueFit = total ? Math.round(100 * matched / total) : 0;
+        if (person.portraitSource === "NeoAxes") {
+            var axisFit = axisProfileFit(person, relevant);
+            return axisFit == null ? 0 : axisFit;
+        }
         if (office.kind === "leader") {
             var rank = ideologies.findIndex(function (match) {
                 return (person.ideologies || []).indexOf(match.label) >= 0;
@@ -174,7 +225,7 @@ var HVGovernment = (function () {
         return '<button type="button" class="hvg-card ' + (office.kind === "leader" ? "leader" : "") + '" data-seat="' + index + '" aria-pressed="' + (state.selected === index) + '">' +
             '<small class="hvg-role">' + esc(office.title) + '</small>' + photo(person) +
             '<span class="hvg-name"><b>' + esc(person.name) + '</b><i>' + esc(tags) + '</i></span>' +
-            '<span class="hvg-fit">' + (person.portraitSource === "NeoAxes" ? '<span style="color:var(--text-dim)">NeoAxes profile · not scored</span>' : '<s><u style="width:' + score + '%"></u></s>' + score + '%') + '</span></button>';
+            '<span class="hvg-fit">' + ('<s><u style="width:' + score + '%"></u></s>' + score + '%') + '</span></button>';
     }
     function render() {
         if (!state) return;
@@ -186,7 +237,7 @@ var HVGovernment = (function () {
             var p = people.find(function (x) { return x.id === id; });
             return p ? scorePerson(p, offices[index], state.answers, state.ideologies) : 0;
         });
-        var scored = state.seats.map(function (id) { return people.find(function (p) { return p.id === id; }); }).filter(function (p) { return p && p.portraitSource !== "NeoAxes"; }).map(function (p, index) { return scorePerson(p, offices[state.seats.indexOf(p.id)], state.answers, state.ideologies); });
+        var scored = state.seats.map(function (id) { return people.find(function (p) { return p.id === id; }); }).filter(Boolean).map(function (p) { return scorePerson(p, offices[state.seats.indexOf(p.id)], state.answers, state.ideologies); });
         var avg = scored.length ? Math.round(scored.reduce(function (a, b) { return a + b; }, 0) / scored.length) : 0;
         var portraitCount = state.seats.filter(function (id) {
             var p = people.find(function (x) { return x.id === id; });
