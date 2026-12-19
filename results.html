@@ -27,6 +27,8 @@
             </div>
         </div>
 
+        <div id="hv-government" style="display:none"></div>
+
         <div id="hv-charts"></div>
 
         <div class="button-container">
@@ -47,6 +49,7 @@
     <script src="scoring.js"></script>
     <script src="share_image.js"></script>
     <script src="charts.js"></script>
+    <script src="government.js"></script>
     <script>
         let answers = HV.loadAnswers();
         const isCustomResult = () => localStorage.getItem('hvResultMode') === 'custom';
@@ -195,6 +198,7 @@
             renderLists();
             renderResults();
             fitNames();
+            if (typeof HVGovernment !== "undefined") HVGovernment.update(answers);
             if (typeof HVCharts !== "undefined") HVCharts.update(answers);
         }
 
