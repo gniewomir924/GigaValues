@@ -40,8 +40,8 @@ Each category has exactly two values above +0.50. All remaining values are zero 
 | Territorial Organization | Anti-Organizationalism | +0.90 |
 | Resource Management | Voluntaryism | +0.90 |
 | Resource Management | State Enterprise Revenue | +0.75 |
-| Philosophy | Existentialism | +0.75 |
-| Philosophy | Nihilism | +0.95 |
+| Philosophy | Virtue Ethics | +0.75 |
+| Philosophy 
 
 ## Important interpretation note
 
