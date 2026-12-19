@@ -22,6 +22,11 @@ var HVGovernment = (function () {
     }
     function personForValue(value) { return people.find(p => (p.values || []).includes(value)) || null; }
     function personForIdeology(label) { return people.find(p => (p.ideologies || []).includes(label)) || null; }
+    function personForCategories(categories, used) {
+        const pool = people.filter(p => p.candidatePool && !used.has(p.id) &&
+            (p.categories || []).some(category => categories.includes(category)));
+        return pool.length ? pool[0] : null;
+    }
     function addStyles() {
         if (document.getElementById('hv-government-style')) return;
         const style = document.createElement('style');
@@ -157,6 +162,10 @@ var HVGovernment = (function () {
         offices.forEach((office, index) => {
             const entry = index === 0 ? null : bestEntry(answers, office.categories);
             let person = index === 0 ? personForIdeology(leadingIdeology) : (entry ? personForValue(entry.value) : null);
+            if (!person) {
+                const fallbackCategories = index === 0 ? ['philosophy', 'authority', 'culture'] : office.categories;
+                person = personForCategories(fallbackCategories, used);
+            }
             if (person && used.has(person.id)) {
                 person = people.find(p => !used.has(p.id) && (p.values || []).some(v => office.categories.some(cat => HV.categoryOf[v] === cat))) || person;
             }
@@ -178,7 +187,7 @@ var HVGovernment = (function () {
         }
         box.innerHTML = '';
         const heading = document.createElement('h2'); heading.className = 'hv-gov-heading'; heading.textContent = 'Your Ideal Government';
-        const note = document.createElement('p'); note.className = 'hv-gov-note'; note.textContent = 'A playful cabinet assembled from your strongest positive answers. Historical associations are descriptive, not endorsements; an empty portfolio means the database has no suitable match yet.';
+        const note = document.createElement('p'); note.className = 'hv-gov-note'; note.textContent = 'A playful cabinet assembled from your strongest positive answers. Historical associations are descriptive, not endorsements; broad portfolio candidates are labelled separately from specific ideological matches.';
         box.append(heading, note, grid);
         if (associates.length) {
             const subheading = document.createElement('h3'); subheading.className = 'hv-gov-associates'; subheading.textContent = 'Other figures associated with your closest movements';
