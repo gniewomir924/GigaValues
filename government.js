@@ -182,7 +182,7 @@ var HVGovernment = (function () {
             return arr.concat(p ? (p.ideologies || []) : []);
         }, [])).size;
         var stats = '<div class="hvg-stat"><small>Average alignment</small><b>' + avg + '%</b><span>Illustrative portfolio fit</span></div>' +
-            '<div class="hvg-stat"><small>Portraits available</small><b>' + portraitCount + '/10</b><span>Historical images in this repository</span></div>' +
+            '<div class="hvg-stat"><small>Portraits available</small><b>' + portraitCount + '/10</b><span>Portraits shown in this cabinet</span></div>' +
             '<div class="hvg-stat"><small>Movements represented</small><b>' + movementCount + '</b><span>Distinct associations across the cabinet</span></div>' +
             '<div class="hvg-stat"><small>Seats filled</small><b>' + state.seats.filter(Boolean).length + '/10</b><span>Figures are not repeated</span></div>';
         var alternatives = selected ? rankedFor(currentOffice).filter(function (entry) {
