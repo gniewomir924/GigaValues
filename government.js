@@ -91,11 +91,25 @@ var HVGovernment = (function () {
     function loadPeople() {
         if (loaded) return Promise.resolve();
         loaded = true;
-        return fetch("data/government_people.json", { cache: "no-cache" }).then(function (response) {
-            if (!response.ok) throw new Error("Could not load historical figure database");
-            return response.json();
-        }).then(function (data) {
-            people = Array.isArray(data.people) ? data.people : [];
+        return Promise.all([
+            fetch("data/government_people.json", { cache: "no-cache" }).then(function (response) {
+                if (!response.ok) throw new Error("Could not load curated historical figure database");
+                return response.json();
+            }),
+            fetch("data/neoaxes_people.json", { cache: "no-cache" }).then(function (response) {
+                if (!response.ok) throw new Error("Could not load NeoAxes portrait collection");
+                return response.json();
+            })
+        ]).then(function (datasets) {
+            var curated = Array.isArray(datasets[0].people) ? datasets[0].people : [];
+            var imported = Array.isArray(datasets[1].people) ? datasets[1].people : [];
+            var names = new Set(curated.map(function (person) { return String(person.name || "").toLowerCase(); }));
+            people = curated.concat(imported.filter(function (person) {
+                var key = String(person.name || "").toLowerCase();
+                if (names.has(key)) return false;
+                names.add(key);
+                return true;
+            }));
         }).catch(function (error) {
             loaded = false;
             console.warn("Government figure database unavailable.", error);
@@ -198,7 +212,11 @@ var HVGovernment = (function () {
             (alternatives.length ? alternatives.map(function (entry) {
                 return '<button type="button" class="hvg-alt" data-pick="' + esc(entry.person.id) + '">' + photo(entry.person, true) + '<span><b>' + esc(entry.person.name) + '</b></span><em>' + entry.score + '%</em></button>';
             }).join("") : '<p class="hvg-meta">No other unused figures are mapped to this portfolio yet.</p>') +
-            '<div class="hvg-detail-actions"><button type="button" data-action="next">Next candidate ↻</button></div></aside>' :
+            '<div class="hvg-detail-actions"><button type="button" data-action="next">Next candidate ↻</button></div>' +
+            '<hr class="hvg-divider"><p class="hvg-alts-title">Find any NeoAxes historical figure</p>' +
+            '<input type="text" list="hvg-neoaxes-options" id="hvg-neoaxes-search" placeholder="Search all imported figures…" style="box-sizing:border-box;width:100%;padding:9px;border:1px solid var(--card-border);border-radius:9px;background:var(--card-bg);color:var(--text-primary);font:inherit;font-size:.78rem">' +
+            '<datalist id="hvg-neoaxes-options">' + people.filter(function (p) { return p.portraitSource === "NeoAxes"; }).map(function (p) { return "<option value=\"" + esc(p.name) + "\"></option>"; }).join("") + '</datalist>' +
+            '<div class="hvg-detail-actions"><button type="button" data-action="choose-search">Use selected figure</button></div></aside>' :
             '<aside class="hvg-detail"><p class="hvg-meta">No historical figures are available for this seat yet.</p></aside>';
         box.innerHTML = '<div class="hvg-head"><div><h2 class="hvg-title">Your Ideal Government</h2><p class="hvg-note">A fictional cabinet assembled from your quiz results. Historical associations are descriptive, not endorsements; the alignment scores are playful estimates.</p></div>' +
             '<div class="hvg-actions"><button type="button" data-action="best">Best cabinet</button><button type="button" data-action="shuffle">Shuffle</button></div></div>' +
@@ -225,6 +243,12 @@ var HVGovernment = (function () {
             else if (button.dataset.pick) {
                 state.seats[state.selected] = button.dataset.pick;
             } else if (button.dataset.action === "best") bestCabinet();
+            else if (button.dataset.action === "choose-search") {
+                var search = box.querySelector("#hvg-neoaxes-search");
+                var query = search ? search.value.trim().toLowerCase() : "";
+                var found = people.find(function (person) { return person.name.toLowerCase() === query; });
+                if (found) state.seats[state.selected] = found.id;
+            }
             else if (button.dataset.action === "shuffle") {
                 var used = new Set();
                 state.seats = offices.map(function (office) {
