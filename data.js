@@ -70,7 +70,11 @@ const resultsMapping = {
         "hierarchical_communism": "Hierarchical Communism",
         "cybernetic_socialism": "Cybernetic Socialism",
         "ghent_system": "Ghent System",
-        "pornocracy": "Pornocracy"
+        "pornocracy": "Pornocracy",
+        "national_distributism": "National Distributism",
+        "barter_trade": "Barter Trade",
+        "social_credit": "Social Credit",
+        "integral_humanism": "Integral Humanism"
     },
     "resource_management": {
         "Voluntaryism": "Voluntaryism",
@@ -84,7 +88,10 @@ const resultsMapping = {
         "Confiscatory_Taxation": "Confiscatory Taxation",
         "collective_distribution": "Collective Distribution",
         "regressive_taxation": "Regressive Taxation",
-        "state_enterprise_revenue": "State Enterprise Revenue"
+        "state_enterprise_revenue": "State Enterprise Revenue",
+        "negative_income_taxation": "Negative Income Taxation",
+        "tributary_system": "Tributary System",
+        "circulus": "Circulus"
     },
     "culture": {
         "postmodernism": "Postmodernism",
@@ -141,7 +148,14 @@ const resultsMapping = {
         "organic_statism": "Organic Statism",
         "sortition": "Sortition",
         "liquid_democracy": "Liquid Democracy",
-        "evil_statism": "Evil Statism"
+        "evil_statism": "Evil Statism",
+        "kratocracy": "Kratocracy",
+        "noocracy": "Noocracy",
+        "anocracy": "Anocracy",
+        "scientocracy": "Scientocracy",
+        "presidential": "Presidential",
+        "semi_presidential": "Semi-Presidential",
+        "parliamentary_republic": "Parliamentary Republic"
     },
     "nation": {
         "Cosmopolitanism": "Cosmopolitanism",
@@ -158,7 +172,8 @@ const resultsMapping = {
         "multiculturalism": "Multiculturalism",
         "individualism": "Individualism",
         "open_borders": "Open Borders",
-        "restrictionism": "Restrictionism"
+        "restrictionism": "Restrictionism",
+        "dynastic_loyalty": "Dynastic Loyalty"
     },
     "foreign": {
         "Isolationism": "Isolationism",
@@ -173,7 +188,9 @@ const resultsMapping = {
         "irredentism": "Irredentism",
         "pacifism": "Pacifism",
         "mercantilism": "Mercantilism",
-        "containment": "Containment"
+        "containment": "Containment",
+        "settlerism": "Settlerism",
+        "neo_colonialism": "Neo-Colonialism"
     },
     "technology": {
         "primitivism": "Primitivism",
@@ -1944,7 +1961,24 @@ const descriptions = {
     "TikTokianism": "A deliberately exaggerated TikTok-era meme ideology assembled from provocative, contradictory labels in the supplied meme. Its 11-value profile is a satirical classification, not a coherent political programme or endorsement. The positive racial-nationalism score reflects its role in the meme's deliberately provocative imagery; it does not endorse racial hierarchy, exclusion or discrimination. Social Darwinism is included as a historical ideological label, not as a scientific account of human worth.",
     "pornocracy": "A political-economic order in which the pornography industry and sexualised media wield dominant influence over markets, public attention and political power. Commercialised sexuality becomes a central organising force in economic and cultural life.",
     "abortionism": "Places abortion rights and access at the centre of cultural and social policy. It treats reproductive autonomy and the legal availability of abortion as defining priorities.",
-    "evil_statism": "Advocates an extreme form of statism in which the state seeks sweeping control over public institutions and private life. In this quiz, the term is a deliberately dystopian label for unchecked government power."
+    "evil_statism": "Advocates an extreme form of statism in which the state seeks sweeping control over public institutions and private life. In this quiz, the term is a deliberately dystopian label for unchecked government power.",
+    "national_distributism": "A distributist economic approach that seeks widely distributed ownership of productive property within a national community. It favours small farms, family businesses, cooperatives and locally rooted enterprises over concentrated corporate or state ownership.",
+    "barter_trade": "An exchange system in which goods and services are traded directly for other goods and services without money serving as the medium of exchange.",
+    "social_credit": "A monetary and economic reform tradition associated with C. H. Douglas. It argues that purchasing power can fall short of the prices of goods and proposes mechanisms such as a national dividend and price adjustment to address the gap.",
+    "integral_humanism": "A human-centred social and economic philosophy that considers material, social, intellectual and cultural dimensions of human life together, rather than treating economic growth as the sole measure of development.",
+    "negative_income_taxation": "A tax-and-transfer system in which people whose income falls below a defined threshold receive payments through the tax system, with support gradually decreasing as income rises.",
+    "tributary_system": "A political and fiscal arrangement in which subordinate territories or communities provide regular tribute to a dominant authority in exchange for recognition, protection, access or continued autonomy. Historical arrangements varied considerably.",
+    "circulus": "A circular-resource approach that aims to keep materials in productive use through reuse, repair, remanufacturing and recycling, reducing waste and demand for newly extracted resources.",
+    "kratocracy": "A form of rule in which political authority is held by those able to impose or maintain power through strength, rather than through democratic consent or an established legal mandate.",
+    "noocracy": "A proposed form of government in which political authority is entrusted to people regarded as especially wise, knowledgeable or intellectually capable.",
+    "anocracy": "A hybrid political regime combining elements of democratic competition and authoritarian rule, often featuring elections alongside substantial constraints on political rights or executive accountability.",
+    "scientocracy": "A proposed system in which public decisions are guided or made by scientific evidence and scientific expertise. It differs from technocracy, which generally emphasizes technical and managerial expertise more broadly.",
+    "presidential": "A system of government in which a separately elected president serves as head of state and head of government, with executive authority institutionally distinct from the legislature.",
+    "semi_presidential": "A system combining a directly elected president with a prime minister and cabinet that are responsible to the legislature; executive authority is shared between the two offices.",
+    "parliamentary_republic": "A republic in which the government is led by a prime minister or cabinet dependent on the confidence of the elected parliament, while a president generally performs head-of-state functions.",
+    "dynastic_loyalty": "A form of political allegiance centred on a ruling family or dynasty, with continuity and legitimacy associated with hereditary succession and personal loyalty to the dynasty.",
+    "settlerism": "A territorial or foreign-policy approach that promotes the establishment and expansion of permanent settlements by a population in a territory, often in contexts involving contested sovereignty or displacement.",
+    "neo_colonialism": "A relationship in which a formally independent state remains subject to substantial external influence through economic dependence, finance, trade, political pressure or security arrangements rather than direct colonial administration."
 };
 
 // Definition-based stance of each ideology: value id : score, from -1 (the ideology opposes it) to +1 (it matches it).
