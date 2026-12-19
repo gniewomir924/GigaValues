@@ -217,14 +217,29 @@ var HVGovernment = (function () {
         }
         return '<span class="hvg-initials" aria-hidden="true">' + esc(initials(person && person.name)) + '</span>';
     }
-    function card(index) {
+    var portfolioGroups = [
+        { title: "State & security", offices: [3, 4, 5, 6] },
+        { title: "Society & knowledge", offices: [7, 8] },
+        { title: "Economy & public works", offices: [2, 9] }
+    ];
+    function representativeIndex(indices) {
+        return indices.slice().sort(function (a, b) {
+            var pa = people.find(function (p) { return p.id === state.seats[a]; });
+            var pb = people.find(function (p) { return p.id === state.seats[b]; });
+            return scorePerson(pb, offices[b], state.answers, state.ideologies) - scorePerson(pa, offices[a], state.answers, state.ideologies);
+        })[0];
+    }
+    function visibleIndices() {
+        return [0, 1].concat(portfolioGroups.map(function (group) { return representativeIndex(group.offices); }));
+    }
+    function card(index, roleOverride) {
         var office = offices[index];
         var person = people.find(function (p) { return p.id === state.seats[index]; });
         if (!person) return "";
         var score = scorePerson(person, office, state.answers, state.ideologies);
         var tags = (person.ideologies || []).slice(0, 2).join(" · ") || (person.categories || []).join(" · ") || (person.neoAxesVector ? "Historical profile" : "Historical figure");
         return '<button type="button" class="hvg-card ' + (office.kind === "leader" ? "leader" : "") + '" data-seat="' + index + '" aria-pressed="' + (state.selected === index) + '">' +
-            '<small class="hvg-role">' + esc(office.title) + '</small>' + photo(person) +
+            '<small class="hvg-role">' + esc(roleOverride || office.title) + '</small>' + photo(person) +
             '<span class="hvg-name"><b>' + esc(person.name) + '</b><i>' + esc(tags) + '</i></span>' +
             '<span class="hvg-fit">' + ('<s><u style="width:' + score + '%"></u></s>' + score + '%') + '</span></button>';
     }
@@ -234,24 +249,26 @@ var HVGovernment = (function () {
         if (!box) return;
         var selected = people.find(function (p) { return p.id === state.seats[state.selected]; });
         var currentOffice = offices[state.selected];
+        var shownIndices = visibleIndices();
+        var shownSeats = shownIndices.map(function (index) { return state.seats[index]; });
         var scores = state.seats.map(function (id, index) {
             var p = people.find(function (x) { return x.id === id; });
             return p ? scorePerson(p, offices[index], state.answers, state.ideologies) : 0;
         });
-        var scored = state.seats.map(function (id) { return people.find(function (p) { return p.id === id; }); }).filter(Boolean).map(function (p) { return scorePerson(p, offices[state.seats.indexOf(p.id)], state.answers, state.ideologies); });
+        var scored = shownIndices.map(function (index) { var p = people.find(function (x) { return x.id === state.seats[index]; }); return p ? scorePerson(p, offices[index], state.answers, state.ideologies) : 0; }).filter(function (score) { return score >= 0; });
         var avg = scored.length ? Math.round(scored.reduce(function (a, b) { return a + b; }, 0) / scored.length) : 0;
-        var portraitCount = state.seats.filter(function (id) {
+        var portraitCount = shownSeats.filter(function (id) {
             var p = people.find(function (x) { return x.id === id; });
             return p && p.image;
         }).length;
-        var movementCount = new Set(state.seats.reduce(function (arr, id) {
+        var movementCount = new Set(shownSeats.reduce(function (arr, id) {
             var p = people.find(function (x) { return x.id === id; });
             return arr.concat(p ? (p.ideologies || []) : []);
         }, [])).size;
         var stats = '<div class="hvg-stat"><small>Average alignment</small><b>' + (scored.length ? avg + '%' : '—') + '</b><span>Estimated fit across available profiles</span></div>' +
-            '<div class="hvg-stat"><small>Portraits available</small><b>' + portraitCount + '/10</b><span>Portraits shown in this cabinet</span></div>' +
+            '<div class="hvg-stat"><small>Portraits available</small><b>' + portraitCount + '/5</b><span>Portraits shown in this cabinet</span></div>' +
             '<div class="hvg-stat"><small>Movements represented</small><b>' + movementCount + '</b><span>Distinct associations across the cabinet</span></div>' +
-            '<div class="hvg-stat"><small>Seats filled</small><b>' + state.seats.filter(Boolean).length + '/10</b><span>Figures are not repeated</span></div>';
+            '<div class="hvg-stat"><small>People shown</small><b>' + shownSeats.filter(Boolean).length + '/5</b><span>Two leaders and three portfolio representatives</span></div>';
         var alternatives = selected ? rankedFor(currentOffice).filter(function (entry) {
             return entry.person.id !== selected.id && state.seats.indexOf(entry.person.id) < 0;
         }).slice(0, 4) : [];
@@ -276,10 +293,7 @@ var HVGovernment = (function () {
             '<div class="hvg-actions"><button type="button" data-action="best">Best cabinet</button><button type="button" data-action="shuffle">Shuffle</button></div></div>' +
             '<div class="hvg-stats">' + stats + '</div><div class="hvg-main"><div class="hvg-cabinet">' +
             '<div class="hvg-leaders">' + card(0) + card(1) + '</div>' +
-            '<div class="hvg-groups">' +
-            '<section class="hvg-group"><h3>State &amp; security</h3><div class="hvg-group-grid">' + [3,4,5,6].map(function (i) { return card(i); }).join("") + '</div></section>' +
-            '<section class="hvg-group"><h3>Society &amp; knowledge</h3><div class="hvg-group-grid">' + [7,8].map(function (i) { return card(i); }).join("") + '</div></section>' +
-            '<section class="hvg-group"><h3>Economy &amp; public works</h3><div class="hvg-group-grid">' + [2,9].map(function (i) { return card(i); }).join("") + '</div></section>' +
+            '<div class="hvg-groups">' + portfolioGroups.map(function (group) { var index = representativeIndex(group.offices); return '<section class="hvg-group"><h3>' + esc(group.title) + '</h3><div class="hvg-group-grid">' + card(index, group.title) + '</div></section>'; }).join("") +
             '</div></div>' +
             detail + '</div><p class="hvg-foot">This is a fictional results visualisation, not a recommendation for real-world appointments or policies. Historical figures may have held views that differ substantially from the values represented here. Historical profiles are compared using a cautious crosswalk between matching quiz themes and profile dimensions; unrecognised answers are left out rather than guessed. Scores are approximate, not historical verdicts.</p>';
         box.querySelectorAll("img.hvg-photo").forEach(function (img) {
