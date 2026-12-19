@@ -1,4 +1,4 @@
-/* Interactive cabinet panel for GigaValues, inspired by NeoAxes' cabinet layout. */
+/* Interactive historical cabinet panel for GigaValues. */
 var HVGovernment = (function () {
     var people = [];
     var loaded = false;
@@ -85,6 +85,7 @@ var HVGovernment = (function () {
           "@media(max-width:980px){#hv-government .hvg-main{grid-template-columns:1fr;}#hv-government .hvg-detail{order:2;}#hv-government .hvg-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}",
           "@media(max-width:650px){#hv-government .hvg-leaders{grid-template-columns:1fr;}#hv-government .hvg-ministers{grid-template-columns:repeat(2,minmax(0,1fr));}#hv-government .hvg-card{grid-template-columns:44px minmax(0,1fr);padding:11px 9px;}#hv-government .hvg-photo,#hv-government .hvg-initials{width:44px;height:52px;}#hv-government .hvg-card.leader .hvg-photo,#hv-government .hvg-card.leader .hvg-initials{width:58px;height:68px;}}",
           "@media(max-width:380px){#hv-government .hvg-ministers{grid-template-columns:1fr;}#hv-government .hvg-stats{grid-template-columns:1fr 1fr;}}"
+#hv-government .hvg-head{padding:18px 20px;border:1px solid var(--card-border);border-radius:18px;background:linear-gradient(120deg,var(--card-bg),var(--accent-soft));align-items:center;}#hv-government .hvg-title{letter-spacing:-.035em;font-size:clamp(1.55rem,3vw,2.2rem);}#hv-government .hvg-note{max-width:620px;}#hv-government .hvg-stats{gap:8px;}#hv-government .hvg-stat{border-radius:10px;box-shadow:none;background:transparent;}#hv-government .hvg-main{grid-template-columns:minmax(0,1.35fr) minmax(270px,.8fr);gap:18px;}#hv-government .hvg-cabinet{gap:18px;}#hv-government .hvg-leaders{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}#hv-government .hvg-card{border-radius:12px;box-shadow:none;}#hv-government .hvg-card:before{height:2px;}#hv-government .hvg-card.leader{grid-template-columns:76px minmax(0,1fr);grid-template-areas:'role role' 'face name' 'fit fit';min-height:145px;padding:16px;border-radius:16px;background:var(--card-bg);}#hv-government .hvg-card.leader .hvg-photo,#hv-government .hvg-card.leader .hvg-initials{width:76px;height:88px;border-radius:9px;}#hv-government .hvg-card.leader .hvg-name b{font-size:1.04rem;}#hv-government .hvg-groups{display:grid;gap:14px;}#hv-government .hvg-group{padding:12px;border:1px solid var(--card-border);border-radius:14px;background:var(--card-bg);}#hv-government .hvg-group h3{margin:0 0 10px;font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent-primary);}#hv-government .hvg-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}#hv-government .hvg-group .hvg-card{grid-template-columns:48px minmax(0,1fr);grid-template-areas:'role role' 'face name' 'fit fit';padding:10px;}#hv-government .hvg-group .hvg-photo,#hv-government .hvg-group .hvg-initials{width:48px;height:56px;border-radius:8px;}#hv-government .hvg-detail{position:sticky;top:14px;border-radius:14px;box-shadow:none;}#hv-government .hvg-person .hvg-photo,#hv-government .hvg-person .hvg-initials{border-radius:9px;}#hv-government .hvg-alt{border-bottom:1px solid var(--card-border);border-radius:0;padding:9px 3px;}#hv-government .hvg-foot{max-width:900px;margin:14px auto 0;text-align:center;}@media(max-width:980px){#hv-government .hvg-main{grid-template-columns:1fr;}#hv-government .hvg-detail{position:static;}}@media(max-width:650px){#hv-government .hvg-leaders{grid-template-columns:1fr;}#hv-government .hvg-group-grid{grid-template-columns:1fr 1fr;}#hv-government .hvg-card.leader{grid-template-columns:64px minmax(0,1fr);}#hv-government .hvg-card.leader .hvg-photo,#hv-government .hvg-card.leader .hvg-initials{width:64px;height:74px;}}@media(max-width:420px){#hv-government .hvg-group-grid{grid-template-columns:1fr;}}
         ].join("");
         document.head.appendChild(style);
     }
@@ -124,7 +125,7 @@ var HVGovernment = (function () {
         });
         return list;
     }
-    // Crosswalk GigaValues answers to the 20 NeoAxes dimensions.
+    // Crosswalk GigaValues answers to the imported 20-dimension historical profiles.
     // Only explicit directional terms are used; unrecognised answers do not invent a pole.
     var axisRules = [
         { id:"econ", categories:["economics","resource_management"], left:["socialis","communis","collectiv","cooperativ","solidarit","redistribut","parecon","mutual"], right:["market","capital","laissez","privat","voluntar","free_trade","corporat"] },
@@ -179,7 +180,7 @@ var HVGovernment = (function () {
         var matched = relevant.filter(function (item) { return (person.values || []).indexOf(item.value) >= 0; })
             .reduce(function (sum, item) { return sum + item.agree; }, 0);
         var valueFit = total ? Math.round(100 * matched / total) : 0;
-        if (person.portraitSource === "NeoAxes") {
+        if (person.neoAxesVector && person.neoAxesAxes) {
             var axisFit = axisProfileFit(person, relevant);
             return axisFit == null ? 0 : axisFit;
         }
@@ -221,7 +222,7 @@ var HVGovernment = (function () {
         var person = people.find(function (p) { return p.id === state.seats[index]; });
         if (!person) return "";
         var score = scorePerson(person, office, state.answers, state.ideologies);
-        var tags = (person.ideologies || []).slice(0, 2).join(" · ") || (person.categories || []).join(" · ") || (person.portraitSource === "NeoAxes" ? "NeoAxes historical profile" : "Historical figure");
+        var tags = (person.ideologies || []).slice(0, 2).join(" · ") || (person.categories || []).join(" · ") || (person.neoAxesVector ? "Historical profile" : "Historical figure");
         return '<button type="button" class="hvg-card ' + (office.kind === "leader" ? "leader" : "") + '" data-seat="' + index + '" aria-pressed="' + (state.selected === index) + '">' +
             '<small class="hvg-role">' + esc(office.title) + '</small>' + photo(person) +
             '<span class="hvg-name"><b>' + esc(person.name) + '</b><i>' + esc(tags) + '</i></span>' +
@@ -259,7 +260,7 @@ var HVGovernment = (function () {
             '<div class="hvg-person">' + photo(selected) + '<div><h3>' + esc(selected.name) + '</h3><p>' + esc((selected.ideologies || []).join(" · ") || (selected.categories || []).join(" · ")) + '</p></div></div>' +
             '<p class="hvg-association">' + esc(selected.association || "Historical figure included in the curated database.") + '</p>' +
             '<div class="hvg-meta"><b>Associated values:</b> ' + esc((selected.values || []).join(", ") || "Not specified") + '</div>' +
-            (selected.neoAxesVector ? '<div class="hvg-meta" style="margin-top:7px"><b>NeoAxes 20-axis profile:</b> ' + esc(selected.neoAxesVector.join(" · ")) + ' <span>(0–100; 50 is neutral)</span></div>' : '') +
+            ('') +
             (selected.sourceUrl ? '<div class="hvg-meta" style="margin-top:7px"><b>Portrait:</b> ' + esc(selected.license || "licence details") + ' · ' + esc(selected.artist || "creator not listed") + ' · <a href="' + esc(selected.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Original source</a></div>' : '') +
             '<hr class="hvg-divider"><p class="hvg-alts-title">Also in the running</p>' +
             (alternatives.length ? alternatives.map(function (entry) {
@@ -268,15 +269,19 @@ var HVGovernment = (function () {
             '<div class="hvg-detail-actions"><button type="button" data-action="next">Next candidate ↻</button></div>' +
             '<hr class="hvg-divider"><p class="hvg-alts-title">Find any NeoAxes historical figure</p>' +
             '<input type="text" list="hvg-neoaxes-options" id="hvg-neoaxes-search" placeholder="Search all imported figures…" style="box-sizing:border-box;width:100%;padding:9px;border:1px solid var(--card-border);border-radius:9px;background:var(--card-bg);color:var(--text-primary);font:inherit;font-size:.78rem">' +
-            '<datalist id="hvg-neoaxes-options">' + people.filter(function (p) { return p.portraitSource === "NeoAxes"; }).map(function (p) { return "<option value=\"" + esc(p.name) + "\"></option>"; }).join("") + '</datalist>' +
+            '<datalist id="hvg-neoaxes-options">' + people.filter(function (p) { return p.neoAxesVector && p.neoAxesAxes; }).map(function (p) { return "<option value=\"" + esc(p.name) + "\"></option>"; }).join("") + '</datalist>' +
             '<div class="hvg-detail-actions"><button type="button" data-action="choose-search">Use selected figure</button></div></aside>' :
             '<aside class="hvg-detail"><p class="hvg-meta">No historical figures are available for this seat yet.</p></aside>';
         box.innerHTML = '<div class="hvg-head"><div><h2 class="hvg-title">Your Ideal Government</h2><p class="hvg-note">A fictional cabinet assembled from your quiz results. Historical associations are descriptive, not endorsements; the alignment scores are playful estimates.</p></div>' +
             '<div class="hvg-actions"><button type="button" data-action="best">Best cabinet</button><button type="button" data-action="shuffle">Shuffle</button></div></div>' +
             '<div class="hvg-stats">' + stats + '</div><div class="hvg-main"><div class="hvg-cabinet">' +
             '<div class="hvg-leaders">' + card(0) + card(1) + '</div>' +
-            '<div class="hvg-ministers">' + offices.slice(2).map(function (_, offset) { return card(offset + 2); }).join("") + '</div></div>' +
-            detail + '</div><p class="hvg-foot">This is a fictional results visualisation, not a recommendation for real-world appointments or policies. Historical figures may have held views that differ substantially from the values represented here. NeoAxes figures are compared using a cautious crosswalk between matching GigaValues answer themes and NeoAxes axes; unrecognised answers are left out rather than guessed. Scores are approximate, not historical verdicts.</p>';
+            '<div class="hvg-groups">' +
+            '<section class="hvg-group"><h3>State &amp; security</h3><div class="hvg-group-grid">' + [3,4,5,6].map(function (i) { return card(i); }).join("") + '</div></section>' +
+            '<section class="hvg-group"><h3>Society &amp; knowledge</h3><div class="hvg-group-grid">' + [7,8].map(function (i) { return card(i); }).join("") + '</div></section>' +
+            '<section class="hvg-group"><h3>Economy &amp; public works</h3><div class="hvg-group-grid">' + [2,9].map(function (i) { return card(i); }).join("") + '</div></section>' +
+            '</div></div>' +
+            detail + '</div><p class="hvg-foot">This is a fictional results visualisation, not a recommendation for real-world appointments or policies. Historical figures may have held views that differ substantially from the values represented here. Historical profiles are compared using a cautious crosswalk between matching quiz themes and profile dimensions; unrecognised answers are left out rather than guessed. Scores are approximate, not historical verdicts.</p>';
         box.querySelectorAll("img.hvg-photo").forEach(function (img) {
             img.addEventListener("error", function () {
                 var fallback = document.createElement("span");
