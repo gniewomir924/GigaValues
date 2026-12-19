@@ -438,17 +438,27 @@ const HV = (function () {
             rank[j] = { label: labels[j], rankScore: likelihood };
         }
 
-        const best = Math.max.apply(null, rank.map(item => item.rankScore));
-        const total = rank.reduce((sum, item) => sum + Math.exp(item.rankScore - best), 0);
-        return rank
-            .map(item => Object.assign(countsOf(answers, item.label), {
-                key: item.label,
-                label: item.label,
-                rankScore: item.rankScore,
-                probability: Math.exp(item.rankScore - best) / total,
-                match: matchOf(answers, item.label)
-            }))
-            .sort(compareItems);
+        // Display probabilities are based on average compatibility, not raw Bayesian
+        // likelihood. Raw likelihood compounds with every answer and can make all
+        // percentages collapse as answer count grows. Compatibility is averaged over
+        // non-neutral answers in matchOf(), so answer count alone does not dilute it.
+        const ranked = rank.map(item => Object.assign(countsOf(answers, item.label), {
+            key: item.label,
+            label: item.label,
+            rankScore: item.rankScore,
+            match: matchOf(answers, item.label)
+        }));
+        const PROBABILITY_TEMPERATURE = 0.15;
+        const bestMatch = Math.max.apply(null, ranked.map(item => item.match));
+        const weights = ranked.map(item => Math.exp((item.match - bestMatch) / PROBABILITY_TEMPERATURE));
+        const total = weights.reduce((sum, value) => sum + value, 0) || 1;
+        ranked.forEach((item, index) => { item.probability = weights[index] / total; });
+        return ranked.sort((a, b) =>
+            (b.match - a.match) ||
+            (b.identicalCount - a.identicalCount) ||
+            (b.totalRequired - a.totalRequired) ||
+            (labelOrder[a.label] - labelOrder[b.label])
+        );
     }
 
     // Match: how well one ideology fits your answers, 0 to 1. For every value you answered, your agreement is
