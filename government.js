@@ -106,10 +106,6 @@ var HVGovernment = (function () {
         ]).then(function (datasets) {
             var curated = Array.isArray(datasets[0].people) ? datasets[0].people : [];
             var imported = Array.isArray(datasets[1].people) ? datasets[1].people : [];
-            // Exclude Adolf Hitler from all cabinet recommendations and manual selection.
-            // Historical data may remain in the source archive, but must not be presented as a viable office-holder.
-            curated = curated.filter(function (person) { return person.id !== "neoaxes_adolf_hitler" && String(person.name || "").toLowerCase() !== "adolf hitler"; });
-            imported = imported.filter(function (person) { return person.id !== "neoaxes_adolf_hitler" && String(person.name || "").toLowerCase() !== "adolf hitler"; });
             var names = new Set(curated.map(function (person) { return String(person.name || "").toLowerCase(); }));
             people = curated.concat(imported.filter(function (person) {
                 var key = String(person.name || "").toLowerCase();
@@ -176,7 +172,12 @@ var HVGovernment = (function () {
                 weightTotal += item.agree;
             });
         });
-        return weightTotal ? Math.round(weighted / weightTotal) : null;
+        if (!weightTotal) return null;
+        // The imported profiles are approximate crosswalks, not direct measurements
+        // of the quiz's values. Shrink extreme scores toward neutral so one matching
+        // dimension cannot produce a misleading 100% cabinet recommendation.
+        var rawFit = weighted / weightTotal;
+        return Math.round(50 + (rawFit - 50) * 0.55);
     }
     function scorePerson(person, office, answers, ideologies) {
         var relevant = allPositive(answers).filter(function (item) {
