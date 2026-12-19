@@ -374,5 +374,7 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henry_George.jpg"
     }
   ],
-  "imagePolicy": "Use genuine photographs or historical portraits from Wikimedia Commons; retain source, creator and licence metadata. Never use AI-generated portraits."
+  "imagePolicy": "Use genuine photographs or historical portraits from Wikimedia Commons; retain source, creator and licence metadata. Never use AI-generated portraits.",
+  "candidatePoolTarget": 500,
+  "candidatePoolSource": "Wikidata occupation-based discovery; broad portfolio candidates are kept separate from hand-curated ideology/value associations."
 }
