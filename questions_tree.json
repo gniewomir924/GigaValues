@@ -207,6 +207,10 @@
         {
           "text": "Prioritize workers, farmers and productive businesses over rent-seeking and speculative finance, regardless of ownership model",
           "next": "producerism"
+        },
+        {
+          "text": "An economy where sexualised media, attention and the commercialisation of sexuality dominate political influence and business",
+          "next": "pornocracy"
         }
       ]
     },
@@ -402,6 +406,9 @@
     },
     {
       "id": "producerism"
+    },
+    {
+      "id": "pornocracy"
     }
   ],
   "resource_management": [
@@ -579,6 +586,10 @@
         {
           "text": "Keeping religion out of government and public institutions, so that law and schools stay neutral among faiths and non-belief",
           "next": "secularism"
+        },
+        {
+          "text": "Make abortion rights and access a defining priority of cultural and social reform",
+          "next": "abortionism"
         }
       ]
     },
@@ -708,6 +719,9 @@
     },
     {
       "id": "secularism"
+    },
+    {
+      "id": "abortionism"
     }
   ],
   "authority": [
@@ -890,6 +904,10 @@
         {
           "text": "A state conceived as a living organism, in which classes, estates, regions and institutions are organs with fixed duties under a guiding central authority",
           "next": "organic_statism"
+        },
+        {
+          "text": "A deliberately dystopian state claiming sweeping authority over public and private life",
+          "next": "evil_statism"
         }
       ]
     },
@@ -1010,6 +1028,9 @@
     },
     {
       "id": "sortition"
+    },
+    {
+      "id": "evil_statism"
     }
   ],
   "nation": [
