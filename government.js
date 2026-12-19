@@ -26,7 +26,7 @@ var HVGovernment = (function () {
         if (document.getElementById('hv-government-style')) return;
         const style = document.createElement('style');
         style.id = 'hv-government-style';
-        style.textContent = \`
+        style.textContent = `
           #hv-government { width:100%; margin:22px 0 10px; }
           #hv-government .hv-gov-heading { margin:0 0 5px; font-size:1.55rem; text-align:center; }
           #hv-government .hv-gov-note { margin:0 auto 16px; max-width:760px; text-align:center; color:var(--text-dim); font-size:.86rem; line-height:1.55; }
@@ -44,7 +44,7 @@ var HVGovernment = (function () {
           #hv-government .hv-gov-associates { margin:18px 0 9px; font-size:1.05rem; }
           #hv-government .hv-gov-footnote { margin:12px 4px 0; color:var(--text-dim); font-size:.72rem; line-height:1.5; }
           @media(max-width:650px) { #hv-government .hv-gov-grid { grid-template-columns:1fr; } #hv-government .hv-gov-card:first-child { grid-column:auto; } }
-        \`;
+        `;
         document.head.appendChild(style);
     }
     async function loadPeople() {
@@ -82,6 +82,23 @@ var HVGovernment = (function () {
                 img.src = info.thumburl;
                 img.dataset.portraitSource = info.descriptionurl || '';
                 img.title = 'Portrait source: Wikimedia Commons — ' + valid.title;
+                const copy = img.parentNode.querySelector('.hv-gov-copy');
+                if (copy && !copy.querySelector('.hv-gov-attribution')) {
+                    const credit = document.createElement('small');
+                    credit.className = 'hv-gov-attribution';
+                    const license = ((info.extmetadata || {}).LicenseShortName || {}).value || 'licence details';
+                    const artist = ((info.extmetadata || {}).Artist || {}).value || 'Wikimedia Commons contributor';
+                    credit.textContent = 'Portrait: ' + artist + ' · ' + license;
+                    if (info.descriptionurl) {
+                        const link = document.createElement('a');
+                        link.href = info.descriptionurl;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                        link.textContent = 'Source';
+                        credit.append(' · ', link);
+                    }
+                    copy.appendChild(credit);
+                }
             }
         } catch (e) { /* local asset remains the fallback */ }
     }
