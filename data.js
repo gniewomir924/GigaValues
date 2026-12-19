@@ -69,7 +69,8 @@ const resultsMapping = {
         "corporatocracy": "Corporatocracy",
         "hierarchical_communism": "Hierarchical Communism",
         "cybernetic_socialism": "Cybernetic Socialism",
-        "ghent_system": "Ghent System"
+        "ghent_system": "Ghent System",
+        "pornocracy": "Pornocracy"
     },
     "resource_management": {
         "Voluntaryism": "Voluntaryism",
@@ -104,7 +105,8 @@ const resultsMapping = {
         "alternative_modernism": "Alternative Modernism",
         "secular_humanism": "Secular Humanism",
         "futurism": "Futurism",
-        "secularism": "Secularism"
+        "secularism": "Secularism",
+        "abortionism": "Abortionism"
     },
     "authority": {
         "theocracy": "Theocracy",
@@ -138,7 +140,8 @@ const resultsMapping = {
         "productive_democracy": "Productive Democracy",
         "organic_statism": "Organic Statism",
         "sortition": "Sortition",
-        "liquid_democracy": "Liquid Democracy"
+        "liquid_democracy": "Liquid Democracy",
+        "evil_statism": "Evil Statism"
     },
     "nation": {
         "Cosmopolitanism": "Cosmopolitanism",
@@ -573,7 +576,8 @@ const ideologyGroups = {
         "Anarcho-Fascism"
     ],
     "Meme": [
-        "Gigaism"
+        "Gigaism",
+        "TikTokianism"
     ]
 };
 
@@ -1436,7 +1440,8 @@ const labelColors = {
     "Burgundian System": "#1b122c",
     "Russian Imperial Cult": "#3a152d",
     "Nihilist Anarchism": "#5b3a72",
-    "Gigaism": "#8A2BE2"
+    "Gigaism": "#8A2BE2",
+    "TikTokianism": "#FF1744"
 };
 
 const descriptions = {
@@ -1932,7 +1937,8 @@ const descriptions = {
     "terrorism": "A strategy involving politically or ideologically motivated violence, or threats of such violence, intended to intimidate a wider population or coerce governments and other authorities. Definitions vary across legal systems and scholarship; in this taxonomy, the term refers to violence directed at civilians or other non-combatants, and is distinct from conventional warfare, coups and nonviolent protest.",
     "democratization": "The process through which a political system becomes more open, representative and accountable, extending meaningful political participation and competition. It can include free and fair elections, civil liberties, pluralism, an independent judiciary, legislative oversight and peaceful transfers of power. Democratization describes a process and its direction, not a single constitutional model or a guarantee that democratic institutions will endure.",
     "post_structuralism": "A current of thought, associated with Foucault, Derrida and Deleuze, holding that meaning, truth and identity are not fixed or given but produced by language, power and shifting social structures. It reads texts and institutions for the hidden hierarchies and exclusions behind them, distrusts universal systems and claims to neutral objectivity, and treats the self as made rather than found.",
-    "Gigaism": "A deliberately unserious, terminally online meme ideology. Here, GIGA means maximum cringe, absurdity or cursedness, not moral goodness. Its contradictory mix of political labels is a surface-level shitpost classification rather than a serious programme or endorsement. Scores rate meme-cursedness, not ethical merit; the +1.00 assigned to racial nationalism marks it as maximally cursed and does not endorse racial hierarchy or discrimination."
+    "Gigaism": "A deliberately unserious, terminally online meme ideology. Here, GIGA means maximum cringe, absurdity or cursedness, not moral goodness. Its contradictory mix of political labels is a surface-level shitpost classification rather than a serious programme or endorsement. Scores rate meme-cursedness, not ethical merit; the +1.00 assigned to racial nationalism marks it as maximally cursed and does not endorse racial hierarchy or discrimination.",
+    "TikTokianism": "A deliberately exaggerated TikTok-era meme ideology assembled from provocative, contradictory labels in the supplied meme. Its 11-value profile is a satirical classification, not a coherent political programme or endorsement. The positive racial-nationalism score reflects its role in the meme's deliberately provocative imagery; it does not endorse racial hierarchy, exclusion or discrimination. Social Darwinism is included as a historical ideological label, not as a scientific account of human worth."
 };
 
 // Definition-based stance of each ideology: value id : score, from -1 (the ideology opposes it) to +1 (it matches it).
@@ -2223,7 +2229,8 @@ const ideologyScores = {
     "Paetel's National Bolshevism": "state_socialism:1|councilism:1|cultural_nationalism:1|alter_globalism:0.8|collective_distribution:0.5|alternative_modernism:0.6|irredentism:0.5|romantic_nationalism:0.4|partocracy:0.4|laissez_faire:-1|representative_democracy:-1|Cosmopolitanism:-0.8|racial_nationalism:-0.8|Globalism:-0.7|civil_liberalism:-0.7|individualism:-0.7|materialism:0.62|monism:0.55|deontology:-0.5|pluralism:-0.49|dualism:-0.36|naturalism:0.36|rationalism:-0.3|stoicism:0.24|reformism:-0.7|revolutionism:0.9|evolutionism:0.7|electoralism:-1|democratization:-1|islamic_economics:-0.05|producerism:0.38|restrictionism:0.3",
     "National Radicalism": "social_market:0.15|rhine_capitalism:0.1|paternalistic_capitalism:0.45|social_solidarity_economy:0.35|ordnungspolitik:0.1|residualism:-0.4|basic_income_capitalism:-0.6|laissez_faire:-1|countereconomics:-0.8|state_capitalism:0.3|state_socialism:-0.6|dirigisme:0.7|keynesianism:0.25|third_way:-0.45|neo_corporatism:0.3|corporatism:1|social_corporatism:0.4|state_corporatism:1|yellow_socialism:0.75|mutualism:-0.2|guild_socialism:0.25|syndicalism:0.15|market_socialism:-0.5|free_socialism:-0.9|communization:-1|utopian_socialism:-0.85|mutual_distributism:0.3|social_distributism:0.55|agrarian_socialism:-0.4|distributism:0.7|feudalism:-0.35|cameralism:0.45|free_market_distributism:0.1|parecon:-0.75|corporatocracy:-0.9|hierarchical_communism:-0.85|cybernetic_socialism:-0.5|ghent_system:0.15|primitivism:-0.85|neoluddism:-0.45|agrarianism:0.3|conservationism:0.35|environmentalism:-0.1|instrumentalism:0.5|industrialism:0.5|post_industrialism:-0.4|ecomodernism:-0.15|technogaianism:-0.3|prometheanism:0.35|technocapitalism:-0.75|extropianism:-0.8|techno_fatalism:-0.5|transhumanism:-0.95|posthumanism:-1|convivialism:0.15|postmodernism:-1|civil_liberalism:-1|progressivism:-0.9|social_progressivism:-1|conservative_liberalism:-0.75|liberal_conservatism:-0.65|progressive_conservatism:-0.45|conservatism:0.15|traditionalist_conservatism:0.34|reactionaryism:-0.23|paleoconservatism:0.45|neoreactionaryism:-0.55|religious_traditionalism:1|perennial_traditionalism:0.2|reactionary_modernism:0.8|alternative_modernism:0.65|secular_humanism:-1|amoralism:-1|futurism:0.25|civil_libertarianism:-1|permissivism:-1|civic_paternalism:0.8|legal_moralism:0.9|securitism:0.75|disciplinarianism:0.9|regimentalism:0.85|totalism:0.8|retributivism:0.7|reputationalism:0.4|theocracy:0.35|absolute:-0.3|ethical_statism:1|religious_authoritarianism:0.8|autocracy:0.9|anarchism:-1|partocracy:-0.6|representative_democracy:-1|referendum_democracy:-0.55|councilism:-0.4|communalism:-0.5|digital_democracy:-0.7|constitutional:-0.75|minarchism:-0.95|meritocracy:0.3|technocracy:0.15|stratocracy:0.55|aristocracy:0.2|anarcho_monarchism:-0.95|neocameralism:-0.85|syndicracy:0.45|demarchy:-0.85|polycentrism:-0.8|oligarchy:-0.5|semi_constitutional:-0.45|ochlocracy:-0.85|deliberative_democracy:-0.75|organic_democracy:0.6|productive_democracy:0.45|organic_statism:0.9|Isolationism:0.1|Non_Interventionism:0.15|Realpolitik:0.6|Imperialism:0.55|Interventionism:0.2|Globalism:-0.7|armed_neutrality:0.25|Internationalism:-0.7|alter_globalism:-0.45|irredentism:0.6|pacifism:-0.95|mercantilism:0.6|Cosmopolitanism:-1|civic_nationalism:-0.7|cultural_nationalism:0.9|religious_nationalism:0.9|ethnic_nationalism:1|pan_nationalism:0.35|racial_nationalism:0.65|Tribalism:0.4|egoism:-1|communitarianism:0.8|romantic_nationalism:0.7|civilizationism:0.55|multiculturalism:-1|municipalism:-0.15|confederalism:-0.65|federalism:-0.6|regionalism:-0.35|centralism:0.8|hypercentralism:0.3|subsidiarity:0.25|suzerainty:0.3|anti_organizationalism:-1|patchwork:-0.9|panarchy:-1|Voluntaryism:-0.95|lvt:0.15|mixed_lvt:0.2|tariff_funding:0.65|fair_tax:-0.3|flat_taxation:-0.35|Progressive_Taxation:0.45|Confiscatory_Taxation:0.35|collective_distribution:0.2|regressive_taxation:-0.4|state_enterprise_revenue:0.6|thomism:0.8|individualism:-0.85|naturalism:-0.8|rationalism:-0.72|materialism:-0.72|idealism:0.72|existentialism:-0.72|military_coup:0.25|electoralism:-1|secessionism:-0.9|democratization:-0.42|islamic_economics:0.27|stakeholder_capitalism:0.27|producerism:0.35|mass_surveillance:0.4|free_speech_absolutism:-0.4|rehabilitationism:-0.4|open_borders:-0.4|restrictionism:0.4|secularism:-0.4|post_structuralism:-0.9",
     "Anarcho-Fascism": "patchwork:0.9|subsidiarity:0.6|confederalism:0.5|centralism:-0.8|hypercentralism:-1|Tribalism:0.6|civilizationism:0.5|communitarianism:0.5|ethnic_nationalism:0.4|Cosmopolitanism:-1|multiculturalism:-0.7|armed_neutrality:0.6|Globalism:-1|traditionalist_conservatism:0.4|reactionaryism:0.4|social_progressivism:-0.9|progressivism:-0.8|civil_liberalism:-0.6|anarchism:0.7|ethical_statism:0.7|mutualism:0.61|corporatism:0.5|laissez_faire:0.56|individualism:-0.46|utilitarianism:-0.7|naturalism:-0.64|rationalism:-0.61|idealism:0.55|pragmatism:-0.5|materialism:-0.46|stoicism:0.45|empiricism:-0.43|secessionism:0.9|islamic_economics:0.16|stakeholder_capitalism:0.03|producerism:0.46",
-    "Gigaism": "laissez_faire:0.75|countereconomics:0.95|primitivism:0.85|neoluddism:0.9|postmodernism:0.95|reactionary_modernism:0.85|permissivism:0.9|free_speech_absolutism:0.85|revolutionism:0.75|general_strike:0.65|anarchism:0.9|anarcho_monarchism:0.85|Realpolitik:0.85|mercantilism:0.75|racial_nationalism:1|multiculturalism:0.9|confederalism:0.85|anti_organizationalism:0.9|Voluntaryism:0.9|state_enterprise_revenue:0.75|virtue_ethics:0.95|terrorism:-1|social_darwinism:-1|mass_surveillance:-0.75|Imperialism:-0.75|ethnic_nationalism:-0.75|hypercentralism:-0.75|Confiscatory_Taxation:-0.5|regressive_taxation:-0.5|legal_moralism:-0.5|autocracy:-0.5|stratocracy:-0.5|third_way:-0.5|ordnungspolitik:-0.5|dirigisme:-0.25|distributism:-0.25|parecon:-0.25|ecomodernism:-0.25|techno_fatalism:-0.25|conservative_liberalism:-0.25|liberal_conservatism:-0.25|disciplinarianism:-0.25|retributivism:-0.25|reformism:-0.25|negotiated_transition:-0.25|partocracy:-0.25|meritocracy:-0.25|oligarchy:-0.25|Interventionism:-0.25|restrictionism:-0.25|centralism:-0.25|pragmatism:-0.25|stoicism:-0.25|deontology:-0.25"
+    "Gigaism": "laissez_faire:0.75|countereconomics:0.95|primitivism:0.85|neoluddism:0.9|postmodernism:0.95|reactionary_modernism:0.85|permissivism:0.9|free_speech_absolutism:0.85|revolutionism:0.75|general_strike:0.65|anarchism:0.9|anarcho_monarchism:0.85|Realpolitik:0.85|mercantilism:0.75|racial_nationalism:1|multiculturalism:0.9|confederalism:0.85|anti_organizationalism:0.9|Voluntaryism:0.9|state_enterprise_revenue:0.75|virtue_ethics:0.95|terrorism:-1|social_darwinism:-1|mass_surveillance:-0.75|Imperialism:-0.75|ethnic_nationalism:-0.75|hypercentralism:-0.75|Confiscatory_Taxation:-0.5|regressive_taxation:-0.5|legal_moralism:-0.5|autocracy:-0.5|stratocracy:-0.5|third_way:-0.5|ordnungspolitik:-0.5|dirigisme:-0.25|distributism:-0.25|parecon:-0.25|ecomodernism:-0.25|techno_fatalism:-0.25|conservative_liberalism:-0.25|liberal_conservatism:-0.25|disciplinarianism:-0.25|retributivism:-0.25|reformism:-0.25|negotiated_transition:-0.25|partocracy:-0.25|meritocracy:-0.25|oligarchy:-0.25|Interventionism:-0.25|restrictionism:-0.25|centralism:-0.25|pragmatism:-0.25|stoicism:-0.25|deontology:-0.25",
+    "TikTokianism": "pornocracy:0.9|abortionism:0.9|evil_statism:0.9|regressive_taxation:0.9|racial_nationalism:0.9|Imperialism:0.9|technocapitalism:0.9|totalism:0.9|hypercentralism:0.9|reformism:0.9|social_darwinism:0.9"
 };;;;;
 
 const iconSources = {
@@ -2273,6 +2280,9 @@ const iconSources = {
     "tariff_funding": "https://wiki.polcompball.co.uk/Protectionism",
     "protectionism": "ai",
     "fair_tax": "https://www.moran.senate.gov/public/index.cfm/fairtax",
+    "pornocracy": "ai",
+    "abortionism": "ai",
+    "evil_statism": "ai",
     "postmodernism": "https://commons.wikimedia.org/wiki/File:Chaos_star.svg",
     "civil_liberalism": "https://www.reddit.com/r/vexillology/comments/10jfwzi/flag_for_liberalism/",
     "progressivism": "https://philosophyball.miraheze.org/wiki/Progressivism",
