@@ -428,6 +428,15 @@ const HVImage = (function () {
         } catch (e) { console.error(e); }
     }
 
+    // Dark ideology colours vanish on the dark background: lighten them until they can be read
+    function visibleOnDark(hex) {
+        let [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) || 0);
+        const lum = () => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        if (lum() >= 0.6) return hex;
+        for (let i = 0; i < 30 && lum() < 0.6; i++) { r += (255 - r) * 0.14; g += (255 - g) * 0.14; b += (255 - b) * 0.14; }
+        return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
+    }
+
     // ---- Guided Path picture: looks like the Guided Path results page (neon title, icon grid, two result pills) ----
     function drawGuidedPicture(kind, answers, ranked, icons, makeCanvas, factor) {
         const { w, h } = SIZES[kind];
@@ -522,13 +531,14 @@ const HVImage = (function () {
                 roundRect(ctx, x, cy, width, ph, ph / 2 > 80 ? 80 : ph / 2);
                 ctx.fillStyle = color; ctx.fill();
                 ctx.restore();
+                if (visibleOnDark(color) !== color) { ctx.lineWidth = 4; ctx.strokeStyle = visibleOnDark(color); ctx.stroke(); }   // only a very dark colour gets an outline
                 ctx.fillStyle = readableOn(color); ctx.textAlign = 'center'; ctx.font = font(BOLD, lines.px);
                 let ty = cy + (ph - lines.lines.length * lines.px * 1.2) / 2 + lines.px * 0.95;
                 lines.lines.forEach(line => { ctx.fillText(line, x + width / 2, ty); ty += lines.px * 1.2; });
                 cy += ph + bestSize * 0.7;
             }
             if (next) {
-                const color = (labelColors[next.label] || '#7a7a7a').slice(0, 7);
+                const color = visibleOnDark((labelColors[next.label] || '#7a7a7a').slice(0, 7));
                 const text = `Next closest: ${next.label} (${next.matched}/${next.total})`;
                 const size = bestSize * 0.62;
                 const lines = wrapShrink(ctx, text, width - size * 2, 2, size, BOLD);
