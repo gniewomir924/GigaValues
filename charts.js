@@ -171,17 +171,17 @@ var HVCharts = (function () {
         const rows = ranked.slice(0, 10);
         const W = 640, rowH = 34, H = rows.length * rowH + 10, left = 210, right = 70;
         const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Top 10 matching ideologies' }, card);
-        const max = Math.max(...rows.map(r => r.probability)) || 1;
+        const max = Math.max(...rows.map(r => r.match)) || 1;
         rows.forEach((r, i) => {
-            const y = 6 + i * rowH, w = Math.max(3, (W - left - right) * r.probability / max), c = labelColor(r.label);
+            const y = 6 + i * rowH, w = Math.max(3, (W - left - right) * r.match / max), c = labelColor(r.label);
             const a = el('a', { href: link(r.label) }, svg);
             const t = el('text', { x: left - 10, y: y + 18, 'text-anchor': 'end', 'font-size': 13, 'font-weight': i === 0 ? 700 : 500, style: 'fill: var(--text-primary)' }, a);
             t.textContent = (i + 1) + '. ' + (r.label.length > 26 ? r.label.slice(0, 25) + '…' : r.label);
             el('rect', { x: left, y: y + 3, width: W - left - right, height: 20, rx: 10, fill: 'rgba(120,140,255,.08)' }, a);
             const bar = el('rect', { x: left, y: y + 3, width: w, height: 20, rx: 10, fill: c, style: `filter: drop-shadow(0 0 6px ${c})` }, a);
             const p = el('text', { x: left + w + 8, y: y + 18, 'font-size': 12, 'font-weight': 700 }, a);
-            p.textContent = HV.percent(r.probability);
-            bindTip(bar, r.label + ' (' + HV.percent(r.probability) + ')');
+            p.textContent = HV.matchPercent(r);
+            bindTip(bar, r.label + ' (' + HV.matchPercent(r) + ' match)');
         });
     }
 

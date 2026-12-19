@@ -2,6 +2,7 @@
 // the whole result fits in one image that stays sharp when posted. The pictures can be made 2 or 3 times bigger with
 // the same proportions. Uses the font of the page. Needs data.js, scoring.js and a canvas.
 const HVImage = (function () {
+    let guided = false;   // Guided Path picture: badge, (3/11) scores, no charts
     const SIZES = {
         phone: { w: 1080, h: 1920 },
         computer: { w: 1920, h: 1080 }
@@ -205,7 +206,7 @@ const HVImage = (function () {
         lines.forEach(line => { ctx.fillText(line, tx, ty); ty += plan.fName * 1.15; });
         ctx.fillStyle = th.dim;
         ctx.font = font(REGULAR, plan.fName);
-        ctx.fillText(HV.signed(item.agree), tx, ty + plan.fName * 0.1);
+        if (!guided) ctx.fillText(HV.signed(item.agree), tx, ty + plan.fName * 0.1);
     }
 
     // Tries each number of columns and keeps the one that lets the text be biggest
@@ -249,10 +250,10 @@ const HVImage = (function () {
         ctx.fillStyle = th.dim;
         ctx.font = font(REGULAR, 28);
         ctx.fillText(version, x + titleW + 14, y + (compact ? 50 : 54));
-        if (localStorage.getItem('hvResultMode') === 'custom') {
+        if (guided || localStorage.getItem('hvResultMode') === 'custom') {
             const badgeX = x + titleW + 14 + ctx.measureText(version).width + 18;
             const badgeY = y + (compact ? 25 : 29);
-            roundRect(ctx, badgeX, badgeY, 112, 34, 17);
+            roundRect(ctx, badgeX, badgeY, guided ? 196 : 112, 34, 17);
             ctx.fillStyle = th.card;
             ctx.fill();
             ctx.strokeStyle = th.border;
@@ -261,7 +262,7 @@ const HVImage = (function () {
             ctx.fillStyle = th.text;
             ctx.font = font(BOLD, 18);
             ctx.textAlign = 'center';
-            ctx.fillText('CUSTOM', badgeX + 56, badgeY + 23);
+            ctx.fillText(guided ? 'GUIDED PATH' : 'CUSTOM', badgeX + (guided ? 98 : 56), badgeY + 23);
             ctx.textAlign = 'left';
         }
         y += compact ? 96 : 100;
@@ -283,7 +284,7 @@ const HVImage = (function () {
             let baseline = y + (bubbleH - blockH) / 2 + name.px * 0.8;
             name.lines.forEach(line => { ctx.fillText(line, x + w / 2, baseline); baseline += lineH; });
             ctx.font = font(REGULAR, scoreSize);
-            ctx.fillText(`(${HV.percent(best.match)})`, x + w / 2, baseline - lineH + 16 + scoreSize);
+            ctx.fillText(guided ? `(${best.matched}/${best.total})` : `(${HV.matchPercent(best)})`, x + w / 2, baseline - lineH + 16 + scoreSize);
         } else {
             ctx.font = font(BOLD, 56);
             ctx.fillText('No match', x + w / 2, y + bubbleH / 2 + 20);
@@ -300,8 +301,8 @@ const HVImage = (function () {
                 ctx.strokeStyle = pill;
                 ctx.stroke();
                 ctx.fillStyle = th.text;
-                const label = `${index + 1}.  ${match.label}`;
-                const score = `(${HV.percent(match.match)})`;
+                const label = guided ? `Next closest: ${match.label}` : `${index + 1}.  ${match.label}`;
+                const score = guided ? `(${match.matched}/${match.total})` : `(${HV.matchPercent(match)})`;
                 ctx.font = font(REGULAR, 28);
                 const scoreW = ctx.measureText(score).width;
                 const px = fit(ctx, label, w - 70 - scoreW - 20, 32, BOLD);
@@ -427,8 +428,140 @@ const HVImage = (function () {
         } catch (e) { console.error(e); }
     }
 
+    // ---- Guided Path picture: looks like the Guided Path results page (neon title, icon grid, two result pills) ----
+    function drawGuidedPicture(kind, answers, ranked, icons, makeCanvas, factor) {
+        const { w, h } = SIZES[kind];
+        const k = factor || 1;
+        const canvas = makeCanvas(w * k, h * k);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(k, 0, 0, k, 0, 0);
+        const th = theme();
+        const phone = kind === 'phone';
+
+        // background: dark, faint grid, two soft glows
+        ctx.fillStyle = th.bg;
+        ctx.fillRect(0, 0, w, h);
+        let g = ctx.createRadialGradient(w * 0.15, 0, 0, w * 0.15, 0, Math.max(w, h) * 0.7);
+        g.addColorStop(0, 'rgba(139,92,246,0.22)'); g.addColorStop(1, 'rgba(139,92,246,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        g = ctx.createRadialGradient(w * 0.9, h, 0, w * 0.9, h, Math.max(w, h) * 0.6);
+        g.addColorStop(0, 'rgba(255,61,242,0.16)'); g.addColorStop(1, 'rgba(255,61,242,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(120,140,255,0.06)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= w; x += 56) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y <= h; y += 56) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+        const blocks = valueBlocks(answers).map(b => ({ category: b.category, item: b.items[0] }));
+        const pad = 70;
+        const version = (document.querySelector('.version-text') || {}).textContent || '';
+
+        // title: cyan -> violet -> pink with a glow, then the version and the GUIDED PATH pill
+        function drawTitle(x, y, size) {
+            ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+            ctx.font = font(BOLD, size);
+            const tw = ctx.measureText('GigaValues').width;
+            const grad = ctx.createLinearGradient(x, 0, x + tw, 0);
+            grad.addColorStop(0, '#7b6cff'); grad.addColorStop(0.55, '#a56bff'); grad.addColorStop(1, '#e24bff');
+            ctx.save();
+            ctx.shadowColor = 'rgba(139,92,246,0.85)'; ctx.shadowBlur = size * 0.35;
+            ctx.fillStyle = grad;
+            ctx.fillText('GigaValues', x, y);
+            ctx.restore();
+            ctx.fillStyle = th.dim; ctx.font = font(REGULAR, size * 0.28);
+            ctx.fillText(version, x + tw + 14, y - size * 0.55);
+            const vw = ctx.measureText(version).width;
+            const bx = x + tw + 14 + vw + 16, bh = size * 0.46, by = y - size * 0.58 - bh * 0.62;
+            ctx.font = font(BOLD, size * 0.22);
+            const label = 'GUIDED PATH';
+            const bw = ctx.measureText(label).width + size * 0.5;
+            roundRect(ctx, bx, by, bw, bh, bh / 2);
+            ctx.fillStyle = 'rgba(160,165,180,0.55)'; ctx.fill();
+            ctx.fillStyle = th.text; ctx.textAlign = 'center';
+            ctx.fillText(label, bx + bw / 2, by + bh * 0.68);
+            ctx.textAlign = 'left';
+            return { right: bx + bw };
+        }
+
+        // icon grid: icon with its name under it, centred
+        function drawGrid(region, columns, iconSize, nameSize) {
+            const rows = Math.ceil(blocks.length / columns);
+            const colW = region.w / columns;
+            const rowH = Math.min(iconSize + nameSize * 4.7, region.h / rows);
+            const top = region.y + Math.max(0, (region.h - rowH * rows) / 2);
+            blocks.forEach((b, i) => {
+                const cx = region.x + colW * (i % columns) + colW / 2;
+                const y = top + rowH * Math.floor(i / columns);
+                const r = iconSize / 2, cy = y + r;
+                const icon = icons[`${b.category}/${b.item.value}`];
+                ctx.save();
+                ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath();
+                ctx.fillStyle = th.card; ctx.fill();
+                if (icon) { ctx.clip(); ctx.drawImage(icon, cx - r, cy - r, r * 2, r * 2); }
+                ctx.restore();
+                const lines = wrapShrink(ctx, b.item.name.toUpperCase(), colW - 24, 2, nameSize, BOLD);
+                ctx.font = font(BOLD, lines.px);
+                ctx.fillStyle = '#8a93c8'; ctx.textAlign = 'center';
+                let ty = cy + r + lines.px * 1.5;
+                lines.lines.forEach(line => { ctx.fillText(line, cx, ty); ty += lines.px * 1.2; });
+            });
+        }
+
+        // the best match as a glowing pill and the next closest as an outlined one
+        function drawPills(x, y, width, bestSize) {
+            const best = ranked[0], next = ranked[1];
+            let cy = y;
+            if (best) {
+                const color = (labelColors[best.label] || '#7a7a7a').slice(0, 7);
+                const text = `${best.label} (${best.matched}/${best.total})`;
+                ctx.font = font(BOLD, bestSize);
+                const lines = wrapShrink(ctx, text, width - bestSize * 1.6, 2, bestSize, BOLD);
+                const ph = Math.max(bestSize * 2.1, lines.lines.length * lines.px * 1.2 + bestSize * 1.1);
+                ctx.save();
+                ctx.shadowColor = color; ctx.shadowBlur = bestSize * 0.7;
+                roundRect(ctx, x, cy, width, ph, ph / 2 > 80 ? 80 : ph / 2);
+                ctx.fillStyle = color; ctx.fill();
+                ctx.restore();
+                ctx.fillStyle = readableOn(color); ctx.textAlign = 'center'; ctx.font = font(BOLD, lines.px);
+                let ty = cy + (ph - lines.lines.length * lines.px * 1.2) / 2 + lines.px * 0.95;
+                lines.lines.forEach(line => { ctx.fillText(line, x + width / 2, ty); ty += lines.px * 1.2; });
+                cy += ph + bestSize * 0.7;
+            }
+            if (next) {
+                const color = (labelColors[next.label] || '#7a7a7a').slice(0, 7);
+                const text = `Next closest: ${next.label} (${next.matched}/${next.total})`;
+                const size = bestSize * 0.62;
+                const lines = wrapShrink(ctx, text, width - size * 2, 2, size, BOLD);
+                const ph = Math.max(size * 2.3, lines.lines.length * lines.px * 1.2 + size * 1.2);
+                roundRect(ctx, x + 2, cy + 2, width - 4, ph - 4, Math.min(ph / 2, 70));
+                ctx.lineWidth = 4; ctx.strokeStyle = color; ctx.stroke();
+                ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.font = font(BOLD, lines.px);
+                let ty = cy + (ph - lines.lines.length * lines.px * 1.2) / 2 + lines.px * 0.95;
+                lines.lines.forEach(line => { ctx.fillText(line, x + width / 2, ty); ty += lines.px * 1.2; });
+                cy += ph;
+            }
+            return cy;
+        }
+
+        if (phone) {
+            drawTitle(pad, pad + 90, 100);
+            const pillTop = h - pad - 340;
+            drawGrid({ x: pad, y: pad + 150, w: w - 2 * pad, h: pillTop - (pad + 150) - 40 }, 3, 170, 25);
+            drawPills(pad, pillTop, w - 2 * pad, 56);
+            drawFooter(ctx, th, pad, h - 40);
+        } else {
+            const leftW = 760;
+            drawTitle(pad, pad + 80, 92);
+            drawPills(pad, 330, leftW, 54);
+            drawGrid({ x: pad + leftW + 70, y: pad, w: w - (pad + leftW + 70) - pad, h: h - 2 * pad }, 4, 130, 21);
+            drawFooter(ctx, th, pad, h - 40);
+        }
+        return canvas;
+    }
+
     // The picture of one kind, `factor` times bigger than 1080 x 1920 or 1920 x 1080 (same proportions)
     function draw(kind, answers, ranked, icons, makeCanvas, factor) {
+        if (guided) return drawGuidedPicture(kind, answers, ranked, icons, makeCanvas, factor);
         const { w, h } = SIZES[kind];
         const k = factor || 1;
         const canvas = makeCanvas(w * k, h * k);
@@ -442,15 +575,17 @@ const HVImage = (function () {
         if (kind === 'phone') {
             let y = drawSummary(ctx, th, ranked, pad, pad, w - 2 * pad, kind);
             const chartH = 400;
-            drawCharts(ctx, th, answers, ranked, pad, y + 4, w - 2 * pad, chartH, kind);
-            y += chartH + 20;
+            if (!guided) {
+                drawCharts(ctx, th, answers, ranked, pad, y + 4, w - 2 * pad, chartH, kind);
+                y += chartH + 20;
+            }
             const region = { x: pad, y: y + 16, w: w - 2 * pad, h: h - (y + 16) - pad - 30 };
             drawBlocks(ctx, th, icons, blocks, region, [1, 2, 3], 36);
             drawFooter(ctx, th, pad, h - pad + 4);
         } else {
             const left = 640;
             const endY = drawSummary(ctx, th, ranked, pad, pad, left, kind);
-            drawCharts(ctx, th, answers, ranked, pad, endY + 6, left, h - pad - 40 - (endY + 6), kind);
+            if (!guided) drawCharts(ctx, th, answers, ranked, pad, endY + 6, left, h - pad - 40 - (endY + 6), kind);
             drawFooter(ctx, th, pad, h - pad + 4);
             const x = pad + left + 56;
             drawBlocks(ctx, th, icons, blocks, { x, y: pad, w: w - x - pad, h: h - 2 * pad }, [2, 3, 4], 40);
@@ -572,14 +707,15 @@ const HVImage = (function () {
 
     // Downloads both pictures (phone, then computer). If the browser cannot make a picture as big as asked
     // (phones limit the size of a canvas), a smaller one is made. Returns the factor used for each kind.
-    async function download(answers, factor) {
+    async function download(answers, factor, options) {
+        guided = !!(options && options.guided);
         const wanted = Math.max(1, Math.floor(factor || 1));
         try {
             const probe = getComputedStyle(document.body).fontFamily || FALLBACK_FAMILY;
             await document.fonts.load(`${BOLD} 30px ${probe}`);
             await document.fonts.load(`${REGULAR} 30px ${probe}`);
         } catch (e) { /* the page font is only nice to have */ }
-        const ranked = HV.closestIdeologies(answers, null, 1 + HV.CLOSEST_COUNT);
+        const ranked = guided ? HV.guidedRank(answers).slice(0, 2) : HV.closestIdeologies(answers, null, 1 + HV.CLOSEST_COUNT);
         const icons = await loadIcons(answers);
         const makeCanvas = (w, h) => {
             const canvas = document.createElement('canvas');
@@ -602,7 +738,7 @@ const HVImage = (function () {
                 }
             }
             used[kinds[i]] = k;
-            items.push({ blob, name: `hypervalues-${kinds[i]}-${SIZES[kinds[i]].w * k}x${SIZES[kinds[i]].h * k}.png` });
+            items.push({ blob, name: `gigavalues-${kinds[i]}-${SIZES[kinds[i]].w * k}x${SIZES[kinds[i]].h * k}.png` });
         }
         if (needsViewer()) {
             present(items);
