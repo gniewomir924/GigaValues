@@ -51,7 +51,12 @@
       "categories": [
         "economics"
       ],
-      "commonsSearch": "Karl Marx portrait"
+      "commonsSearch": "Karl Marx portrait",
+      "image": "images/government/karl_marx.jpg",
+      "source": "File:Karl Marx & Jenny Longuet, 1869.jpg",
+      "license": "Public domain",
+      "artist": "Bettmann",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karl_Marx_%26_Jenny_Longuet,_1869.jpg"
     },
     {
       "id": "pierre_joseph_proudhon",
@@ -146,7 +151,12 @@
       "categories": [
         "culture"
       ],
-      "commonsSearch": "Edmund Burke portrait"
+      "commonsSearch": "Edmund Burke portrait",
+      "image": "images/government/edmund_burke.jpg",
+      "source": "File:Edmund Burke EMWEA.jpg",
+      "license": "Public domain",
+      "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edmund_Burke_EMWEA.jpg"
     },
     {
       "id": "john_stuart_mill",
@@ -204,7 +214,12 @@
       "categories": [
         "authority"
       ],
-      "commonsSearch": "Montesquieu portrait"
+      "commonsSearch": "Montesquieu portrait",
+      "image": "images/government/montesquieu.jpg",
+      "source": "File:Carol de Secondat Baro de Montesquieu, PA06081.jpg",
+      "license": "Public domain",
+      "artist": "Benoist, Guillaume-Philippe (French engraver, 1725-1770) (artist) (graphic artist, based on external source)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carol_de_Secondat_Baro_de_Montesquieu,_PA06081.jpg"
     },
     {
       "id": "elinor_ostrom",
