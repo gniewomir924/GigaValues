@@ -1,40 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
-  <title id="title">Absolute Idealism sigil</title>
+  <title id="title">Absolute Idealism</title>
   <defs>
+    <clipPath id="round"><circle cx="256" cy="256" r="238"/></clipPath>
     <style>
-      .ink{fill:none;stroke:#a855f7;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
-      .fine{fill:none;stroke:#a855f7;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-      .glyph{fill:#a855f7;font-family:Georgia,serif;font-weight:700}
+      .line{fill:none;stroke:#a855f7;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+      .thin{fill:none;stroke:#a855f7;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+      .word{fill:#a855f7;font-family:Georgia,serif;font-size:19px;font-weight:bold;letter-spacing:1.5px}
     </style>
-    <clipPath id="badge"><circle cx="256" cy="256" r="238"/></clipPath>
   </defs>
   <circle cx="256" cy="256" r="252" fill="#343434"/>
-  <circle cx="256" cy="256" r="245" class="ink"/>
-  <g clip-path="url(#badge)">
-    <!-- central and surrounding triangles -->
-    <path class="ink" d="M256 145 L119 378 L393 378 Z"/>
-    <path class="fine" d="M256 43 L211 119 L301 119 Z"/>
-    <path class="fine" d="M62 415 L104 344 L145 415 Z"/>
-    <path class="fine" d="M367 415 L408 344 L450 415 Z"/>
-    <!-- stars and celestial marks -->
-    <path class="fine" d="M164 184 l7 15 16 1 -12 11 4 16 -15 -9 -14 9 3 -16 -12 -11 16 -1z"/>
-    <path class="fine" d="M196 205 l6 12 13 1 -10 9 3 13 -12 -7 -11 7 2 -13 -10 -9 13 -1z"/>
-    <path class="fine" d="M180 242 l5 11 12 1 -9 8 3 12 -11 -6 -10 6 2 -12 -9 -8 12 -1z"/>
-    <path class="fine" d="M352 252 l7 14 15 1 -11 10 3 14 -14 -8 -13 8 3 -14 -11 -10 15 -1z"/>
-    <path class="fine" d="M377 315 l6 13 14 1 -10 9 3 13 -13 -7 -12 7 2 -13 -10 -9 14 -1z"/>
-    <path class="fine" d="M150 399 l6 12 13 1 -10 9 3 12 -12 -7 -11 7 2 -12 -9 -9 13 -1z"/>
-    <path class="fine" d="M256 132 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0"/>
-    <path class="fine" d="M158 144 q-14 -15 0 -30 q-2 17 12 19 M346 190 q13 9 0 22 q-2 -12 -12 -13"/>
-    <!-- alchemical and ornamental glyphs -->
-    <path class="fine" d="M183 275 l18 -18 m-18 0 l18 18 M192 251 v30 M179 266 h26"/>
-    <path class="fine" d="M335 329 l20 0 -10 18z M344 347 v18 M334 365 h20"/>
-    <path class="fine" d="M177 353 q-18 -9 -7 -23 q10 13 20 2 q-1 18 -13 21z"/>
-    <path class="fine" d="M321 405 v-25 m-10 10 h20 m-16 15 h12 M340 389 l13 13 m0 -13 l-13 13"/>
-    <path class="fine" d="M208 426 q12 -18 24 0 q-12 18 -24 0 M279 426 q12 -18 24 0 q-12 18 -24 0"/>
-    <!-- spiritus inscriptions around the triangle -->
-    <text class="glyph" font-size="21" letter-spacing="2" transform="translate(144 331) rotate(-60)">SPIRITUS</text>
-    <text class="glyph" font-size="21" letter-spacing="2" transform="translate(348 176) rotate(60)">SPIRITUS</text>
-    <text class="glyph" font-size="19" letter-spacing="2" transform="translate(216 410) rotate(180)">SPIRITUS</text>
-    <path class="fine" d="M149 343 q-10 9 -3 18 M361 343 q10 9 3 18 M244 414 q12 9 24 0"/>
+  <circle cx="256" cy="256" r="244" class="line"/>
+  <g clip-path="url(#round)">
+    <!-- central triangle and the small detached triangle above it -->
+    <path class="line" d="M256 145 L111 374 L401 374 Z"/>
+    <path class="thin" d="M256 34 L207 119 L305 119 Z"/>
+    <circle class="thin" cx="256" cy="137" r="15"/>
+    <circle cx="256" cy="137" r="4" fill="#a855f7"/>
+
+    <!-- three outer triangles, as in the original sigil -->
+    <path class="thin" d="M35 426 L83 343 L131 426 Z"/>
+    <path class="thin" d="M381 426 L429 343 L477 426 Z"/>
+
+    <!-- star clusters -->
+    <path class="thin" d="M151 173 l7 15 16 1 -12 11 4 16 -15 -9 -14 9 3 -16 -12 -11 16 -1z"/>
+    <path class="thin" d="M183 206 l6 12 13 1 -10 9 3 13 -12 -7 -11 7 2 -13 -10 -9 13 -1z"/>
+    <path class="thin" d="M164 237 l5 11 12 1 -9 8 3 12 -11 -6 -10 6 2 -12 -9 -8 12 -1z"/>
+    <path class="thin" d="M365 265 l7 14 15 1 -11 10 3 14 -14 -8 -13 8 3 -14 -11 -10 15 -1z"/>
+    <path class="thin" d="M390 316 l6 12 13 1 -10 9 3 13 -12 -7 -11 7 2 -13 -9 -9 13 -1z"/>
+
+    <!-- small moon, arrows and geometric marks from the hand-drawn design -->
+    <path class="thin" d="M111 139 q-14 -14 0 -29 q-2 17 12 19 q-5 8 -12 10z"/>
+    <path class="thin" d="M178 169 h36 m-9 -9 9 9 -9 9 M196 158 v23"/>
+    <path class="thin" d="M123 288 l28 -28 m-28 0 28 28 M137 252 v44"/>
+    <path class="thin" d="M376 354 l26 0 -13 22z M389 376 v17 M377 393 h24"/>
+    <path class="thin" d="M196 407 h25 m-12 -13 v26 M187 394 l43 26"/>
+    <path class="thin" d="M277 407 q13 -16 26 0 q-13 16 -26 0z"/>
+
+    <!-- inscriptions follow the sides of the main triangle -->
+    <text class="word" transform="translate(104 329) rotate(-58)">SPIRITUS</text>
+    <text class="word" transform="translate(365 166) rotate(58)">SPIRITUS</text>
+    <text class="word" transform="translate(218 414) rotate(180)">SPIRITUS</text>
   </g>
 </svg>
