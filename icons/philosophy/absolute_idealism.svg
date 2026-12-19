@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1536" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
 <title id="title">Absolute Idealism sigil</title>
-<circle cx="768" cy="768" r="674" fill="#333333"/>
-<path fill="#8a00ff" fill-rule="evenodd" d="PLACEHOLDER"/>
+<circle cx="256" cy="256" r="230" fill="#333333" stroke="#8a00ff" stroke-width="8"/>
+<g fill="none" stroke="#8a00ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M256 145 139 342h234Z"/>
+<path d="m256 57-39 62h78Z M74 365l-30 52 65 8Z M438 365l-30 60 66-8Z"/>
+<circle cx="256" cy="128" r="9"/>
+<path d="m206 161 7 15 16 1-12 11 4 16-15-9-14 9 3-16-12-11 16-1z M183 204l6 13 14 1-10 9 3 14-13-7-12 7 2-14-10-9 14-1z M214 218l6 12 13 1-10 9 3 13-12-7-11 7 2-13-9-9 13-1z M371 254l7 14 15 1-11 10 3 14-14-8-13 8 3-14-11-10 15-1z M399 311l6 12 13 1-10 9 3 13-12-7-11 7 2-13-9-9 13-1z"/>
+<path d="M207 142q-13-13 0-27q-2 16 11 18q-5 8-11 9z M232 149h23m-7-8 7 8-7 8m-7-15v15"/>
+<path d="m166 225 20-20m-20 0 20 20 M176 197v31 M340 333h25l-12 19z M352 352v12 M341 364h23"/>
+<path d="M151 357 256 178l105 179Z" opacity="0"/>
+</g>
+<g fill="#8a00ff" font-family="Georgia,serif" font-weight="bold" font-size="21">
+<text x="112" y="302" transform="rotate(-58 112 302)">SPIRITUS</text>
+<text x="318" y="160" transform="rotate(58 318 160)">SPIRITUS</text>
+<text x="373" y="381" transform="rotate(180 373 381)">SPIRITUS</text>
+</g>
 </svg>
