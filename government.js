@@ -98,7 +98,7 @@ var HVGovernment = (function () {
                 return response.json();
             }),
             fetch("data/neoaxes_people.json", { cache: "no-cache" }).then(function (response) {
-                if (!response.ok) throw new Error("Could not load NeoAxes portrait collection");
+                if (!response.ok) throw new Error("Could not load historical portrait collection");
                 return response.json();
             })
         ]).then(function (datasets) {
@@ -267,7 +267,7 @@ var HVGovernment = (function () {
                 return '<button type="button" class="hvg-alt" data-pick="' + esc(entry.person.id) + '">' + photo(entry.person, true) + '<span><b>' + esc(entry.person.name) + '</b></span><em>' + entry.score + '%</em></button>';
             }).join("") : '<p class="hvg-meta">No other unused figures are mapped to this portfolio yet.</p>') +
             '<div class="hvg-detail-actions"><button type="button" data-action="next">Next candidate ↻</button></div>' +
-            '<hr class="hvg-divider"><p class="hvg-alts-title">Find any NeoAxes historical figure</p>' +
+            '<hr class="hvg-divider"><p class="hvg-alts-title">Find a historical figure</p>' +
             '<input type="text" list="hvg-neoaxes-options" id="hvg-neoaxes-search" placeholder="Search all imported figures…" style="box-sizing:border-box;width:100%;padding:9px;border:1px solid var(--card-border);border-radius:9px;background:var(--card-bg);color:var(--text-primary);font:inherit;font-size:.78rem">' +
             '<datalist id="hvg-neoaxes-options">' + people.filter(function (p) { return p.neoAxesVector && p.neoAxesAxes; }).map(function (p) { return "<option value=\"" + esc(p.name) + "\"></option>"; }).join("") + '</datalist>' +
             '<div class="hvg-detail-actions"><button type="button" data-action="choose-search">Use selected figure</button></div></aside>' :
