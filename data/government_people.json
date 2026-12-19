@@ -17,11 +17,12 @@
         "economics"
       ],
       "commonsSearch": "John Maynard Keynes portrait",
-      "image": "images/government/john_maynard_keynes.jpg",
-      "source": "File:1914 Oliver Strachey, George Edward Moore, John Maynard Keynes mw17626.jpg",
-      "license": "Public domain",
-      "artist": "Ray Strachey, born Rachel Pearsall Conn Costelloe (4 June 1887 London – 16 July 1940)",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1914_Oliver_Strachey,_George_Edward_Moore,_John_Maynard_Keynes_mw17626.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/John%20Maynard%20Keynes%20(1929).jpg?width=420",
+      "source": "NeoAxes leader portrait: John Maynard Keynes (1929).jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Maynard_Keynes_(1929).jpg",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "friedrich_hayek",
@@ -39,11 +40,12 @@
         "economics"
       ],
       "commonsSearch": "Friedrich Hayek portrait",
-      "image": "images/government/friedrich_hayek.jpg",
-      "source": "File:Friedrich August von Hayek, 27th January 1981, the 50th Anniversary of his first lecture at LSE, 1981.jpg",
-      "license": "No restrictions",
-      "artist": "",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Friedrich_August_von_Hayek,_27th_January_1981,_the_50th_Anniversary_of_his_first_lecture_at_LSE,_1981.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Friedrich%20Hayek%20portrait.jpg?width=420",
+      "source": "NeoAxes leader portrait: Friedrich Hayek portrait.jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Friedrich_Hayek_portrait.jpg",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "karl_marx",
@@ -62,11 +64,12 @@
         "economics"
       ],
       "commonsSearch": "Karl Marx portrait",
-      "image": "images/government/karl_marx.jpg",
-      "source": "File:Karl Marx & Jenny Longuet, 1869.jpg",
-      "license": "Public domain",
-      "artist": "Bettmann",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karl_Marx_%26_Jenny_Longuet,_1869.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Karl%20Marx%20by%20John%20Jabez%20Edwin%20Mayall%201875%20-%20Restored.png?width=420",
+      "source": "NeoAxes leader portrait: Karl Marx by John Jabez Edwin Mayall 1875 - Restored.png",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "pierre_joseph_proudhon",
@@ -85,11 +88,12 @@
         "authority"
       ],
       "commonsSearch": "Pierre Joseph Proudhon portrait",
-      "image": "images/government/pierre_joseph_proudhon.jpg",
-      "source": "File:Joseph Proudhon by Reutlinger.jpg",
-      "license": "Public domain",
-      "artist": "<bdi><a href=\"https://www.wikidata.org/wiki/Q18002946\" class=\"extiw\" title=\"d:Q18002946\"><span title=\"French writer and journalist\">Henri Avenel</span></a></bdi>",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Proudhon_by_Reutlinger.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Pierre%20Joseph%20Proudhon%201865.jpg?width=420",
+      "source": "NeoAxes leader portrait: Portrait of Pierre Joseph Proudhon 1865.jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Pierre_Joseph_Proudhon_1865.jpg",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "nick_bostrom",
@@ -107,11 +111,12 @@
         "technology"
       ],
       "commonsSearch": "Nick Bostrom portrait",
-      "image": "images/government/nick_bostrom.jpg",
-      "source": "File:Prof Nick Bostrom 324-1 (3x4 very upclose cropped).jpg",
-      "license": "CC BY 4.0",
-      "artist": "Future of Humanity Institute",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prof_Nick_Bostrom_324-1_(3x4_very_upclose_cropped).jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Prof%20Nick%20Bostrom%20324-1.jpg?width=420",
+      "source": "NeoAxes leader portrait: Prof Nick Bostrom 324-1.jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prof_Nick_Bostrom_324-1.jpg",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "john_zerzan",
@@ -144,7 +149,13 @@
         "technology",
         "authority"
       ],
-      "commonsSearch": "Howard Scott technocracy portrait"
+      "commonsSearch": "Howard Scott technocracy portrait",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Howard%20Scott%201942%20Edit.jpg?width=420",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Howard_Scott_1942_Edit.jpg",
+      "source": "NeoAxes leader portrait: Howard Scott 1942 Edit.jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "edmund_burke",
@@ -162,11 +173,12 @@
         "culture"
       ],
       "commonsSearch": "Edmund Burke portrait",
-      "image": "images/government/edmund_burke.jpg",
-      "source": "File:Edmund Burke EMWEA.jpg",
-      "license": "Public domain",
-      "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edmund_Burke_EMWEA.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sir%20Joshua%20Reynolds%20-%20Edmund%20Burke%2C%201729%20-%201797.%20Statesman%2C%20orator%20and%20author%20-%20PG%202362%20-%20National%20Galleries%20of%20Scotland%20(cropped).jpg?width=420",
+      "source": "NeoAxes leader portrait: Sir Joshua Reynolds - Edmund Burke, 1729 - 1797. Statesman, orator and author - PG 2362 - National Galleries of Scotland (cropped).jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Edmund_Burke%2C_1729_-_1797._Statesman%2C_orator_and_author_-_PG_2362_-_National_Galleries_of_Scotland_(cropped).jpg",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "john_stuart_mill",
@@ -188,11 +200,12 @@
         "social_control"
       ],
       "commonsSearch": "John Stuart Mill portrait",
-      "image": "images/government/john_stuart_mill.jpg",
-      "source": "File:George Frederic Watts (1817-1904) (attributed to) - John Stuart Mill (1806–1873) (^) - HC207 - Wardlaw Museum.jpg",
-      "license": "Public domain",
-      "artist": "George Frederic Watts",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Frederic_Watts_(1817-1904)_(attributed_to)_-_John_Stuart_Mill_(1806%E2%80%931873)_(%5E)_-_HC207_-_Wardlaw_Museum.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/John%20Stuart%20Mill%20by%20London%20Stereoscopic%20Company%2C%20c1870.jpg?width=420",
+      "source": "NeoAxes leader portrait: John Stuart Mill by London Stereoscopic Company, c1870.jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Stuart_Mill_by_London_Stereoscopic_Company%2C_c1870.jpg",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "jane_addams",
@@ -235,11 +248,12 @@
         "authority"
       ],
       "commonsSearch": "Montesquieu portrait",
-      "image": "images/government/montesquieu.jpg",
-      "source": "File:Carol de Secondat Baro de Montesquieu, PA06081.jpg",
-      "license": "Public domain",
-      "artist": "Benoist, Guillaume-Philippe (French engraver, 1725-1770) (artist) (graphic artist, based on external source)",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carol_de_Secondat_Baro_de_Montesquieu,_PA06081.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles%20Montesquieu.jpg?width=420",
+      "source": "NeoAxes leader portrait: Charles Montesquieu.jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charles_Montesquieu.jpg",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "elinor_ostrom",
@@ -277,11 +291,12 @@
         "foreign"
       ],
       "commonsSearch": "Klemens von Metternich portrait",
-      "image": "images/government/klemens_metternich.jpg",
-      "source": "File:Klemens Lothar Wenzel von Metternich Litho.jpg",
-      "license": "Public domain",
-      "artist": "August Prinzhofer",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klemens_Lothar_Wenzel_von_Metternich_Litho.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Prince%20Metternich%20by%20Lawrence.jpeg?width=420",
+      "source": "NeoAxes leader portrait: Prince Metternich by Lawrence.jpeg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prince_Metternich_by_Lawrence.jpeg",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "immanuel_kant",
@@ -299,7 +314,13 @@
         "foreign",
         "philosophy"
       ],
-      "commonsSearch": "Immanuel Kant portrait"
+      "commonsSearch": "Immanuel Kant portrait",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Immanuel%20Kant%20-%20Gemaelde%201.jpg?width=420",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_-_Gemaelde_1.jpg",
+      "source": "NeoAxes leader portrait: Immanuel Kant - Gemaelde 1.jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "will_kymlicka",
@@ -333,7 +354,13 @@
         "nation",
         "foreign"
       ],
-      "commonsSearch": "Giuseppe Mazzini portrait"
+      "commonsSearch": "Giuseppe Mazzini portrait",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Giuseppe%20Mazzini.jpg?width=420",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giuseppe_Mazzini.jpg",
+      "source": "NeoAxes leader portrait: Giuseppe Mazzini.jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "portraitSource": "NeoAxes repository"
     },
     {
       "id": "cesare_beccaria",
@@ -367,11 +394,12 @@
         "economics"
       ],
       "commonsSearch": "Henry George economist portrait",
-      "image": "images/government/henry_george.jpg",
-      "source": "File:Henry George.jpg",
-      "license": "Public domain",
-      "artist": "Unknown author Unknown author",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henry_George.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Henry%20George%20c1885%20retouched.jpg?width=420",
+      "source": "NeoAxes leader portrait: Henry George c1885 retouched.jpg",
+      "license": "See original Wikimedia Commons file page",
+      "artist": "See original Wikimedia Commons file page",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henry_George_c1885_retouched.jpg",
+      "portraitSource": "NeoAxes repository"
     }
   ],
   "imagePolicy": "Use genuine photographs or historical portraits from Wikimedia Commons; retain source, creator and licence metadata. Never use AI-generated portraits."
