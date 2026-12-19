@@ -5,7 +5,8 @@ on:
     branches: [dude]
     paths:
       - "data/government_people.json"
-      - "tools/fetch_government_images.py"\n      - "tools/expand_government_people.py"
+      - "tools/fetch_government_images.py"
+      - "tools/expand_government_people.py"
       - ".github/workflows/government-portraits.yml"
   workflow_dispatch:
 
@@ -15,12 +16,15 @@ permissions:
 jobs:
   fetch-portraits:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Check out the dude branch
         uses: actions/checkout@v4
         with:
           ref: dude
           persist-credentials: true
+      - name: Expand the candidate pool to 500 people
+        run: python3 tools/expand_government_people.py
       - name: Download licensed Wikimedia Commons portraits
         run: python3 tools/fetch_government_images.py
       - name: Commit downloaded portraits and attribution
@@ -29,7 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Fetch government portraits and attribution"
+            git commit -m "Expand government figure pool and fetch portraits"
             git push
           else
             echo "No new portraits to commit."
