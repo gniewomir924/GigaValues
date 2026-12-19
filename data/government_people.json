@@ -69,7 +69,12 @@
         "economics",
         "authority"
       ],
-      "commonsSearch": "Pierre Joseph Proudhon portrait"
+      "commonsSearch": "Pierre Joseph Proudhon portrait",
+      "image": "images/government/pierre_joseph_proudhon.jpg",
+      "source": "File:Joseph Proudhon by Reutlinger.jpg",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://www.wikidata.org/wiki/Q18002946\" class=\"extiw\" title=\"d:Q18002946\"><span title=\"French writer and journalist\">Henri Avenel</span></a></bdi>",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Proudhon_by_Reutlinger.jpg"
     },
     {
       "id": "nick_bostrom",
@@ -86,7 +91,12 @@
       "categories": [
         "technology"
       ],
-      "commonsSearch": "Nick Bostrom portrait"
+      "commonsSearch": "Nick Bostrom portrait",
+      "image": "images/government/nick_bostrom.jpg",
+      "source": "File:Prof Nick Bostrom 324-1 (3x4 very upclose cropped).jpg",
+      "license": "CC BY 4.0",
+      "artist": "Future of Humanity Institute",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prof_Nick_Bostrom_324-1_(3x4_very_upclose_cropped).jpg"
     },
     {
       "id": "john_zerzan",
