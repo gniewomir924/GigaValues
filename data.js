@@ -1297,7 +1297,7 @@ const labelColors = {
     "Classical Liberalism": "#71beebff",
     "Neoliberalism": "#54ABC7",
     "National Liberalism": "#3D5A80",
-    "Social Liberalism": "#4B92DB",
+    "Social Liberalism": "#4B92DB|abortionism:0.75",
     "Ordoliberalism": "#518699",
     "Bleeding-Heart Liberalism": "#5ca0d3ff",
     "Geo-Liberalism": "#4f9e61ff",
@@ -1429,16 +1429,16 @@ const labelColors = {
     "Effective Accelerationism": "#d69e15ff",
     "Unconditional Accelerationism": "#1f1f1fff",
     "Neo-Libertarian Falangism": "#726e3aff",
-    "Ingsoc": "#1a1a24",
-    "Neo-Bolshevism": "#631515",
+    "Ingsoc": "#1a1a24|evil_statism:0.8",
+    "Neo-Bolshevism": "#631515|evil_statism:0.8",
     "Obliteration of the Self": "#4a3818",
     "World State Fordism": "#2b5c70",
     "Gileadism": "#631b26",
-    "One State Benefactorism": "#4a708b",
+    "One State Benefactorism": "#4a708b|evil_statism:0.8",
     "Cyberpunk Corpostatism": "#822987",
-    "Fireman Statism": "#a33612",
+    "Fireman Statism": "#a33612|evil_statism:0.8",
     "Soylentism": "#4b6336",
-    "Burgundian System": "#1b122c",
+    "Burgundian System": "#1b122c|evil_statism:0.8",
     "Russian Imperial Cult": "#3a152d",
     "Nihilist Anarchism": "#5b3a72",
     "Gigaism": "#8A2BE2",
@@ -1940,9 +1940,9 @@ const descriptions = {
     "post_structuralism": "A current of thought, associated with Foucault, Derrida and Deleuze, holding that meaning, truth and identity are not fixed or given but produced by language, power and shifting social structures. It reads texts and institutions for the hidden hierarchies and exclusions behind them, distrusts universal systems and claims to neutral objectivity, and treats the self as made rather than found.",
     "Gigaism": "A deliberately unserious, terminally online meme ideology. Here, GIGA means maximum cringe, absurdity or cursedness, not moral goodness. Its contradictory mix of political labels is a surface-level shitpost classification rather than a serious programme or endorsement. Scores rate meme-cursedness, not ethical merit; the +1.00 assigned to racial nationalism marks it as maximally cursed and does not endorse racial hierarchy or discrimination.",
     "TikTokianism": "A deliberately exaggerated TikTok-era meme ideology assembled from provocative, contradictory labels in the supplied meme. Its 11-value profile is a satirical classification, not a coherent political programme or endorsement. The positive racial-nationalism score reflects its role in the meme's deliberately provocative imagery; it does not endorse racial hierarchy, exclusion or discrimination. Social Darwinism is included as a historical ideological label, not as a scientific account of human worth.",
-    "pornocracy": "A satirical label for a system in which sexualised media, attention and the commercialisation of sexuality exert outsized influence over business and political life. It describes the dominance of an attention economy, rather than a serious model of government.",
-    "abortionism": "A label for placing abortion rights and access at the centre of cultural and social policy. In this quiz it describes a position on reproductive policy, not a complete political philosophy.",
-    "evil_statism": "A deliberately dystopian label for a state that claims sweeping authority over public and private life. It is a satirical description of extreme state power, not an endorsement of repression."
+    "pornocracy": "A political-economic order in which the pornography industry and sexualised media wield dominant influence over markets, public attention and political power. Commercialised sexuality becomes a central organising force in economic and cultural life.",
+    "abortionism": "Places abortion rights and access at the centre of cultural and social policy. It treats reproductive autonomy and the legal availability of abortion as defining priorities.",
+    "evil_statism": "Advocates an extreme form of statism in which the state seeks sweeping control over public institutions and private life. In this quiz, the term is a deliberately dystopian label for unchecked government power."
 };
 
 // Definition-based stance of each ideology: value id : score, from -1 (the ideology opposes it) to +1 (it matches it).
