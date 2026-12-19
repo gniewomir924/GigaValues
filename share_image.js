@@ -210,14 +210,15 @@ const HVImage = (function () {
     }
 
     // Tries each number of columns and keeps the one that lets the text be biggest
-    function drawBlocks(ctx, th, icons, blocks, region, columnOptions, gap) {
+    function drawBlocks(ctx, th, icons, blocks, region, columnOptions, gap, preferIcons) {
         if (!blocks.length) return;
         const ratio = widestPiece(ctx, blocks);
         let plan = null;
         columnOptions.forEach(columns => {
             const candidate = layout(ctx, blocks, region, columns, gap, ratio);
-            if (!plan || candidate.fName > plan.fName + 0.01 ||
-                (Math.abs(candidate.fName - plan.fName) <= 0.01 && candidate.s > plan.s)) plan = candidate;
+            if (!plan || (preferIcons
+                ? candidate.s > plan.s + 0.01 || (Math.abs(candidate.s - plan.s) <= 0.01 && candidate.fName > plan.fName)
+                : candidate.fName > plan.fName + 0.01 || (Math.abs(candidate.fName - plan.fName) <= 0.01 && candidate.s > plan.s))) plan = candidate;
         });
         plan.placed.forEach(p => {
             const x0 = region.x + p.col * (plan.colW + gap);
@@ -605,7 +606,7 @@ const HVImage = (function () {
                 y += chartH + 20;
             }
             const region = { x: pad, y: y + 16, w: w - 2 * pad, h: h - (y + 16) - pad - 30 };
-            drawBlocks(ctx, th, icons, blocks, region, [1, 2, 3], 36);
+            drawBlocks(ctx, th, icons, blocks, region, [1, 2], 36, true);
             drawFooter(ctx, th, pad, h - pad + 4);
         } else {
             const left = 640;
