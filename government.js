@@ -1,0 +1,273 @@
+/* Interactive cabinet panel for GigaValues, inspired by NeoAxes' cabinet layout. */
+var HVGovernment = (function () {
+    var people = [];
+    var loaded = false;
+    var state = null;
+    var offices = [
+        { title: "Political leader", categories: [], kind: "leader" },
+        { title: "Deputy political leader", categories: [], kind: "leader" },
+        { title: "Minister of the economy", categories: ["economics", "resource_management"] },
+        { title: "Foreign minister", categories: ["foreign", "nation"] },
+        { title: "Minister of defence", categories: ["authority", "social_control"] },
+        { title: "Minister of the interior", categories: ["authority", "territorial_organization"] },
+        { title: "Minister of justice", categories: ["social_control", "culture"] },
+        { title: "Minister of culture and education", categories: ["culture", "philosophy", "social_change"] },
+        { title: "Minister of science and technology", categories: ["technology"] },
+        { title: "Minister of infrastructure and resources", categories: ["territorial_organization", "resource_management"] }
+    ];
+
+    function esc(value) {
+        return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+            return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+        });
+    }
+    function initials(name) {
+        return String(name || "?").split(/\s+/).slice(0, 2).map(function (part) { return part.charAt(0); }).join("").toUpperCase();
+    }
+    function addStyles() {
+        if (document.getElementById("hv-government-style")) return;
+        var style = document.createElement("style");
+        style.id = "hv-government-style";
+        style.textContent = [
+          "#hv-government{width:100%;margin:26px 0 12px;color:var(--text-primary);}",
+          "#hv-government .hvg-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:0 0 14px;}",
+          "#hv-government .hvg-title{margin:0;font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:800;}",
+          "#hv-government .hvg-note{margin:5px 0 0;color:var(--text-dim);font-size:.82rem;line-height:1.5;max-width:760px;}",
+          "#hv-government .hvg-actions{display:flex;gap:7px;flex-wrap:wrap;}",
+          "#hv-government button{font:inherit;cursor:pointer;}",
+          "#hv-government .hvg-actions button,#hv-government .hvg-detail-actions button{border:1px solid var(--card-border);border-radius:10px;padding:8px 13px;background:var(--card-bg);color:var(--text-primary);font-weight:700;font-size:.78rem;}",
+          "#hv-government .hvg-actions button:first-child,#hv-government .hvg-detail-actions button:first-child{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}",
+          "#hv-government .hvg-actions button:hover,#hv-government .hvg-detail-actions button:hover{filter:brightness(1.08);}",
+          "#hv-government .hvg-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0;}",
+          "#hv-government .hvg-stat{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--card-border);border-radius:13px;background:var(--card-bg);}",
+          "#hv-government .hvg-stat small{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);font-weight:800;}",
+          "#hv-government .hvg-stat b{font-size:1.35rem;line-height:1.25;}",
+          "#hv-government .hvg-stat span{font-size:.68rem;color:var(--text-dim);}",
+          "#hv-government .hvg-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.9fr);gap:14px;align-items:start;}",
+          "#hv-government .hvg-cabinet{display:grid;gap:11px;min-width:0;}",
+          "#hv-government .hvg-leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}",
+          "#hv-government .hvg-ministers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}",
+          "#hv-government .hvg-card{position:relative;overflow:hidden;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-areas:'role role' 'face name' 'fit fit';gap:8px 10px;align-items:center;text-align:left;width:100%;min-width:0;padding:13px 11px 11px;border:1px solid var(--card-border);border-radius:14px;background:var(--card-bg);color:var(--text-primary);transition:transform .15s,border-color .15s,box-shadow .15s;}",
+          "#hv-government .hvg-card:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--accent-primary),var(--neon-cyan,var(--accent-primary)));}",
+          "#hv-government .hvg-card:hover{transform:translateY(-2px);box-shadow:var(--soft-shadow);}",
+          "#hv-government .hvg-card[aria-pressed=true]{border-color:var(--accent-primary);box-shadow:0 0 0 2px var(--accent-soft);}",
+          "#hv-government .hvg-role{grid-area:role;font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);min-height:1.5em;}",
+          "#hv-government .hvg-photo{grid-area:face;width:52px;height:60px;border-radius:10px;object-fit:cover;object-position:center 22%;background:var(--accent-soft);}",
+          "#hv-government .hvg-initials{grid-area:face;width:52px;height:60px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-primary);font-weight:900;font-size:1.05rem;}",
+          "#hv-government .hvg-name{grid-area:name;display:grid;gap:3px;min-width:0;}",
+          "#hv-government .hvg-name b{font-size:.83rem;line-height:1.2;overflow-wrap:anywhere;}",
+          "#hv-government .hvg-name i{font-style:normal;font-size:.66rem;color:var(--text-dim);line-height:1.3;}",
+          "#hv-government .hvg-fit{grid-area:fit;display:flex;align-items:center;gap:7px;font-size:.68rem;font-weight:800;}",
+          "#hv-government .hvg-fit s{height:5px;flex:1;background:var(--card-border);border-radius:5px;overflow:hidden;}",
+          "#hv-government .hvg-fit u{display:block;height:100%;background:var(--accent-primary);border-radius:5px;}",
+          "#hv-government .hvg-card.leader{padding:16px 13px 12px;}",
+          "#hv-government .hvg-card.leader .hvg-photo,#hv-government .hvg-card.leader .hvg-initials{width:66px;height:76px;}",
+          "#hv-government .hvg-card.leader .hvg-name b{font-size:1rem;}",
+          "#hv-government .hvg-detail{border:1px solid var(--card-border);border-radius:16px;background:var(--card-bg);padding:15px;min-width:0;box-shadow:var(--soft-shadow);}",
+          "#hv-government .hvg-detail-label{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-primary);font-weight:900;}",
+          "#hv-government .hvg-person{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0 12px;}",
+          "#hv-government .hvg-person .hvg-photo,#hv-government .hvg-person .hvg-initials{width:68px;height:78px;}",
+          "#hv-government .hvg-person h3{margin:0;font-size:1.02rem;line-height:1.2;}",
+          "#hv-government .hvg-person p{margin:4px 0 0;color:var(--text-dim);font-size:.72rem;}",
+          "#hv-government .hvg-association{font-size:.78rem;line-height:1.5;margin:8px 0;color:var(--text-primary);}",
+          "#hv-government .hvg-meta{font-size:.67rem;line-height:1.5;color:var(--text-dim);overflow-wrap:anywhere;}",
+          "#hv-government .hvg-meta a{color:var(--accent-primary);font-weight:700;}",
+          "#hv-government .hvg-divider{border:0;border-top:1px solid var(--card-border);margin:13px 0;}",
+          "#hv-government .hvg-alts-title{font-size:.64rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:0 0 6px;}",
+          "#hv-government .hvg-alt{display:flex;align-items:center;gap:8px;width:100%;padding:7px;border:0;border-radius:9px;background:transparent;color:var(--text-primary);text-align:left;font-size:.74rem;}",
+          "#hv-government .hvg-alt:hover{background:var(--accent-soft);}",
+          "#hv-government .hvg-alt .hvg-photo,#hv-government .hvg-alt .hvg-initials{width:30px;height:34px;border-radius:7px;}",
+          "#hv-government .hvg-alt span{flex:1;min-width:0;}",
+          "#hv-government .hvg-alt b{font-size:.73rem;}",
+          "#hv-government .hvg-alt em{font-style:normal;font-weight:800;color:var(--accent-primary);}",
+          "#hv-government .hvg-detail-actions{display:flex;gap:7px;margin-top:12px;}",
+          "#hv-government .hvg-foot{margin:12px 2px 0;color:var(--text-dim);font-size:.68rem;line-height:1.5;}",
+          "@media(max-width:980px){#hv-government .hvg-main{grid-template-columns:1fr;}#hv-government .hvg-detail{order:2;}#hv-government .hvg-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}",
+          "@media(max-width:650px){#hv-government .hvg-leaders{grid-template-columns:1fr;}#hv-government .hvg-ministers{grid-template-columns:repeat(2,minmax(0,1fr));}#hv-government .hvg-card{grid-template-columns:44px minmax(0,1fr);padding:11px 9px;}#hv-government .hvg-photo,#hv-government .hvg-initials{width:44px;height:52px;}#hv-government .hvg-card.leader .hvg-photo,#hv-government .hvg-card.leader .hvg-initials{width:58px;height:68px;}}",
+          "@media(max-width:380px){#hv-government .hvg-ministers{grid-template-columns:1fr;}#hv-government .hvg-stats{grid-template-columns:1fr 1fr;}}"
+        ].join("");
+        document.head.appendChild(style);
+    }
+    function loadPeople() {
+        if (loaded) return Promise.resolve();
+        loaded = true;
+        return fetch("data/government_people.json", { cache: "no-cache" }).then(function (response) {
+            if (!response.ok) throw new Error("Could not load historical figure database");
+            return response.json();
+        }).then(function (data) {
+            people = Array.isArray(data.people) ? data.people : [];
+        }).catch(function (error) {
+            loaded = false;
+            console.warn("Government figure database unavailable.", error);
+        });
+    }
+    function allPositive(answers) {
+        var list = [];
+        Object.keys(answers || {}).forEach(function (category) {
+            (answers[category] || []).forEach(function (item) {
+                if (Number(item.agree) > 0) list.push({ category: category, value: item.value, agree: Number(item.agree) });
+            });
+        });
+        return list;
+    }
+    function scorePerson(person, office, answers, ideologies) {
+        var relevant = allPositive(answers).filter(function (item) {
+            return office.kind === "leader" || office.categories.indexOf(item.category) >= 0;
+        });
+        var total = relevant.reduce(function (sum, item) { return sum + item.agree; }, 0);
+        var matched = relevant.filter(function (item) { return (person.values || []).indexOf(item.value) >= 0; })
+            .reduce(function (sum, item) { return sum + item.agree; }, 0);
+        var valueFit = total ? Math.round(100 * matched / total) : 0;
+        if (office.kind === "leader") {
+            var rank = ideologies.findIndex(function (match) {
+                return (person.ideologies || []).indexOf(match.label) >= 0;
+            });
+            var ideologyFit = rank >= 0 ? Math.max(35, 100 - rank * 10) : 0;
+            return Math.round(Math.max(ideologyFit, valueFit * 0.82));
+        }
+        var catHits = (person.categories || []).filter(function (category) {
+            return office.categories.indexOf(category) >= 0;
+        }).length;
+        if (matched > 0) return Math.min(100, Math.round(35 + valueFit * 0.65));
+        return Math.min(42, 10 + catHits * 10);
+    }
+    function rankedFor(office) {
+        return people.map(function (person) {
+            return { person: person, score: scorePerson(person, office, state.answers, state.ideologies) };
+        }).sort(function (a, b) { return b.score - a.score || a.person.name.localeCompare(b.person.name); });
+    }
+    function bestCabinet() {
+        var used = new Set();
+        state.seats = offices.map(function (office) {
+            var choice = rankedFor(office).find(function (entry) { return !used.has(entry.person.id); });
+            if (choice) used.add(choice.person.id);
+            return choice ? choice.person.id : null;
+        });
+        state.selected = 0;
+    }
+    function photo(person, small) {
+        if (person && person.image) {
+            return '<img class="hvg-photo" loading="lazy" src="' + esc(person.image) + '" alt="Portrait of ' + esc(person.name) + '">';
+        }
+        return '<span class="hvg-initials" aria-hidden="true">' + esc(initials(person && person.name)) + '</span>';
+    }
+    function card(index) {
+        var office = offices[index];
+        var person = people.find(function (p) { return p.id === state.seats[index]; });
+        if (!person) return "";
+        var score = scorePerson(person, office, state.answers, state.ideologies);
+        var tags = (person.ideologies || []).slice(0, 2).join(" · ") || (person.categories || []).join(" · ");
+        return '<button type="button" class="hvg-card ' + (office.kind === "leader" ? "leader" : "") + '" data-seat="' + index + '" aria-pressed="' + (state.selected === index) + '">' +
+            '<small class="hvg-role">' + esc(office.title) + '</small>' + photo(person) +
+            '<span class="hvg-name"><b>' + esc(person.name) + '</b><i>' + esc(tags) + '</i></span>' +
+            '<span class="hvg-fit"><s><u style="width:' + score + '%"></u></s>' + score + '%</span></button>';
+    }
+    function render() {
+        if (!state) return;
+        var box = document.getElementById("hv-government");
+        if (!box) return;
+        var selected = people.find(function (p) { return p.id === state.seats[state.selected]; });
+        var currentOffice = offices[state.selected];
+        var scores = state.seats.map(function (id, index) {
+            var p = people.find(function (x) { return x.id === id; });
+            return p ? scorePerson(p, offices[index], state.answers, state.ideologies) : 0;
+        });
+        var avg = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : 0;
+        var portraitCount = state.seats.filter(function (id) {
+            var p = people.find(function (x) { return x.id === id; });
+            return p && p.image;
+        }).length;
+        var movementCount = new Set(state.seats.reduce(function (arr, id) {
+            var p = people.find(function (x) { return x.id === id; });
+            return arr.concat(p ? (p.ideologies || []) : []);
+        }, [])).size;
+        var stats = '<div class="hvg-stat"><small>Average alignment</small><b>' + avg + '%</b><span>Illustrative portfolio fit</span></div>' +
+            '<div class="hvg-stat"><small>Portraits available</small><b>' + portraitCount + '/10</b><span>Historical images in this repository</span></div>' +
+            '<div class="hvg-stat"><small>Movements represented</small><b>' + movementCount + '</b><span>Distinct associations across the cabinet</span></div>' +
+            '<div class="hvg-stat"><small>Seats filled</small><b>' + state.seats.filter(Boolean).length + '/10</b><span>Figures are not repeated</span></div>';
+        var alternatives = selected ? rankedFor(currentOffice).filter(function (entry) {
+            return entry.person.id !== selected.id && state.seats.indexOf(entry.person.id) < 0;
+        }).slice(0, 4) : [];
+        var detail = selected ? '<aside class="hvg-detail">' +
+            '<div class="hvg-detail-label">' + esc(currentOffice.title) + '</div>' +
+            '<div class="hvg-person">' + photo(selected) + '<div><h3>' + esc(selected.name) + '</h3><p>' + esc((selected.ideologies || []).join(" · ") || (selected.categories || []).join(" · ")) + '</p></div></div>' +
+            '<p class="hvg-association">' + esc(selected.association || "Historical figure included in the curated database.") + '</p>' +
+            '<div class="hvg-meta"><b>Associated values:</b> ' + esc((selected.values || []).join(", ") || "Not specified") + '</div>' +
+            (selected.sourceUrl ? '<div class="hvg-meta" style="margin-top:7px"><b>Portrait:</b> ' + esc(selected.license || "licence details") + ' · ' + esc(selected.artist || "creator not listed") + ' · <a href="' + esc(selected.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Original source</a></div>' : '') +
+            '<hr class="hvg-divider"><p class="hvg-alts-title">Also in the running</p>' +
+            (alternatives.length ? alternatives.map(function (entry) {
+                return '<button type="button" class="hvg-alt" data-pick="' + esc(entry.person.id) + '">' + photo(entry.person, true) + '<span><b>' + esc(entry.person.name) + '</b></span><em>' + entry.score + '%</em></button>';
+            }).join("") : '<p class="hvg-meta">No other unused figures are mapped to this portfolio yet.</p>') +
+            '<div class="hvg-detail-actions"><button type="button" data-action="next">Next candidate ↻</button></div></aside>' :
+            '<aside class="hvg-detail"><p class="hvg-meta">No historical figures are available for this seat yet.</p></aside>';
+        box.innerHTML = '<div class="hvg-head"><div><h2 class="hvg-title">Your Ideal Government</h2><p class="hvg-note">A fictional cabinet assembled from your quiz results. Historical associations are descriptive, not endorsements; the alignment scores are playful estimates.</p></div>' +
+            '<div class="hvg-actions"><button type="button" data-action="best">Best cabinet</button><button type="button" data-action="shuffle">Shuffle</button></div></div>' +
+            '<div class="hvg-stats">' + stats + '</div><div class="hvg-main"><div class="hvg-cabinet">' +
+            '<div class="hvg-leaders">' + card(0) + card(1) + '</div>' +
+            '<div class="hvg-ministers">' + offices.slice(2).map(function (_, offset) { return card(offset + 2); }).join("") + '</div></div>' +
+            detail + '</div><p class="hvg-foot">This is a fictional results visualisation, not a recommendation for real-world appointments or policies. Historical figures may have held views that differ substantially from the values represented here.</p>';
+        box.querySelectorAll("img.hvg-photo").forEach(function (img) {
+            img.addEventListener("error", function () {
+                var fallback = document.createElement("span");
+                fallback.className = "hvg-initials";
+                fallback.textContent = initials(img.alt.replace(/^Portrait of /, ""));
+                img.replaceWith(fallback);
+            }, { once: true });
+        });
+    }
+    function bind(box) {
+        if (box.dataset.hvgBound) return;
+        box.dataset.hvgBound = "1";
+        box.addEventListener("click", function (event) {
+            var button = event.target.closest("button");
+            if (!button || !box.contains(button)) return;
+            if (button.dataset.seat !== undefined) state.selected = Number(button.dataset.seat);
+            else if (button.dataset.pick) {
+                state.seats[state.selected] = button.dataset.pick;
+            } else if (button.dataset.action === "best") bestCabinet();
+            else if (button.dataset.action === "shuffle") {
+                var used = new Set();
+                state.seats = offices.map(function (office) {
+                    var choices = rankedFor(office).filter(function (entry) { return !used.has(entry.person.id); }).slice(0, 5);
+                    if (!choices.length) return null;
+                    var pick = choices[Math.floor(Math.random() * choices.length)].person.id;
+                    used.add(pick);
+                    return pick;
+                });
+                state.selected = 0;
+            } else if (button.dataset.action === "next") {
+                var choices = rankedFor(currentOfficeSafe()).filter(function (entry) {
+                    return state.seats.indexOf(entry.person.id) < 0 || entry.person.id === state.seats[state.selected];
+                });
+                if (choices.length) {
+                    var current = state.seats[state.selected];
+                    var at = choices.findIndex(function (entry) { return entry.person.id === current; });
+                    state.seats[state.selected] = choices[(at + 1) % choices.length].person.id;
+                }
+            }
+            render();
+        });
+    }
+    function currentOfficeSafe() { return offices[state.selected] || offices[0]; }
+
+    function update(answers) {
+        var box = document.getElementById("hv-government");
+        if (!box) return;
+        var touched = Object.keys(answers || {}).some(function (category) { return (answers[category] || []).length > 0; });
+        box.style.display = touched ? "block" : "none";
+        if (!touched) return;
+        var token = String((Number(box.dataset.hvgToken) || 0) + 1);
+        box.dataset.hvgToken = token;
+        addStyles();
+        loadPeople().then(function () {
+            if (box.dataset.hvgToken !== token) return;
+            var ideologies = [];
+            try { ideologies = HV.closestIdeologies(answers, null, 20) || []; } catch (error) {}
+            state = { answers: answers, ideologies: ideologies, seats: [], selected: 0 };
+            bestCabinet();
+            bind(box);
+            render();
+        });
+    }
+    return { update: update };
+})();

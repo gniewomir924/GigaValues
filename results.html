@@ -25,7 +25,7 @@
             <div id="closest-section" style="display: none;">
                 <div id="closest-list"></div>
             </div>
-        </div><div id="hv-charts"></div>
+        </div><div id="hv-government"></div><div id="hv-charts"></div>
 
         <div class="button-container">
             <button id="clear-button" style="display: none;">Clear all</button>
@@ -44,7 +44,8 @@
     <script src="data.js"></script>
     <script src="scoring.js"></script>
     <script src="share_image.js"></script>
-    <script src="charts.js"></script><script>
+    <script src="charts.js"></script>
+    <script src="government.js"></script><script>
         let answers = HV.loadAnswers();
         const isCustomResult = () => localStorage.getItem('hvResultMode') === 'custom';
         document.getElementById('custom-badge').style.display = isCustomResult() ? 'inline-flex' : 'none';
@@ -191,7 +192,9 @@
         function render() {
             renderLists();
             renderResults();
-            fitNames();if (typeof HVCharts !== "undefined") HVCharts.update(answers);
+            fitNames();
+            if (typeof HVGovernment !== "undefined") HVGovernment.update(answers);
+            if (typeof HVCharts !== "undefined") HVCharts.update(answers);
         }
 
         byId('download-button').onclick = async () => {
