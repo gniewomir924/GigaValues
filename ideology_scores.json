@@ -637,7 +637,7 @@
   },
   "National Bolshevism": {
     "d": "Combines Bolshevik-style socialism with national identity and expansion: state socialism and a state-owned economy under a single party (partocracy), collective distribution, cultural and romantic nationalism, imperialism, and rejection of cosmopolitanism, laissez-faire and representative democracy.",
-    "s": "state_socialism:0.9|collective_distribution:0.7|partocracy:0.8|cultural_nationalism:0.6|romantic_nationalism:0.5|Imperialism:0.5|laissez_faire:-1|representative_democracy:-0.7|Cosmopolitanism:-0.8|individualism:-0.81|deontology:-0.6|pluralism:-0.54|monism:0.44|materialism:0.34|rationalism:-0.3|dualism:-0.28|existentialism:-0.26|utilitarianism:-0.25|reformism:-0.7|revolutionism:0.8|electoralism:-0.7|democratization:-0.7|islamic_economics:-0.05|producerism:0.52|mass_surveillance:-0.4|scientific_socialism:0.4"
+    "s": "state_socialism:0.9|collective_distribution:0.7|partocracy:0.8|cultural_nationalism:0.6|romantic_nationalism:0.5|Imperialism:0.5|laissez_faire:-1|representative_democracy:-0.7|Cosmopolitanism:-0.8|individualism:-0.81|deontology:-0.6|pluralism:-0.54|monism:0.44|materialism:0.34|rationalism:-0.3|dualism:-0.28|existentialism:-0.26|utilitarianism:-0.25|reformism:-0.7|revolutionism:0.8|electoralism:-0.7|democratization:-0.7|islamic_economics:-0.05|producerism:0.52|mass_surveillance:-0.4|scientific_socialism:1"
   },
   "Democratic Socialism": {
     "d": "Socialism achieved and sustained through representative democracy: market socialism, social or cooperative ownership, free socialism through democratic control, social-progressive welfare, internationalism and alter-globalism. It rejects laissez-faire, partocracy and totalism.",
