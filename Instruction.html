@@ -45,14 +45,13 @@
             };
         }
         // Guided Path: one question tree per category, one value each, then the results
-        const guidedMode = new URLSearchParams(location.search).get('mode') === 'guided' || new URLSearchParams(location.search).get('mode') === 'guided-custom';
-        const guidedCustomMode = new URLSearchParams(location.search).get('mode') === 'guided-custom';
+        const guidedMode = new URLSearchParams(location.search).get('mode') === 'guided';
         if (guidedMode) {
             document.getElementById('question').innerText = 'You will go through every category in order and answer its questions with your opinion. Each category ends on one value that matches you. At the end you see your closest ideologies, and you can still add more values or change how much each one matches you.';
             const startPlain = startQuiz;
             startQuiz = function () {
                 startPlain();
-                try { localStorage.setItem('hvResultMode', guidedCustomMode ? 'guided-custom' : 'guided'); } catch (e) { /* no storage */ }
+                try { localStorage.setItem('hvResultMode', 'guided'); } catch (e) { /* no storage */ }
                 location.href = 'guided.html';
             };
         }
