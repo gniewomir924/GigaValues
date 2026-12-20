@@ -63,28 +63,12 @@
       "text": "How should a market economy organize social protections and corporate responsibilities?",
       "options": [
         {
-          "text": "Competitive markets with strong anti-monopoly rules and universal social insurance",
-          "next": "social_market"
+          "text": "Social partnership and shared responsibility among employers, workers and society",
+          "next": "e_partnership"
         },
         {
-          "text": "Long-term bank financing, workers on company boards, and partnership between labor and capital",
-          "next": "rhine_capitalism"
-        },
-        {
-          "text": "Duties on employers and the state to protect workers and families and keep class harmony",
-          "next": "paternalistic_capitalism"
-        },
-        {
-          "text": "A large sector of cooperatives, mutual-aid funds and credit unions beside private firms",
-          "next": "social_solidarity_economy"
-        },
-        {
-          "text": "Unemployment insurance and benefit funds run by trade unions, beside a market economy",
-          "next": "ghent_system"
-        },
-        {
-          "text": "Businesses should create long-term value for workers, customers, suppliers and communities as well as shareholders",
-          "next": "stakeholder_capitalism"
+          "text": "Provide social protection through solidarity, insurance or stakeholder participation",
+          "next": "e_solidarity"
         }
       ]
     },
@@ -119,27 +103,19 @@
       "text": "Who should control production?",
       "options": [
         {
-          "text": "The state, producing for human need under central planning and ending private profit",
-          "next": "state_socialism"
+          "text": "Production should be owned and directed by the state",
+          "next": "e_state"
         },
         {
-          "text": "The state, running enterprises commercially in the market to earn revenue",
-          "next": "state_capitalism"
-        },
-        {
-          "text": "Computer networks and algorithms coordinating a planned economy in real time, instead of markets or bureaucracy",
-          "next": "cybernetic_socialism"
-        },
-        {
-          "text": "Workers, through cooperatives, unions or guilds",
+          "text": "Workers should directly control industry",
           "next": "e_workers"
         },
         {
-          "text": "Voluntary, stateless groups of producers and communities",
+          "text": "Production should be organized beyond both the market and the state",
           "next": "e_stateless"
         },
         {
-          "text": "Ground socialist analysis and political action in the study of material conditions, historical development and class relations",
+          "text": "Socialist analysis should be grounded in systematic study of material conditions and historical development",
           "next": "scientific_socialism"
         }
       ]
@@ -235,28 +211,12 @@
       "text": "How should wide ownership be achieved?",
       "options": [
         {
-          "text": "Free markets without state privileges, so monopolies fade and small firms spread",
-          "next": "free_market_distributism"
+          "text": "Distribute productive property through individual, family and small-proprietor ownership",
+          "next": "e_small_owners"
         },
         {
-          "text": "Family-owned farms and firms, supported by strong local self-reliance",
-          "next": "distributism"
-        },
-        {
-          "text": "Wide ownership backed by mutual aid and cooperative credit",
-          "next": "mutual_distributism"
-        },
-        {
-          "text": "Productive property held by local communities and families through state mechanisms, pursued for social justice, the common good and everyone's livelihood",
-          "next": "social_distributism"
-        },
-        {
-          "text": "Land redistributed to peasants and farmed collectively in rural communes",
-          "next": "agrarian_socialism"
-        },
-        {
-          "text": "A national framework of widely distributed family, cooperative and locally rooted productive ownership",
-          "next": "national_distributism"
+          "text": "Distribute ownership through social, communal or nationally organized forms",
+          "next": "e_social_owners"
         }
       ]
     },
@@ -265,24 +225,12 @@
       "text": "What should the trade bodies be for?",
       "options": [
         {
-          "text": "Grouping society by function, such as farming or labor, under the national state",
-          "next": "corporatism"
+          "text": "Coordinate employers, workers and the state through corporatist institutions",
+          "next": "e_corporatist"
         },
         {
-          "text": "State-organized sectors where workers' syndicates hold the leading voice",
-          "next": "social_corporatism"
-        },
-        {
-          "text": "Company-level unions that share profits with management, under a strong state",
-          "next": "yellow_socialism"
-        },
-        {
-          "text": "Corporations passed into collective worker ownership, with technical hierarchy and merit-based management inside the state",
-          "next": "hierarchical_communism"
-        },
-        {
-          "text": "Compulsory corporations created and controlled by the state, one per trade, directing business and labor from above and banning independent unions and strikes",
-          "next": "state_corporatism"
+          "text": "Use trade bodies to organize production through socialist or worker-oriented structures",
+          "next": "e_worker_bodies"
         }
       ]
     },
@@ -444,6 +392,128 @@
     },
     {
       "id": "integral_humanism"
+    },
+    {
+      "id": "e_state",
+      "text": "What kind of state-directed economic system?",
+      "options": [
+        {
+          "text": "The state owns and operates the means of production",
+          "next": "state_socialism"
+        },
+        {
+          "text": "The state owns or controls enterprises while retaining a capitalist framework",
+          "next": "state_capitalism"
+        },
+        {
+          "text": "Economic planning is coordinated through cybernetic systems and feedback",
+          "next": "cybernetic_socialism"
+        }
+      ]
+    },
+    {
+      "id": "e_partnership",
+      "text": "Which form of social partnership?",
+      "options": [
+        {
+          "text": "Coordinate employers, workers and the state through social partnership",
+          "next": "social_market"
+        },
+        {
+          "text": "Build a coordinated market economy around institutions and cooperation",
+          "next": "rhine_capitalism"
+        },
+        {
+          "text": "Give business leaders a paternal responsibility for workers and society",
+          "next": "paternalistic_capitalism"
+        }
+      ]
+    },
+    {
+      "id": "e_solidarity",
+      "text": "Which social-protection model?",
+      "options": [
+        {
+          "text": "Organize welfare through broad social solidarity",
+          "next": "social_solidarity_economy"
+        },
+        {
+          "text": "Administer social insurance through organized associations and funds",
+          "next": "ghent_system"
+        },
+        {
+          "text": "Give stakeholders a formal role in economic governance",
+          "next": "stakeholder_capitalism"
+        }
+      ]
+    },
+    {
+      "id": "e_small_owners",
+      "text": "Which small-owner model?",
+      "options": [
+        {
+          "text": "Protect free markets while spreading ownership broadly",
+          "next": "free_market_distributism"
+        },
+        {
+          "text": "Distribute productive property among households and small proprietors",
+          "next": "distributism"
+        },
+        {
+          "text": "Combine mutualist exchange with broadly distributed property",
+          "next": "mutual_distributism"
+        }
+      ]
+    },
+    {
+      "id": "e_social_owners",
+      "text": "Which social ownership model?",
+      "options": [
+        {
+          "text": "Promote socially distributed ownership and economic participation",
+          "next": "social_distributism"
+        },
+        {
+          "text": "Base socialist ownership and production on agrarian communities",
+          "next": "agrarian_socialism"
+        },
+        {
+          "text": "Organize broad ownership within a national economic framework",
+          "next": "national_distributism"
+        }
+      ]
+    },
+    {
+      "id": "e_corporatist",
+      "text": "Who should these institutions primarily represent or serve?",
+      "options": [
+        {
+          "text": "Organized interests represented in a corporatist system",
+          "next": "corporatism"
+        },
+        {
+          "text": "Workers and social groups within a social-corporatist framework",
+          "next": "social_corporatism"
+        },
+        {
+          "text": "State-directed corporatist organization",
+          "next": "state_corporatism"
+        }
+      ]
+    },
+    {
+      "id": "e_worker_bodies",
+      "text": "Which production structure should these bodies establish?",
+      "options": [
+        {
+          "text": "A worker-oriented form of socialism associated with organized labor",
+          "next": "yellow_socialism"
+        },
+        {
+          "text": "A hierarchical system of communist economic organization",
+          "next": "hierarchical_communism"
+        }
+      ]
     }
   ],
   "resource_management": [
@@ -620,32 +690,16 @@
       "text": "What should cultural reform focus on?",
       "options": [
         {
-          "text": "Equal rights and legal neutrality, protecting each person's freedom of conscience",
-          "next": "civil_liberalism"
+          "text": "Expand individual civil freedoms and personal autonomy",
+          "next": "c_freedom"
         },
         {
-          "text": "Human life improving through science, technology and better social organization",
-          "next": "progressivism"
+          "text": "Advance broader social and human development",
+          "next": "c_progress"
         },
         {
-          "text": "Active social action against poverty, inequality and discrimination",
-          "next": "social_progressivism"
-        },
-        {
-          "text": "Questioning grand narratives and claims of objective truth, since norms reflect language and power",
+          "text": "Question established cultural categories and assumptions",
           "next": "postmodernism"
-        },
-        {
-          "text": "Grounding ethics and law in science, empirical reason and universal human dignity rather than religion",
-          "next": "secular_humanism"
-        },
-        {
-          "text": "Keeping religion out of government and public institutions, so that law and schools stay neutral among faiths and non-belief",
-          "next": "secularism"
-        },
-        {
-          "text": "Make abortion rights and access a defining priority of cultural and social reform",
-          "next": "abortionism"
         }
       ]
     },
@@ -778,6 +832,42 @@
     },
     {
       "id": "abortionism"
+    },
+    {
+      "id": "c_freedom",
+      "text": "Which area of individual freedom should be emphasized?",
+      "options": [
+        {
+          "text": "Civil liberties and freedom of personal conduct",
+          "next": "civil_liberalism"
+        },
+        {
+          "text": "Secular public institutions and separation of religion from state",
+          "next": "secularism"
+        },
+        {
+          "text": "Individual reproductive and abortion rights",
+          "next": "abortionism"
+        }
+      ]
+    },
+    {
+      "id": "c_progress",
+      "text": "Which vision of social progress?",
+      "options": [
+        {
+          "text": "Progressive cultural and social reform",
+          "next": "progressivism"
+        },
+        {
+          "text": "Emphasize social equality and collective progress",
+          "next": "social_progressivism"
+        },
+        {
+          "text": "Promote human dignity, reason and a secular ethical outlook",
+          "next": "secular_humanism"
+        }
+      ]
     }
   ],
   "authority": [
@@ -786,32 +876,28 @@
       "text": "Who should hold final decision-making power?",
       "options": [
         {
-          "text": "Elected representatives, who pass laws and govern on citizens' behalf",
-          "next": "representative_democracy"
+          "text": "With elected representatives or citizens participating directly",
+          "next": "a_democratic"
         },
         {
-          "text": "Citizens themselves, deciding directly or through their own assemblies, councils and guilds",
-          "next": "a_direct"
-        },
-        {
-          "text": "A ruling few: a monarch, a hereditary or wealthy elite, experts or military command",
+          "text": "With a hereditary or socially established elite",
           "next": "a_elite"
         },
         {
-          "text": "One leader, one party, or a religious or moral authority",
+          "text": "With a concentrated ruler, party or governing institution",
           "next": "a_single"
         },
         {
-          "text": "No one: the state is kept minimal or absent",
+          "text": "With a deliberately limited or absent state",
           "next": "a_none"
         },
         {
-          "text": "A hybrid regime combining electoral competition with significant authoritarian constraints",
-          "next": "anocracy"
+          "text": "Within an executive system balanced against a legislature",
+          "next": "a_executive"
         },
         {
-          "text": "Choose the constitutional relationship between the executive and legislature",
-          "next": "a_executive"
+          "text": "Through an unstable or mixed arrangement without clear democratic accountability",
+          "next": "anocracy"
         }
       ]
     },
@@ -820,28 +906,12 @@
       "text": "How should citizens decide directly?",
       "options": [
         {
-          "text": "Vote directly on laws and policies through referendums",
-          "next": "referendum_democracy"
+          "text": "Vote directly on proposals or delegate votes flexibly",
+          "next": "a_direct_vote"
         },
         {
-          "text": "Take part continuously through open digital platforms and online voting",
-          "next": "digital_democracy"
-        },
-        {
-          "text": "Face-to-face neighborhood and town assemblies that join together by confederation",
-          "next": "communalism"
-        },
-        {
-          "text": "Vote yourself on any issue, or lend your vote to someone you trust and take it back whenever you like",
-          "next": "liquid_democracy"
-        },
-        {
-          "text": "Power beyond the ballot box: councils, guilds and producers, natural communities, lotteries or crowds",
-          "next": "a_other"
-        },
-        {
-          "text": "Reasoned public deliberation: informed, structured debate among free and equal citizens, such as citizens' assemblies and deliberative polls, before anything is decided",
-          "next": "deliberative_democracy"
+          "text": "Participate through deliberation or community self-government",
+          "next": "a_deliberative"
         }
       ]
     },
@@ -850,32 +920,12 @@
       "text": "Which form should it take?",
       "options": [
         {
-          "text": "Elected councils of workers, peasants and soldiers hold power",
-          "next": "councilism"
+          "text": "Represent workplaces, productive groups or organic communities",
+          "next": "a_functional"
         },
         {
-          "text": "Legislatures elected through trade unions, professional guilds and industrial syndicates, not geographic districts",
-          "next": "syndicracy"
-        },
-        {
-          "text": "Lawmakers chosen by random lottery from ordinary citizens, replacing competitive elections",
-          "next": "demarchy"
-        },
-        {
-          "text": "Citizens picked by lottery to sit on juries and assemblies that decide or check the elected, with lots used alongside elections",
-          "next": "sortition"
-        },
-        {
-          "text": "Mass crowds, popular passions and demagogic mobilization, with no constitutional limits on the majority",
-          "next": "ochlocracy"
-        },
-        {
-          "text": "Natural communities, such as families, neighborhoods, churches, crafts and regions, each speaking for itself in a body that grows out of society instead of isolated voters or parties",
-          "next": "organic_democracy"
-        },
-        {
-          "text": "Producers, such as workers, farmers, builders and entrepreneurs, whose political voice follows their productive contribution and whose decisions are judged by what they produce",
-          "next": "productive_democracy"
+          "text": "Select decision-makers by lot or other non-electoral methods",
+          "next": "a_selection"
         }
       ]
     },
@@ -924,32 +974,12 @@
       "text": "What should qualify people to rule?",
       "options": [
         {
-          "text": "Scientific and technical expertise in the relevant field",
-          "next": "technocracy"
+          "text": "Expertise, knowledge or demonstrated competence",
+          "next": "a_expertise"
         },
         {
-          "text": "Demonstrated ability and talent, proven in fair competition",
-          "next": "meritocracy"
-        },
-        {
-          "text": "Command within the military, with the military and the state as one",
-          "next": "stratocracy"
-        },
-        {
-          "text": "Professional management of the state like a company, answerable to shareholders",
-          "next": "neocameralism"
-        },
-        {
-          "text": "Scientific evidence and scientific expertise should guide public decisions",
-          "next": "scientocracy"
-        },
-        {
-          "text": "Political authority should be entrusted to those regarded as especially wise and knowledgeable",
-          "next": "noocracy"
-        },
-        {
-          "text": "Power belongs to those able to impose and maintain it through strength",
-          "next": "kratocracy"
+          "text": "Personal merit, military strength or control of capital",
+          "next": "a_status"
         }
       ]
     },
@@ -958,32 +988,12 @@
       "text": "Which kind of ruler should it be?",
       "options": [
         {
-          "text": "One person with absolute power, restrained by no law or popular control",
-          "next": "autocracy"
+          "text": "A ruler or party exercising centralized political command",
+          "next": "a_command"
         },
         {
-          "text": "One party that dominates the state and the political process",
-          "next": "partocracy"
-        },
-        {
-          "text": "A state treated as the highest moral authority, uniting individuals in a higher whole",
-          "next": "ethical_statism"
-        },
-        {
-          "text": "Religious leaders ruling in the name of a deity",
-          "next": "theocracy"
-        },
-        {
-          "text": "A ruler who defends one religion to unify the state and suppress dissent",
-          "next": "religious_authoritarianism"
-        },
-        {
-          "text": "A state conceived as a living organism, in which classes, estates, regions and institutions are organs with fixed duties under a guiding central authority",
-          "next": "organic_statism"
-        },
-        {
-          "text": "A deliberately dystopian state claiming sweeping authority over public and private life",
-          "next": "evil_statism"
+          "text": "Authority grounded in religion or an organic conception of the state",
+          "next": "a_religious"
         }
       ]
     },
@@ -1146,6 +1156,176 @@
     },
     {
       "id": "parliamentary_republic"
+    },
+    {
+      "id": "a_democratic",
+      "text": "How should democratic authority be exercised?",
+      "options": [
+        {
+          "text": "Citizens elect representatives to govern",
+          "next": "representative_democracy"
+        },
+        {
+          "text": "Citizens make decisions directly or through participatory mechanisms",
+          "next": "a_direct"
+        }
+      ]
+    },
+    {
+      "id": "a_direct_vote",
+      "text": "Which voting mechanism?",
+      "options": [
+        {
+          "text": "Binding public referendums",
+          "next": "referendum_democracy"
+        },
+        {
+          "text": "Digital platforms for direct democratic decisions",
+          "next": "digital_democracy"
+        },
+        {
+          "text": "Delegable and revocable voting power",
+          "next": "liquid_democracy"
+        }
+      ]
+    },
+    {
+      "id": "a_deliberative",
+      "text": "Which participatory institution?",
+      "options": [
+        {
+          "text": "Local communal self-government",
+          "next": "communalism"
+        },
+        {
+          "text": "Public deliberation and reasoned discussion",
+          "next": "deliberative_democracy"
+        },
+        {
+          "text": "Choose among councils, syndicates, sortition or organic representation",
+          "next": "a_other"
+        }
+      ]
+    },
+    {
+      "id": "a_functional",
+      "text": "What should representation be based on?",
+      "options": [
+        {
+          "text": "Workers' and citizens' councils",
+          "next": "councilism"
+        },
+        {
+          "text": "Syndicates and organized occupational groups",
+          "next": "syndicracy"
+        },
+        {
+          "text": "Productive groups and functional representation",
+          "next": "productive_democracy"
+        },
+        {
+          "text": "Organic representation of social communities",
+          "next": "organic_democracy"
+        }
+      ]
+    },
+    {
+      "id": "a_selection",
+      "text": "How should decision-makers be selected?",
+      "options": [
+        {
+          "text": "Sortition: selection by lot",
+          "next": "sortition"
+        },
+        {
+          "text": "Demarchy: rule through randomly or specially selected decision-makers",
+          "next": "demarchy"
+        },
+        {
+          "text": "Unrestricted rule by the assembled crowd",
+          "next": "ochlocracy"
+        }
+      ]
+    },
+    {
+      "id": "a_expertise",
+      "text": "What kind of expertise should be decisive?",
+      "options": [
+        {
+          "text": "Technical and administrative expertise",
+          "next": "technocracy"
+        },
+        {
+          "text": "Scientific knowledge and scientific competence",
+          "next": "scientocracy"
+        },
+        {
+          "text": "Intellectual or philosophical wisdom",
+          "next": "noocracy"
+        }
+      ]
+    },
+    {
+      "id": "a_status",
+      "text": "Which qualification should dominate?",
+      "options": [
+        {
+          "text": "Individual merit and achievement",
+          "next": "meritocracy"
+        },
+        {
+          "text": "Military leadership and command",
+          "next": "stratocracy"
+        },
+        {
+          "text": "Power and ability to impose rule",
+          "next": "kratocracy"
+        },
+        {
+          "text": "A market-oriented governing elite",
+          "next": "neocameralism"
+        }
+      ]
+    },
+    {
+      "id": "a_command",
+      "text": "What form should centralized command take?",
+      "options": [
+        {
+          "text": "Personal autocratic rule",
+          "next": "autocracy"
+        },
+        {
+          "text": "A single ruling party",
+          "next": "partocracy"
+        },
+        {
+          "text": "An authoritarian state claiming to enforce an ethical order",
+          "next": "ethical_statism"
+        },
+        {
+          "text": "A coercive or openly abusive state",
+          "next": "evil_statism"
+        }
+      ]
+    },
+    {
+      "id": "a_religious",
+      "text": "What should ground this authority?",
+      "options": [
+        {
+          "text": "Rule by religious institutions or clergy",
+          "next": "theocracy"
+        },
+        {
+          "text": "Authoritarian rule justified by religious doctrine",
+          "next": "religious_authoritarianism"
+        },
+        {
+          "text": "A state organized around an organic conception of national or social unity",
+          "next": "organic_statism"
+        }
+      ]
     }
   ],
   "nation": [
@@ -1154,31 +1334,27 @@
       "text": "Who should count as \"us\" in your political community?",
       "options": [
         {
-          "text": "Your local community and its shared values",
-          "next": "communitarianism"
+          "text": "The relationship between the individual and their immediate community",
+          "next": "n_community"
         },
         {
-          "text": "The individual: each person's rights and freedom come before any group, so a community is whatever free individuals choose to join",
-          "next": "individualism"
-        },
-        {
-          "text": "A nation, bound by shared citizenship, culture, faith or national spirit",
+          "text": "Membership in a nation",
           "next": "n_nation"
         },
         {
-          "text": "A people of shared ancestry: ethnic, racial or tribal kin",
+          "text": "Shared ancestry or descent",
           "next": "n_ancestry"
         },
         {
-          "text": "A wider world: all humanity, a civilization, or related peoples across borders",
+          "text": "A wider civilizational or transnational community",
           "next": "n_wider"
         },
         {
-          "text": "Whoever may come in: the rules for who may cross the border and settle among you",
+          "text": "Control over entry and membership at the border",
           "next": "n_borders"
         },
         {
-          "text": "Political allegiance centred on a ruling family or hereditary dynasty",
+          "text": "Dynastic allegiance and loyalty to a ruling house",
           "next": "dynastic_loyalty"
         }
       ]
@@ -1306,6 +1482,20 @@
     },
     {
       "id": "dynastic_loyalty"
+    },
+    {
+      "id": "n_community",
+      "text": "Which should take priority?",
+      "options": [
+        {
+          "text": "Individual identity and personal autonomy",
+          "next": "individualism"
+        },
+        {
+          "text": "Shared community bonds and mutual obligations",
+          "next": "communitarianism"
+        }
+      ]
     }
   ],
   "foreign": [
@@ -1354,32 +1544,16 @@
       "text": "By what means should it pursue its interests?",
       "options": [
         {
-          "text": "Practical calculation of interests and alliances, not moral or ideological goals",
-          "next": "Realpolitik"
+          "text": "Use strategic calculation and balance-of-power methods",
+          "next": "f_strategy"
         },
         {
-          "text": "Extending its power over other territories by diplomacy, economic dominance or force",
-          "next": "Imperialism"
+          "text": "Project power or maintain control beyond national borders",
+          "next": "f_projection"
         },
         {
-          "text": "Proactively influencing other countries' politics or economy",
-          "next": "Interventionism"
-        },
-        {
-          "text": "Nationalist aims: annex and reunify territories, or secure trade surpluses, exports and critical supplies",
+          "text": "Pursue a territorial or economic national objective",
           "next": "f_aims"
-        },
-        {
-          "text": "Hold a rival power in check: alliances, bases, aid and deterrence that stop its spread, without seeking its conquest or open war",
-          "next": "containment"
-        },
-        {
-          "text": "Establishing and expanding permanent settlements in a territory",
-          "next": "settlerism"
-        },
-        {
-          "text": "Maintaining external influence over formally independent states through economic, financial or political pressure",
-          "next": "neo_colonialism"
         }
       ]
     },
@@ -1459,6 +1633,42 @@
     },
     {
       "id": "neo_colonialism"
+    },
+    {
+      "id": "f_strategy",
+      "text": "Which strategic approach?",
+      "options": [
+        {
+          "text": "Prioritize practical national interests and power realities",
+          "next": "Realpolitik"
+        },
+        {
+          "text": "Contain the expansion or influence of a rival power",
+          "next": "containment"
+        }
+      ]
+    },
+    {
+      "id": "f_projection",
+      "text": "What form should external power take?",
+      "options": [
+        {
+          "text": "Formal territorial empire and imperial rule",
+          "next": "Imperialism"
+        },
+        {
+          "text": "Military or political intervention in other countries",
+          "next": "Interventionism"
+        },
+        {
+          "text": "Settler expansion and permanent settlement in controlled territory",
+          "next": "settlerism"
+        },
+        {
+          "text": "Indirect economic or political control over other countries",
+          "next": "neo_colonialism"
+        }
+      ]
     }
   ],
   "technology": [
@@ -1634,32 +1844,12 @@
       "text": "How far should the state regulate people's private conduct?",
       "options": [
         {
-          "text": "Hardly at all: law should only prevent harm to others and guard rights such as free speech, privacy and fair trials",
-          "next": "civil_libertarianism"
+          "text": "Protect personal liberty and freedom from state interference",
+          "next": "sc_liberty"
         },
         {
-          "text": "Not at all: consensual adult choices and private habits are never the state's business",
-          "next": "permissivism"
-        },
-        {
-          "text": "Individuals and communities should freely establish their own social relationships and norms, without compulsory conformity or imposed social rules",
-          "next": "social_autonomy"
-        },
-        {
-          "text": "To protect people's health, safety and security",
-          "next": "sc_protect"
-        },
-        {
-          "text": "To uphold moral and behavioral standards",
-          "next": "sc_standards"
-        },
-        {
-          "text": "Completely, organizing private life around national goals",
-          "next": "sc_total"
-        },
-        {
-          "text": "Not even on speech: every opinion may be said, however hateful, false or dangerous, and only physical violence is the state's business",
-          "next": "free_speech_absolutism"
+          "text": "Accept stronger public regulation to protect security or enforce social standards",
+          "next": "sc_protection"
         }
       ]
     },
@@ -1762,6 +1952,46 @@
     },
     {
       "id": "mass_surveillance"
+    },
+    {
+      "id": "sc_liberty",
+      "text": "Which liberty should be emphasized?",
+      "options": [
+        {
+          "text": "Broad civil liberties and protection from state coercion",
+          "next": "civil_libertarianism"
+        },
+        {
+          "text": "Permissive social norms and limited regulation of private conduct",
+          "next": "permissivism"
+        },
+        {
+          "text": "Personal and collective autonomy in social life",
+          "next": "social_autonomy"
+        },
+        {
+          "text": "Strong protection for freedom of expression",
+          "next": "free_speech_absolutism"
+        }
+      ]
+    },
+    {
+      "id": "sc_protection",
+      "text": "What should regulation primarily protect or enforce?",
+      "options": [
+        {
+          "text": "Public welfare and civic responsibility",
+          "next": "sc_protect"
+        },
+        {
+          "text": "Shared moral or behavioral standards",
+          "next": "sc_standards"
+        },
+        {
+          "text": "A comprehensive system of social discipline and control",
+          "next": "sc_total"
+        }
+      ]
     }
   ],
   "territorial_organization": [
@@ -2045,36 +2275,24 @@
       "text": "What best describes your understanding of knowledge, reality, morality and human existence?",
       "options": [
         {
-          "text": "Understanding the world through reason, observation and the foundations of knowledge",
+          "text": "How knowledge is acquired and justified",
           "next": "p_know"
         },
         {
-          "text": "Understanding the fundamental nature and structure of reality",
+          "text": "What reality fundamentally consists of",
           "next": "p_real"
         },
         {
-          "text": "Understanding how people should act and what makes actions morally right or wrong",
+          "text": "What makes actions right or wrong",
           "next": "p_act"
         },
         {
-          "text": "Understanding human existence, purpose and the meaning of life",
+          "text": "Whether human existence has meaning or purpose",
           "next": "p_meaning"
         },
         {
-          "text": "How should evolutionary competition and natural selection be applied to human society?",
-          "next": "social_darwinism"
-        },
-        {
-          "text": "Ask what a person of good character, with courage, honesty and fairness, would do, and try to become that person",
-          "next": "virtue_ethics"
-        },
-        {
-          "text": "It depends on whose standards you use: communities judge such cases differently, and none of them gets the final word",
-          "next": "relativism"
-        },
-        {
-          "text": "Understanding society through Orthodox Byzantine tradition, hierarchy and civilizational continuity",
-          "next": "byzantinism"
+          "text": "How human nature, value and social order should be understood",
+          "next": "p_other"
         }
       ]
     },
@@ -2291,6 +2509,28 @@
     },
     {
       "id": "byzantinism"
+    },
+    {
+      "id": "p_other",
+      "text": "Which broader philosophical position is closest to your view?",
+      "options": [
+        {
+          "text": "Human societies are shaped by competition and struggle",
+          "next": "social_darwinism"
+        },
+        {
+          "text": "Good character and moral excellence are central",
+          "next": "virtue_ethics"
+        },
+        {
+          "text": "Truth or values depend on context, perspectives or frameworks",
+          "next": "relativism"
+        },
+        {
+          "text": "Political and social order should be understood through a civilizational and traditional synthesis",
+          "next": "byzantinism"
+        }
+      ]
     }
   ]
 }
