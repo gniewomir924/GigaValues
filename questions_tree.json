@@ -173,36 +173,33 @@
       "text": "Which other arrangement or guiding framework fits best?",
       "options": [
         {
-          "text": "Property spread as widely as possible among families and communities",
+          "text": "Spread productive property broadly among households and communities",
           "next": "e_spread"
         },
         {
-          "text": "Industry organized into trade or occupational bodies working with the state",
+          "text": "Organize production through formal trade, occupational or social bodies",
           "next": "e_bodies"
         },
         {
-          "text": "A hierarchy run from the top, by lords or by expert officials",
+          "text": "Use hierarchical or traditional systems of economic management",
           "next": "e_order"
         },
         {
-          "text": "Informal, untaxed markets outside the state's control",
-          "next": "countereconomics"
+          "text": "Build alternatives to conventional market and state arrangements",
+          "next": "e_alternatives",
+          "nodes": null
         },
         {
-          "text": "An ethical-religious framework guiding trade, finance, property and redistribution according to Islamic principles",
+          "text": "Follow a religious or ethical framework for economic life",
           "next": "islamic_economics"
         },
         {
-          "text": "Prioritize workers, farmers and productive businesses over rent-seeking and speculative finance, regardless of ownership model",
+          "text": "Prioritize producers and productive classes",
           "next": "producerism"
         },
         {
-          "text": "An economy where sexualised media, attention and the commercialisation of sexuality dominate political influence and business",
+          "text": "Organize economic and social power around sexual commerce",
           "next": "pornocracy"
-        },
-        {
-          "text": "A holistic human-centred framework integrating material, social, intellectual and cultural life",
-          "next": "integral_humanism"
         }
       ]
     },
@@ -512,6 +509,20 @@
         {
           "text": "A hierarchical system of communist economic organization",
           "next": "hierarchical_communism"
+        }
+      ]
+    },
+    {
+      "id": "e_alternatives",
+      "text": "Which alternative economic arrangement is closest to your view?",
+      "options": [
+        {
+          "text": "Operate outside or against the regulated mainstream economy",
+          "next": "countereconomics"
+        },
+        {
+          "text": "Ground economic life in an integrated ethical and social philosophy",
+          "next": "integral_humanism"
         }
       ]
     }
@@ -890,10 +901,6 @@
         {
           "text": "With a deliberately limited or absent state",
           "next": "a_none"
-        },
-        {
-          "text": "Through an unstable or mixed arrangement without clear democratic accountability",
-          "next": "anocracy"
         },
         {
           "text": "Through an executive system or a mixed, unstable arrangement",
@@ -1356,12 +1363,9 @@
       "text": "Who should count as \"us\" in your political community?",
       "options": [
         {
-          "text": "The relationship between the individual and their immediate community",
-          "next": "n_community"
-        },
-        {
-          "text": "Membership in a nation",
-          "next": "n_nation"
+          "text": "The relationship between individuals, communities and national membership",
+          "next": "n_belonging",
+          "nodes": null
         },
         {
           "text": "Shared ancestry or descent",
@@ -1516,6 +1520,24 @@
         {
           "text": "Shared community bonds and mutual obligations",
           "next": "communitarianism"
+        }
+      ]
+    },
+    {
+      "id": "n_belonging",
+      "text": "What should primarily define belonging within a political community?",
+      "options": [
+        {
+          "text": "Individual identity and personal autonomy",
+          "next": "individualism"
+        },
+        {
+          "text": "Shared community bonds and mutual obligations",
+          "next": "communitarianism"
+        },
+        {
+          "text": "Citizenship and shared political institutions",
+          "next": "n_nation"
         }
       ]
     }
@@ -2062,28 +2084,14 @@
       "text": "Which smaller or looser arrangement fits best?",
       "options": [
         {
-          "text": "Self-governing towns and communes, linked horizontally by recallable delegates",
-          "next": "municipalism"
+          "text": "Give authority to local communities and regions",
+          "next": "to_local",
+          "nodes": null
         },
         {
-          "text": "Thousands of sovereign city-states and micronations, each group or locality its own state",
-          "next": "patchwork"
-        },
-        {
-          "text": "Decisions at the lowest competent level, with higher authority only where local communities cannot act",
-          "next": "subsidiarity"
-        },
-        {
-          "text": "A unified state granting self-rule to historical regions through devolved parliaments",
-          "next": "regionalism"
-        },
-        {
-          "text": "No fixed territorial structures or permanent institutions, only fluid, spontaneous association",
-          "next": "anti_organizationalism"
-        },
-        {
-          "text": "Not tied to territory at all: overlapping governments that people join or leave freely, wherever they live, each with its own laws and services",
-          "next": "panarchy"
+          "text": "Organize political authority through loose, alternative or minimal territorial arrangements",
+          "next": "to_loose",
+          "nodes": null
         }
       ]
     },
@@ -2119,6 +2127,42 @@
     },
     {
       "id": "panarchy"
+    },
+    {
+      "id": "to_local",
+      "text": "Which level or principle should guide decentralization?",
+      "options": [
+        {
+          "text": "Self-government by municipalities",
+          "next": "municipalism"
+        },
+        {
+          "text": "Autonomy for regional communities",
+          "next": "regionalism"
+        },
+        {
+          "text": "Decisions should be made at the lowest competent level",
+          "next": "subsidiarity"
+        }
+      ]
+    },
+    {
+      "id": "to_loose",
+      "text": "Which looser territorial arrangement do you prefer?",
+      "options": [
+        {
+          "text": "A patchwork of small, competing jurisdictions",
+          "next": "patchwork"
+        },
+        {
+          "text": "Oppose fixed political organization and permanent structures",
+          "next": "anti_organizationalism"
+        },
+        {
+          "text": "Overlapping voluntary jurisdictions without a territorial monopoly",
+          "next": "panarchy"
+        }
+      ]
     }
   ],
   "social_change": [
@@ -2323,32 +2367,20 @@
       "text": "What is the most reliable foundation for acquiring and evaluating knowledge?",
       "options": [
         {
-          "text": "Logical reasoning and deduction can establish fundamental truths independently of sensory experience",
-          "next": "rationalism"
+          "text": "Reason or experience as the main foundation of knowledge",
+          "next": "p_reason_experience"
         },
         {
-          "text": "Knowledge originates primarily from observation, experience and sensory evidence",
-          "next": "empiricism"
+          "text": "Practical results or scientific verification",
+          "next": "p_practical_science"
         },
         {
-          "text": "Ideas should be evaluated through their practical consequences and their ability to resolve problems",
-          "next": "pragmatism"
-        },
-        {
-          "text": "Reliable knowledge should be grounded in observable phenomena and systematic scientific investigation",
-          "next": "positivism"
-        },
-        {
-          "text": "Human reason can investigate reality, while philosophical truths and theological principles can form a coherent understanding of existence",
+          "text": "A philosophical or theological tradition as the foundation",
           "next": "thomism"
         },
         {
-          "text": "You stay unconvinced for now: it is easy to be sure and still wrong, so you wait until the claim survives hard questions",
-          "next": "skepticism"
-        },
-        {
-          "text": "Meaning and truth are not fixed: they are produced by language, power and changing social structures, so every claim and category should be questioned",
-          "next": "post_structuralism"
+          "text": "Doubt established claims or question the frameworks that produce knowledge",
+          "next": "p_critique"
         }
       ]
     },
@@ -2375,32 +2407,16 @@
       "text": "What do you consider to be the ultimate foundation of existence?",
       "options": [
         {
-          "text": "Physical matter and material processes constitute the fundamental basis of everything that exists",
-          "next": "materialism"
+          "text": "Physical matter and material processes are fundamental",
+          "next": "p_material"
         },
         {
-          "text": "Material conditions, economic relations and productive forces fundamentally shape historical development",
-          "next": "historical_materialism"
+          "text": "Ideas, consciousness or thought are fundamental",
+          "next": "p_ideal"
         },
         {
-          "text": "Reality is fundamentally grounded in ideas, consciousness or mind rather than physical matter alone",
-          "next": "idealism"
-        },
-        {
-          "text": "Reality is constituted through the active process of thought, rather than existing as a completely independent world outside it",
-          "next": "actual_idealism"
-        },
-        {
-          "text": "All existence forms an interconnected rational whole in which thought, being and reality are ultimately unified",
-          "next": "absolute_idealism"
-        },
-        {
-          "text": "Despite the apparent diversity of the world, everything ultimately derives from a single underlying substance or principle",
-          "next": "monism"
-        },
-        {
-          "text": "Everything that exists belongs to the natural world and should be understood through natural processes rather than supernatural explanations",
-          "next": "naturalism"
+          "text": "Existence is ultimately unified or belongs to the natural world",
+          "next": "p_unity"
         }
       ]
     },
@@ -2551,6 +2567,94 @@
         {
           "text": "Political and social order should be understood through a civilizational and traditional synthesis",
           "next": "byzantinism"
+        }
+      ]
+    },
+    {
+      "id": "p_reason_experience",
+      "text": "Which source should be primary?",
+      "options": [
+        {
+          "text": "Reason and logical deduction",
+          "next": "rationalism"
+        },
+        {
+          "text": "Observation and sensory experience",
+          "next": "empiricism"
+        }
+      ]
+    },
+    {
+      "id": "p_practical_science",
+      "text": "How should claims be evaluated?",
+      "options": [
+        {
+          "text": "By practical consequences and what works",
+          "next": "pragmatism"
+        },
+        {
+          "text": "By systematic observation and scientific verification",
+          "next": "positivism"
+        }
+      ]
+    },
+    {
+      "id": "p_critique",
+      "text": "What is the best response to uncertain or constructed knowledge?",
+      "options": [
+        {
+          "text": "Suspend judgment until claims withstand scrutiny",
+          "next": "skepticism"
+        },
+        {
+          "text": "Question how language, power and social structures shape knowledge",
+          "next": "post_structuralism"
+        }
+      ]
+    },
+    {
+      "id": "p_material",
+      "text": "How should the material foundation of reality be understood?",
+      "options": [
+        {
+          "text": "Matter and physical processes are fundamental",
+          "next": "materialism"
+        },
+        {
+          "text": "Material conditions and productive relations shape historical development",
+          "next": "historical_materialism"
+        }
+      ]
+    },
+    {
+      "id": "p_ideal",
+      "text": "Which account of ideal reality is closest to your view?",
+      "options": [
+        {
+          "text": "Reality is grounded in ideas or consciousness",
+          "next": "idealism"
+        },
+        {
+          "text": "Reality is constituted through the active process of thought",
+          "next": "actual_idealism"
+        },
+        {
+          "text": "Thought, being and reality form an interconnected rational whole",
+          "next": "absolute_idealism"
+        }
+      ]
+    },
+    {
+      "id": "p_unity",
+      "text": "What kind of unity or natural foundation do you mean?",
+      "options": [
+        {
+          "text": "Everything derives from one underlying substance or principle",
+          "next": "monism"
+        },
+        {
+          "text": "Everything belongs to the natural world and its processes",
+          "next": "naturalism"
         }
       ]
     }
