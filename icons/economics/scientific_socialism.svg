@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
-  <rect width="1000" height="1000" fill="#d10d0d"/>
-  <g fill="none" stroke="#ffdf00" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="500" cy="500" rx="155" ry="435"/>
-    <ellipse cx="500" cy="500" rx="155" ry="435" transform="rotate(60 500 500)"/>
-    <ellipse cx="500" cy="500" rx="155" ry="435" transform="rotate(-60 500 500)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-label="Scientific Socialism atomic star emblem">
+  <circle cx="500" cy="500" r="492" fill="#CB120D" stroke="#FFCC00" stroke-width="14"/>
+  <g fill="none" stroke="#FFCC00" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="500" cy="500" rx="122" ry="365"/>
+    <ellipse cx="500" cy="500" rx="365" ry="145" transform="rotate(22 500 500)"/>
+    <ellipse cx="500" cy="500" rx="365" ry="145" transform="rotate(-22 500 500)"/>
   </g>
-  <g fill="#d10d0d" stroke="#ffdf00" stroke-width="15">
-    <circle cx="500" cy="65" r="23"/>
-    <circle cx="877" cy="282" r="23"/>
-    <circle cx="877" cy="718" r="23"/>
-    <circle cx="500" cy="935" r="23"/>
-    <circle cx="123" cy="718" r="23"/>
-    <circle cx="123" cy="282" r="23"/>
+  <g fill="#CB120D" stroke="#FFCC00" stroke-width="9">
+    <circle cx="303" cy="333" r="15"/>
+    <circle cx="829" cy="365" r="15"/>
+    <circle cx="703" cy="680" r="15"/>
+    <circle cx="171" cy="645" r="15"/>
+    <circle cx="328" cy="550" r="15"/>
+    <circle cx="680" cy="470" r="15"/>
   </g>
-  <path d="M500 365 L535 445 L622 452 L556 509 L576 595 L500 550 L424 595 L444 509 L378 452 L465 445 Z"
-        fill="#d10d0d" stroke="#ffdf00" stroke-width="17" stroke-linejoin="round"/>
+  <path d="M500 414 L526 469 L586 476 L541 516 L554 578 L500 548 L446 578 L459 516 L414 476 L474 469 Z"
+        fill="#CB120D" stroke="#FFCC00" stroke-width="10" stroke-linejoin="miter"/>
 </svg>
