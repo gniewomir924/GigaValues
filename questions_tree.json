@@ -892,12 +892,12 @@
           "next": "a_none"
         },
         {
-          "text": "Within an executive system balanced against a legislature",
-          "next": "a_executive"
-        },
-        {
           "text": "Through an unstable or mixed arrangement without clear democratic accountability",
           "next": "anocracy"
+        },
+        {
+          "text": "Through an executive system or a mixed, unstable arrangement",
+          "next": "a_exec"
         }
       ]
     },
@@ -1324,6 +1324,28 @@
         {
           "text": "A state organized around an organic conception of national or social unity",
           "next": "organic_statism"
+        }
+      ]
+    },
+    {
+      "id": "a_exec",
+      "text": "Which description best fits the relationship between executive power and political accountability?",
+      "options": [
+        {
+          "text": "A strong president leads the executive branch",
+          "next": "presidential"
+        },
+        {
+          "text": "Executive power is shared between a president and a prime minister",
+          "next": "semi_presidential"
+        },
+        {
+          "text": "A prime minister and cabinet depend on parliamentary confidence",
+          "next": "parliamentary_republic"
+        },
+        {
+          "text": "Political authority is divided or unstable, without a clear accountable arrangement",
+          "next": "anocracy"
         }
       ]
     }
