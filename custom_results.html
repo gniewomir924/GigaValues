@@ -16,10 +16,20 @@
             <h2>Choose which quiz you want to take before picking and customizing your values.</h2>
         </div>
         <div id="buttons">
-            <button onclick="location.href='Instruction.html?mode=custom'">Multi Choice</button>
-            <button onclick="location.href='Instruction.html?mode=guided-custom'">Guided Path</button>
+            <button onclick="openCustomResults()">Multi Choice</button>
+            <button onclick="openCustomResults()">Guided Path</button>
             <button onclick="location.href='index.html'">Back to menu</button>
         </div>
     </div>
+    <script>
+        function openCustomResults() {
+            try {
+                localStorage.removeItem('quizAnswers');
+                localStorage.removeItem('quizResults');
+                localStorage.setItem('hvResultMode', 'custom');
+            } catch (e) { /* storage may be unavailable */ }
+            location.href = 'results.html';
+        }
+    </script>
 </body>
 </html>
