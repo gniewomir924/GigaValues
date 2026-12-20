@@ -571,7 +571,7 @@ const HVImage = (function () {
         if (phone) {
             drawTitle(pad, pad + 90, 100);
             const pillTop = h - pad - 340;
-            drawGrid({ x: pad, y: pad + 150, w: w - 2 * pad, h: pillTop - (pad + 150) - 40 }, 3, 225, 28);
+            drawGrid({ x: pad, y: pad + 150, w: w - 2 * pad, h: pillTop - (pad + 150) - 40 }, 3, 205, 28);
             drawPills(pad, pillTop, w - 2 * pad, 56);
             drawFooter(ctx, th, pad, h - 40);
         } else {
