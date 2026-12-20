@@ -194,12 +194,8 @@
           "next": "islamic_economics"
         },
         {
-          "text": "Prioritize producers and productive classes",
-          "next": "producerism"
-        },
-        {
-          "text": "Organize economic and social power around sexual commerce",
-          "next": "pornocracy"
+          "text": "Prioritize a particular productive class or economic activity",
+          "next": "e_orientation"
         }
       ]
     },
@@ -523,6 +519,20 @@
         {
           "text": "Ground economic life in an integrated ethical and social philosophy",
           "next": "integral_humanism"
+        }
+      ]
+    },
+    {
+      "id": "e_orientation",
+      "text": "Which productive priority should shape the economy?",
+      "options": [
+        {
+          "text": "Give producers and productive classes a central role",
+          "next": "producerism"
+        },
+        {
+          "text": "Organize economic and social power around sexual commerce",
+          "next": "pornocracy"
         }
       ]
     }
@@ -1126,24 +1136,6 @@
       "id": "evil_statism"
     },
     {
-      "id": "a_executive",
-      "text": "How should executive authority relate to the legislature?",
-      "options": [
-        {
-          "text": "A president serves as both head of state and head of government, institutionally separate from the legislature",
-          "next": "presidential"
-        },
-        {
-          "text": "A directly elected president shares executive authority with a prime minister and cabinet responsible to the legislature",
-          "next": "semi_presidential"
-        },
-        {
-          "text": "A prime minister and cabinet govern while depending on the confidence of parliament; the president is generally head of state",
-          "next": "parliamentary_republic"
-        }
-      ]
-    },
-    {
       "id": "kratocracy"
     },
     {
@@ -1508,20 +1500,6 @@
     },
     {
       "id": "dynastic_loyalty"
-    },
-    {
-      "id": "n_community",
-      "text": "Which should take priority?",
-      "options": [
-        {
-          "text": "Individual identity and personal autonomy",
-          "next": "individualism"
-        },
-        {
-          "text": "Shared community bonds and mutual obligations",
-          "next": "communitarianism"
-        }
-      ]
     },
     {
       "id": "n_belonging",
