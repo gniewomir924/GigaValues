@@ -190,10 +190,6 @@
           "nodes": null
         },
         {
-          "text": "Follow a religious or ethical framework for economic life",
-          "next": "islamic_economics"
-        },
-        {
           "text": "Prioritize a particular productive class or economic activity",
           "next": "e_orientation"
         }
@@ -510,7 +506,7 @@
     },
     {
       "id": "e_alternatives",
-      "text": "Which alternative economic arrangement is closest to your view?",
+      "text": "Which alternative or ethical economic framework is closest to your view?",
       "options": [
         {
           "text": "Operate outside or against the regulated mainstream economy",
@@ -519,6 +515,10 @@
         {
           "text": "Ground economic life in an integrated ethical and social philosophy",
           "next": "integral_humanism"
+        },
+        {
+          "text": "Ground economic life in religious law and ethical obligations",
+          "next": "islamic_economics"
         }
       ]
     },
