@@ -30,13 +30,14 @@
         const category = params.get('cat');
         const answers = HV.loadAnswers();
 
+        const guidedCustom = params.get('return') === 'guided-custom';
         function backToList() {
-            window.location.href = `results.html#cat-${category}`;
+            window.location.href = guidedCustom ? 'guided_custom_results.html' : `results.html#cat-${category}`;
         }
 
         // hasOwnProperty: keys such as "constructor" or "__proto__" must not count as categories
         if (!category || !Object.prototype.hasOwnProperty.call(resultsMapping, category)) {
-            window.location.replace('results.html');
+            window.location.replace(guidedCustom ? 'guided_custom_results.html' : 'results.html');
         } else {
             document.getElementById('question').innerText = `Pick a value: ${categoryTitles[category] || category}`;
 
@@ -92,7 +93,9 @@
         function addValue(valueId) {
             const items = answers[category] || (answers[category] = []);
             const existing = items.find(item => item.value === valueId);
-            if (!existing) {
+            if (guidedCustom) {
+                answers[category] = [{ value: valueId, agree: 1 }];
+            } else if (!existing) {
                 items.push({ value: valueId, agree: 1 });
             } else if (!(existing.agree > 0)) {
                 existing.agree = 1;
