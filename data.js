@@ -264,6 +264,7 @@ const resultsMapping = {
         "empiricism": "Empiricism",
         "materialism": "Materialism",
         "idealism": "Idealism",
+        "byzantinism": "Byzantinism",
         "pragmatism": "Pragmatism",
         "existentialism": "Existentialism",
         "nihilism": "Nihilism",
@@ -342,6 +343,7 @@ const ideologyGroups = {
         "Autocratic Monarchism",
         "Theocratic Distributism",
         "Reactionary Feudalism",
+        "Tsarist Socialism",
         "Clerical Monarchism",
         "Neo-Absolutism",
         "Aristocratic Cameralism",
@@ -1460,7 +1462,8 @@ const labelColors = {
     "Russian Imperial Cult": "#3a152d",
     "Nihilist Anarchism": "#5b3a72",
     "Gigaism": "#8A2BE2",
-    "TikTokianism": "#FF1744"
+    "TikTokianism": "#FF1744",
+    "Tsarist Socialism": "#6B2432"
 };
 
 const descriptions = {
@@ -1978,7 +1981,9 @@ const descriptions = {
     "parliamentary_republic": "A republic in which the government is led by a prime minister or cabinet dependent on the confidence of the elected parliament, while a president generally performs head-of-state functions.",
     "dynastic_loyalty": "A form of political allegiance centred on a ruling family or dynasty, with continuity and legitimacy associated with hereditary succession and personal loyalty to the dynasty.",
     "settlerism": "A territorial or foreign-policy approach that promotes the establishment and expansion of permanent settlements by a population in a territory, often in contexts involving contested sovereignty or displacement.",
-    "neo_colonialism": "A relationship in which a formally independent state remains subject to substantial external influence through economic dependence, finance, trade, political pressure or security arrangements rather than direct colonial administration."
+    "neo_colonialism": "A relationship in which a formally independent state remains subject to substantial external influence through economic dependence, finance, trade, political pressure or security arrangements rather than direct colonial administration.",
+    "byzantinism": "A civilizational and social philosophy inspired by the Byzantine tradition, emphasizing Orthodox Christianity, autocratic authority, hierarchy, cultural complexity and resistance to egalitarian homogenization.",
+    "Tsarist Socialism": "A Leontiev-inspired synthesis of Orthodox Byzantinism, Tsarist autocracy and a hierarchical social order with a restrictive, communal or quasi-feudal conception of socialism. It rejects bourgeois liberalism and egalitarian homogenization while treating religious and civilizational tradition as foundations of social life. This is an interpretive profile, not a fully specified economic programme developed by Leontiev himself."
 };
 
 // Definition-based stance of each ideology: value id : score, from -1 (the ideology opposes it) to +1 (it matches it).
@@ -1995,7 +2000,8 @@ const philosophyDescriptions = {
     "stoicism": "A good life depends on reason, self-discipline and virtue. People should distinguish what they can control from what they cannot.",
     "utilitarianism": "Actions should be evaluated by their consequences, with the best action being the one that produces the greatest overall well-being.",
         "social_darwinism": "Applies concepts associated with biological evolution, such as competition, adaptation and natural selection, to human society. Historically, some versions have interpreted social and economic inequalities, class or racial hierarchies, and competition between nations as natural outcomes of evolutionary processes. Social Darwinism has taken different forms and should be distinguished from biological evolutionary theory itself.",
-"deontology": "Some duties, principles and moral rules must be respected regardless of whether breaking them would produce better consequences."
+"deontology": "Some duties, principles and moral rules must be respected regardless of whether breaking them would produce better consequences.",
+    "byzantinism": "A civilizational outlook centred on the Byzantine inheritance: Orthodox Christianity, autocratic authority, social hierarchy, cultural differentiation and resistance to liberal-egalitarian homogenization."
 };
 
 const ideologyScores = {
@@ -2271,7 +2277,8 @@ const ideologyScores = {
     "National Radicalism": "social_market:0.15|rhine_capitalism:0.1|paternalistic_capitalism:0.45|social_solidarity_economy:0.35|ordnungspolitik:0.1|residualism:-0.4|basic_income_capitalism:-0.6|laissez_faire:-1|countereconomics:-0.8|state_capitalism:0.3|state_socialism:-0.6|dirigisme:0.7|keynesianism:0.25|third_way:-0.45|neo_corporatism:0.3|corporatism:1|social_corporatism:0.4|state_corporatism:1|yellow_socialism:0.75|mutualism:-0.2|guild_socialism:0.25|syndicalism:0.15|market_socialism:-0.5|free_socialism:-0.9|communization:-1|utopian_socialism:-0.85|mutual_distributism:0.3|social_distributism:0.55|agrarian_socialism:-0.4|distributism:0.7|feudalism:-0.35|cameralism:0.45|free_market_distributism:0.1|parecon:-0.75|corporatocracy:-0.9|hierarchical_communism:-0.85|cybernetic_socialism:-0.5|ghent_system:0.15|primitivism:-0.85|neoluddism:-0.45|agrarianism:0.3|conservationism:0.35|environmentalism:-0.1|instrumentalism:0.5|industrialism:0.5|post_industrialism:-0.4|ecomodernism:-0.15|technogaianism:-0.3|prometheanism:0.35|technocapitalism:-0.75|extropianism:-0.8|techno_fatalism:-0.5|transhumanism:-0.95|posthumanism:-1|convivialism:0.15|postmodernism:-1|civil_liberalism:-1|progressivism:-0.9|social_progressivism:-1|conservative_liberalism:-0.75|liberal_conservatism:-0.65|progressive_conservatism:-0.45|conservatism:0.15|traditionalist_conservatism:0.34|reactionaryism:-0.23|paleoconservatism:0.45|neoreactionaryism:-0.55|religious_traditionalism:1|perennial_traditionalism:0.2|reactionary_modernism:0.8|alternative_modernism:0.65|secular_humanism:-1|amoralism:-1|futurism:0.25|civil_libertarianism:-1|permissivism:-1|civic_paternalism:0.8|legal_moralism:0.9|securitism:0.75|disciplinarianism:0.9|regimentalism:0.85|totalism:0.8|retributivism:0.7|reputationalism:0.4|theocracy:0.35|absolute:-0.3|ethical_statism:1|religious_authoritarianism:0.8|autocracy:0.9|anarchism:-1|partocracy:-0.6|representative_democracy:-1|referendum_democracy:-0.55|councilism:-0.4|communalism:-0.5|digital_democracy:-0.7|constitutional:-0.75|minarchism:-0.95|meritocracy:0.3|technocracy:0.15|stratocracy:0.55|aristocracy:0.2|anarcho_monarchism:-0.95|neocameralism:-0.85|syndicracy:0.45|demarchy:-0.85|polycentrism:-0.8|oligarchy:-0.5|semi_constitutional:-0.45|ochlocracy:-0.85|deliberative_democracy:-0.75|organic_democracy:0.6|productive_democracy:0.45|organic_statism:0.9|Isolationism:0.1|Non_Interventionism:0.15|Realpolitik:0.6|Imperialism:0.55|Interventionism:0.2|Globalism:-0.7|armed_neutrality:0.25|Internationalism:-0.7|alter_globalism:-0.45|irredentism:0.6|pacifism:-0.95|mercantilism:0.6|Cosmopolitanism:-1|civic_nationalism:-0.7|cultural_nationalism:0.9|religious_nationalism:0.9|ethnic_nationalism:1|pan_nationalism:0.35|racial_nationalism:0.65|Tribalism:0.4|egoism:-1|communitarianism:0.8|romantic_nationalism:0.7|civilizationism:0.55|multiculturalism:-1|municipalism:-0.15|confederalism:-0.65|federalism:-0.6|regionalism:-0.35|centralism:0.8|hypercentralism:0.3|subsidiarity:0.25|suzerainty:0.3|anti_organizationalism:-1|patchwork:-0.9|panarchy:-1|Voluntaryism:-0.95|lvt:0.15|mixed_lvt:0.2|tariff_funding:0.65|fair_tax:-0.3|flat_taxation:-0.35|Progressive_Taxation:0.45|Confiscatory_Taxation:0.35|collective_distribution:0.2|regressive_taxation:-0.4|state_enterprise_revenue:0.6|thomism:0.8|individualism:-0.85|naturalism:-0.8|rationalism:-0.72|materialism:-0.72|idealism:0.72|existentialism:-0.72|military_coup:0.25|electoralism:-1|secessionism:-0.9|democratization:-0.42|islamic_economics:0.27|stakeholder_capitalism:0.27|producerism:0.35|mass_surveillance:0.4|free_speech_absolutism:-0.4|rehabilitationism:-0.4|open_borders:-0.4|restrictionism:0.4|secularism:-0.4|post_structuralism:-0.9|national_distributism:0.58|barter_trade:-0.57|social_credit:-0.12|integral_humanism:0.72|negative_income_taxation:-0.26|tributary_system:0.13|circulus:-0.12|kratocracy:0.51|noocracy:0.12|anocracy:-0.21|scientocracy:0.12|presidential:-0.25|semi_presidential:-0.31|parliamentary_republic:-0.78|dynastic_loyalty:-0.18|settlerism:0.71|neo_colonialism:0.32",
     "Anarcho-Fascism": "patchwork:0.9|subsidiarity:0.6|confederalism:0.5|centralism:-0.8|hypercentralism:-1|Tribalism:0.6|civilizationism:0.5|communitarianism:0.5|ethnic_nationalism:0.4|Cosmopolitanism:-1|multiculturalism:-0.7|armed_neutrality:0.6|Globalism:-1|traditionalist_conservatism:0.4|reactionaryism:0.4|social_progressivism:-0.9|progressivism:-0.8|civil_liberalism:-0.6|anarchism:0.7|ethical_statism:0.7|mutualism:0.61|corporatism:0.5|laissez_faire:0.56|individualism:-0.46|utilitarianism:-0.7|naturalism:-0.64|rationalism:-0.61|idealism:0.55|pragmatism:-0.5|materialism:-0.46|stoicism:0.45|empiricism:-0.43|secessionism:0.9|islamic_economics:0.16|stakeholder_capitalism:0.03|producerism:0.46|barter_trade:0.59|social_credit:0.46|integral_humanism:0.5|negative_income_taxation:0.56|tributary_system:-0.8|circulus:0.61|kratocracy:0.7|scientocracy:-0.61|presidential:-0.8|semi_presidential:-0.8|settlerism:0.4|neo_colonialism:-0.9",
     "Gigaism": "laissez_faire:0.75|countereconomics:0.95|primitivism:0.85|neoluddism:0.9|postmodernism:0.95|reactionary_modernism:0.85|permissivism:0.9|free_speech_absolutism:0.85|revolutionism:0.75|general_strike:0.65|anarchism:0.9|anarcho_monarchism:0.85|Realpolitik:0.85|mercantilism:0.75|racial_nationalism:1|multiculturalism:0.9|confederalism:0.85|anti_organizationalism:0.9|Voluntaryism:0.9|state_enterprise_revenue:0.75|virtue_ethics:0.95|terrorism:-1|social_darwinism:-1|mass_surveillance:-0.75|Imperialism:-0.75|ethnic_nationalism:-0.75|hypercentralism:-0.75|Confiscatory_Taxation:-0.5|regressive_taxation:-0.5|legal_moralism:-0.5|autocracy:-0.5|stratocracy:-0.5|third_way:-0.5|ordnungspolitik:-0.5|dirigisme:-0.25|distributism:-0.25|parecon:-0.25|ecomodernism:-0.25|techno_fatalism:-0.25|conservative_liberalism:-0.25|liberal_conservatism:-0.25|disciplinarianism:-0.25|retributivism:-0.25|reformism:-0.25|negotiated_transition:-0.25|partocracy:-0.25|meritocracy:-0.25|oligarchy:-0.25|Interventionism:-0.25|restrictionism:-0.25|centralism:-0.25|pragmatism:-0.25|stoicism:-0.25|deontology:-0.25|national_distributism:-0.25|barter_trade:0.86|negative_income_taxation:0.75|tributary_system:0.31|kratocracy:-0.44|noocracy:-0.25|anocracy:-0.42|scientocracy:-0.25|presidential:-0.33|semi_presidential:-0.31|parliamentary_republic:-0.25|settlerism:-0.75|neo_colonialism:0.13",
-    "TikTokianism": "pornocracy:0.9|abortionism:0.9|evil_statism:0.9|regressive_taxation:0.9|racial_nationalism:0.9|Imperialism:0.9|technocapitalism:0.9|totalism:0.9|hypercentralism:0.9|reformism:0.9|social_darwinism:0.9|settlerism:0.9|neo_colonialism:0.9"
+    "TikTokianism": "pornocracy:0.9|abortionism:0.9|evil_statism:0.9|regressive_taxation:0.9|racial_nationalism:0.9|Imperialism:0.9|technocapitalism:0.9|totalism:0.9|hypercentralism:0.9|reformism:0.9|social_darwinism:0.9|settlerism:0.9|neo_colonialism:0.9",
+    "Tsarist Socialism": "byzantinism:1|religious_traditionalism:0.95|absolute:0.95|autocracy:0.9|civilizationism:0.9|traditionalist_conservatism:0.85|feudalism:0.85|disciplinarianism:0.8|dynastic_loyalty:0.8|centralism:0.8|restorationism:0.65|perennial_traditionalism:0.65|guild_socialism:0.55|collective_distribution:0.55|Imperialism:0.55|social_solidarity_economy:0.4|conservationism:0.4|tributary_system:0.45|absolute_idealism:0.3"
 };;;;;
 
 const iconSources = {
@@ -2492,5 +2499,7 @@ const iconSources = {
     "terrorism": "ai",
     "insurrectionism": "ai",
     "democratization": "ai",
-    "post_structuralism": "ai"
+    "post_structuralism": "ai",
+    "byzantinism": "ai",
+    "Tsarist Socialism": "ai"
 };
