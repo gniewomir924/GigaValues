@@ -2064,6 +2064,10 @@
         {
           "text": "It depends on whose standards you use: communities judge such cases differently, and none of them gets the final word",
           "next": "relativism"
+        },
+        {
+          "text": "Understanding society through Orthodox Byzantine tradition, hierarchy and civilizational continuity",
+          "next": "byzantinism"
         }
       ]
     },
@@ -2277,6 +2281,9 @@
     },
     {
       "id": "absurdism"
+    },
+    {
+      "id": "byzantinism"
     }
   ]
 }
