@@ -12,7 +12,7 @@ const HVImage = (function () {
     const BOLD = 700;
 
     // sizes at scale 1: icon, space between icon and text, font of the names
-    const ICON = 96, ICON_DRAW_SCALE = 1.25, GAP_TEXT = 14, NAME_SIZE = 24;
+    const ICON = 96, GAP_TEXT = 14, NAME_SIZE = 24;
     const BLOCK_GAP = 26;
 
     let family = FALLBACK_FAMILY;
@@ -174,7 +174,7 @@ const HVImage = (function () {
 
     function drawTile(ctx, th, icons, category, item, x, y, plan) {
         const s = plan.s;
-        const r = ICON * s * ICON_DRAW_SCALE / 2;
+        const r = ICON * s / 2;
         const cx = x + 7 * s + r;
         const cy = y + (plan.rowH - 12 * s) / 2;
         const icon = icons[`${category}/${item.value}`];
