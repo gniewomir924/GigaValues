@@ -1463,9 +1463,9 @@ const labelColors = {
     "Burgundian System": "#1b122c|evil_statism:0.8",
     "Russian Imperial Cult": "#3a152d",
     "Nihilist Anarchism": "#5b3a72",
-    "Gigaism": "#8A2BE2",
-    "TikTokianism": "#FF1744",
-    "Tsarist Socialism": "#6B2432"
+    "Gigaism": "#8A2BE2|scientific_socialism:0",
+    "TikTokianism": "#FF1744|scientific_socialism:0",
+    "Tsarist Socialism": "#6B2432|scientific_socialism:-0.55"
 };
 
 const descriptions = {
