@@ -619,6 +619,10 @@
         {
           "text": "Protect domestic industries and producers through tariffs, import restrictions, subsidies and other trade barriers",
           "next": "protectionism"
+        },
+        {
+          "text": "Replace income taxes with a broad retail-consumption tax",
+          "next": "fair_tax"
         }
       ]
     },
