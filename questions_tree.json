@@ -137,6 +137,10 @@
         {
           "text": "Voluntary, stateless groups of producers and communities",
           "next": "e_stateless"
+        },
+        {
+          "text": "Ground socialist analysis and political action in the study of material conditions, historical development and class relations",
+          "next": "scientific_socialism"
         }
       ]
     },
@@ -344,6 +348,9 @@
     },
     {
       "id": "state_socialism"
+    },
+    {
+      "id": "scientific_socialism"
     },
     {
       "id": "market_socialism"
