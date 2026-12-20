@@ -571,14 +571,14 @@ const HVImage = (function () {
         if (phone) {
             drawTitle(pad, pad + 90, 100);
             const pillTop = h - pad - 340;
-            drawGrid({ x: pad, y: pad + 150, w: w - 2 * pad, h: pillTop - (pad + 150) - 40 }, 3, 245, 30);
+            drawGrid({ x: pad, y: pad + 150, w: w - 2 * pad, h: pillTop - (pad + 150) - 40 }, 3, 210, 27);
             drawPills(pad, pillTop, w - 2 * pad, 56);
             drawFooter(ctx, th, pad, h - 40);
         } else {
             const leftW = 760;
             drawTitle(pad, pad + 80, 92);
             drawPills(pad, 330, leftW, 54);
-            drawGrid({ x: pad + leftW + 70, y: pad, w: w - (pad + leftW + 70) - pad, h: h - 2 * pad }, 4, 150, 23);
+            drawGrid({ x: pad + leftW + 70, y: pad, w: w - (pad + leftW + 70) - pad, h: h - 2 * pad }, 4, 130, 21);
             drawFooter(ctx, th, pad, h - 40);
         }
         return canvas;
