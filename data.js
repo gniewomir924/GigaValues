@@ -74,7 +74,8 @@ const resultsMapping = {
         "national_distributism": "National Distributism",
         "barter_trade": "Barter Trade",
         "social_credit": "Social Credit",
-        "integral_humanism": "Integral Humanism"
+        "integral_humanism": "Integral Humanism",
+        "scientific_socialism": "Scientific Socialism"
     },
     "resource_management": {
         "Voluntaryism": "Voluntaryism",
@@ -279,7 +280,6 @@ const resultsMapping = {
         "egoism": "Egoism",
         "amoralism": "Amoralism",
         "historical_materialism": "Historical Materialism",
-        "scientific_socialism": "Scientific Socialism",
         "absolute_idealism": "Absolute Idealism",
         "actual_idealism": "Actual Idealism",
         "positivism": "Positivism",
