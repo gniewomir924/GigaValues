@@ -36,17 +36,18 @@
                 <div id="secondary-label"></div>
                 <p class="intro-text results-instruction">Click on any icon or label to view its description and original source.</p>
 
+                <div id="download-row" class="download-row">
+                    <button id="download-button">Download image</button>
+                    <select id="image-scale" aria-label="Image size" title="Image size">
+                        <option value="1">1x</option>
+                        <option value="2">2x</option>
+                        <option value="3">3x</option>
+                    </select>
+                </div>
+
                 <div id="hv-charts" style="width:100%"></div>
 
                 <div id="buttons" style="margin-top: 30px;">
-                    <div id="download-row" class="download-row">
-                        <button id="download-button">Download image</button>
-                        <select id="image-scale" aria-label="Image size" title="Image size">
-                            <option value="1">1x</option>
-                            <option value="2">2x</option>
-                            <option value="3">3x</option>
-                        </select>
-                    </div>
                     <button onclick="location.href='results.html'">Refine in Multi Choice</button>
                     <button onclick="location.href='Instruction.html?mode=guided'">Retake</button>
                     <button onclick="location.href='index.html'">Back to menu</button>
