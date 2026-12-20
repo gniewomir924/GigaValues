@@ -605,7 +605,7 @@ const HVImage = (function () {
                 y += chartH + 20;
             }
             const region = { x: pad, y: y + 16, w: w - 2 * pad, h: h - (y + 16) - pad - 30 };
-            drawBlocks(ctx, th, icons, blocks, region, [1, 2], 36);
+            drawBlocks(ctx, th, icons, blocks, region, [1, 2, 3], 36);
             drawFooter(ctx, th, pad, h - pad + 4);
         } else {
             const left = 640;
