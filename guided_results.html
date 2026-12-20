@@ -49,6 +49,7 @@
 
                 <div id="buttons" style="margin-top: 30px;">
                     <button onclick="location.href='results.html'">Refine in Multi Choice</button>
+                    <button id="customize-results-button">Customize Results</button>
                     <button onclick="location.href='Instruction.html?mode=guided'">Retake</button>
                     <button onclick="location.href='index.html'">Back to menu</button>
                 </div>
@@ -62,6 +63,10 @@
     <script src="charts.js"></script>
     <script>
         const answers = HV.loadAnswers();
+        document.getElementById('customize-results-button').onclick = () => {
+            try { localStorage.setItem('hvResultMode', 'custom'); } catch (e) { /* storage may be unavailable */ }
+            window.location.href = 'results.html';
+        };
 
         function renderResults() {
             const container = document.getElementById('results-container');
