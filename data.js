@@ -478,6 +478,7 @@ const ideologyGroups = {
         "Marxism Leninism Maoism",
         "Trotskyism",
         "Marxism-Leninism",
+        "Scientific Socialism",
         "Stalinism",
         "Titoism",
         "Dengism",
