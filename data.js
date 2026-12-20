@@ -681,6 +681,7 @@ const labelMapping = {
     "cameralism|traditionalist_conservatism|absolute|cultural_nationalism|Realpolitik": "Autocratic Monarchism",
     "distributism|religious_traditionalism|theocracy|communitarianism|Isolationism": "Theocratic Distributism",
     "feudalism|reactionaryism|aristocracy|cultural_nationalism|Isolationism": "Reactionary Feudalism",
+    "byzantinism|religious_traditionalism|absolute|guild_socialism|collective_distribution|dynastic_loyalty|feudalism": "Tsarist Socialism",
     "state_capitalism|neoreactionaryism|absolute|cultural_nationalism|Realpolitik": "Neo-Absolutism",
     "cameralism|reactionaryism|aristocracy|cultural_nationalism|Isolationism": "Aristocratic Cameralism",
     "feudalism|religious_traditionalism|absolute|cultural_nationalism|neoluddism": "Feudal Monarchism",
