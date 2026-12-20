@@ -74,10 +74,8 @@ function selectOption(nextId) {
     startCategory(catIndex + 1);
   } else {
     HV.saveAnswers(answers);
-    let customGuided = false;
-    try { customGuided = localStorage.getItem('hvResultMode') === 'guided-custom'; } catch (e) { /* no storage */ }
-    try { localStorage.setItem('hvResultMode', customGuided ? 'custom' : 'guided'); } catch (e) { /* no storage */ }
-    window.location.href = customGuided ? 'results.html' : 'guided_results.html';
+    try { localStorage.setItem('hvResultMode', 'guided'); } catch (e) { /* no storage */ }
+    window.location.href = 'guided_results.html';
   }
 }
 
