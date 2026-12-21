@@ -514,7 +514,9 @@ const HV = (function () {
                 const allowed = Array.isArray(profile[category]) ? profile[category] : [profile[category]];
                 if (allowed.includes(userValue)) matched++;
             });
-            const total = requiredCategories.length;
+            // Only categories the user actually answered and the ideology explicitly specifies
+            // are evaluated. Missing answers do not count as disagreements or prevent an exact match.
+            const total = evaluated;
             const clashes = evaluated - matched;
             const matchRate = total ? matched / total : 0;
             return {
