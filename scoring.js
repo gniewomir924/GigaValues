@@ -496,34 +496,44 @@ const HV = (function () {
     // Guided Path uses sparse requirements: only categories listed by an ideology are evaluated.
     // Each category may accept one value or several alternatives; omitted categories are ignored.
     function guidedRank(answers) {
-        const chosen = {};
+        const chosen = [];
         Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
-            if (categoryOf[item.value] === cat && Number(item.agree) > 0) chosen[cat] = item.value;
+            if (categoryOf[item.value] === cat && Number.isFinite(Number(item.agree)) && Number(item.agree) !== 0) {
+                chosen.push({ category: cat, value: item.value, agree: Math.max(-1, Math.min(1, Number(item.agree))) });
+            }
         }));
         const probability = {};
         rankIdeologies(answers).forEach(r => { probability[r.label] = r.probability; });
         const profiles = (typeof GUIDED_ASSIGNMENTS !== 'undefined' && GUIDED_ASSIGNMENTS.assignments) || {};
         return Object.keys(profiles).map(label => {
             const profile = profiles[label] || {};
-            const requiredCategories = Object.keys(profile);
-            let matched = 0, evaluated = 0;
-            requiredCategories.forEach(category => {
-                const userValue = chosen[category];
-                if (!userValue) return;
-                evaluated++;
-                const allowed = Array.isArray(profile[category]) ? profile[category] : [profile[category]];
-                if (allowed.includes(userValue)) matched++;
+            const stances = stancesOf[label] || {};
+            const j = model.labels.indexOf(label);
+            let exactMatches = 0, similarity = 0;
+            chosen.forEach(answer => {
+                if (Object.prototype.hasOwnProperty.call(profile, answer.category)) {
+                    const raw = profile[answer.category];
+                    const allowed = Array.isArray(raw) ? raw : [raw];
+                    if (allowed.includes(answer.value) && answer.agree > 0) exactMatches++;
+                    // Explicit assignments are authoritative: a different selected value is not a match.
+                    return;
+                }
+                // For omitted categories, use the existing detailed ideology stance/guess as a
+                // similarity signal without adding that value to the ideology's Guided profile.
+                const i = model.valueIndex[answer.value];
+                if (i === undefined) return;
+                let stance = stances[answer.value];
+                if (stance === undefined) stance = j >= 0 ? 0.5 * (model.plus[j][i] - model.minus[j][i]) : 0;
+                similarity += Math.max(0, Math.min(1, (1 + answer.agree * stance) / 2));
             });
-            // Every selected user value contributes to the denominator, even when the
-            // ideology leaves that category unspecified. Unspecified categories are not
-            // added to the ideology profile; they simply cannot earn an exact match.
-            const total = Object.keys(chosen).length;
-            const clashes = total - matched;
-            const matchRate = total ? matched / total : 0;
+            const unspecified = chosen.filter(answer => !Object.prototype.hasOwnProperty.call(profile, answer.category)).length;
+            const total = chosen.length;
+            const score = total ? (exactMatches + similarity) / total : 0;
             return {
-                label, matched, clash: clashes, evaluated: total, total,
-                score: matchRate, exactMatch: total > 0 && matched === total,
-                probability: probability[label] || 0
+                label, matched: exactMatches, clash: total - exactMatches,
+                evaluated: total, total, score,
+                exactMatch: total > 0 && exactMatches === total,
+                similarity, probability: probability[label] || 0
             };
         }).sort((x, y) =>
             (y.score - x.score) ||
