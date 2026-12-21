@@ -1,6 +1,7 @@
-// Sparse Guided Path requirements. Each listed category contains acceptable values; omitted categories are not evaluated.
+// Adapted from NeoValues (CC BY-NC-SA 4.0); one representative value per category. Source: https://github.com/neomediavalist/neovalues
+// NeoValues categories are mapped first; GigaValues-only categories and unmapped gaps use existing GigaValues profile/score data.
 const GUIDED_ASSIGNMENTS = {
-  "version": 2,
+  "version": 3,
   "categories": [
     "economics",
     "technology",
@@ -16,7785 +17,3505 @@ const GUIDED_ASSIGNMENTS = {
   ],
   "assignments": {
     "National Syndicalism": {
-      "economics": [
-        "syndicalism",
-        "corporatism",
-        "hierarchical_communism",
-        "state_corporatism",
-        "producerism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "authority": [
-        "ethical_statism",
-        "syndicracy",
-        "productive_democracy",
-        "organic_statism",
-        "kratocracy"
-      ],
-      "culture": [
-        "reactionary_modernism"
-      ],
-      "nation": [
-        "romantic_nationalism"
-      ],
-      "social_control": [
-        "regimentalism"
-      ],
-      "resource_management": [
-        "protectionism"
-      ],
-      "philosophy": [
-        "actual_idealism",
-        "thomism",
-        "monism"
-      ]
+      "economics": "syndicalism",
+      "technology": "technology",
+      "culture": "reactionary_modernism",
+      "social_control": "regimentalism",
+      "social_change": "democratization",
+      "authority": "ethical_statism",
+      "foreign": "Internationalism",
+      "nation": "romantic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "protectionism",
+      "philosophy": "actual_idealism"
     },
     "Brazilian Integralism": {
-      "economics": [
-        "corporatism",
-        "producerism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "authority": [
-        "religious_authoritarianism",
-        "organic_democracy",
-        "organic_statism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "resource_management": [
-        "protectionism",
-        "tributary_system"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism",
-        "dualism",
-        "stoicism"
-      ],
-      "social_change": [
-        "putsch"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "corporatism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "disciplinarianism",
+      "social_change": "putsch",
+      "authority": "religious_authoritarianism",
+      "foreign": "settlerism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "protectionism",
+      "philosophy": "thomism"
     },
     "Italian Fascism": {
-      "social_control": [
-        "totalism",
-        "regimentalism"
-      ],
-      "authority": [
-        "ethical_statism",
-        "organic_statism",
-        "syndicracy",
-        "autocracy",
-        "kratocracy"
-      ],
-      "economics": [
-        "corporatism",
-        "state_corporatism",
-        "syndicalism",
-        "hierarchical_communism",
-        "producerism",
-        "social_credit"
-      ],
-      "nation": [
-        "romantic_nationalism",
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "neo_colonialism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "culture": [
-        "futurism",
-        "alternative_modernism",
-        "reactionary_modernism"
-      ],
-      "resource_management": [
-        "protectionism",
-        "tributary_system"
-      ],
-      "philosophy": [
-        "absolute_idealism",
-        "actual_idealism",
-        "monism",
-        "idealism"
-      ]
+      "economics": "corporatism",
+      "technology": "industrialism",
+      "culture": "reactionary_modernism",
+      "social_control": "totalism",
+      "social_change": "autocoup",
+      "authority": "ethical_statism",
+      "foreign": "Imperialism",
+      "nation": "romantic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "protectionism",
+      "philosophy": "absolute_idealism"
     },
     "Evolianism": {
-      "culture": [
-        "perennial_traditionalism",
-        "reactionaryism"
-      ],
-      "authority": [
-        "aristocracy",
-        "organic_statism"
-      ],
-      "economics": [
-        "feudalism"
-      ],
-      "philosophy": [
-        "idealism",
-        "stoicism",
-        "dualism"
-      ],
-      "social_change": [
-        "restorationism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ],
-      "nation": [
-        "dynastic_loyalty"
-      ]
+      "economics": "feudalism",
+      "technology": "techno_fatalism",
+      "culture": "perennial_traditionalism",
+      "social_control": "disciplinarianism",
+      "social_change": "restorationism",
+      "authority": "aristocracy",
+      "foreign": "Imperialism",
+      "nation": "civilizationism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "tributary_system",
+      "philosophy": "idealism"
     },
     "Futurism": {
-      "technology": [
-        "industrialism",
-        "prometheanism"
-      ],
-      "culture": [
-        "alternative_modernism",
-        "futurism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "philosophy": [
-        "materialism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ],
-      "economics": [
-        "producerism",
-        "social_credit"
-      ]
+      "economics": "corporatism",
+      "technology": "prometheanism",
+      "culture": "alternative_modernism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "technocracy",
+      "foreign": "Imperialism",
+      "nation": "romantic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "materialism"
     },
     "National-Socialism": {
-      "social_control": [
-        "totalism"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "authority": [
-        "autocracy",
-        "ethical_statism",
-        "kratocracy"
-      ],
-      "nation": [
-        "racial_nationalism",
-        "pan_nationalism",
-        "restrictionism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "economics": [
-        "dirigisme",
-        "state_corporatism"
-      ],
-      "culture": [
-        "reactionary_modernism"
-      ],
-      "philosophy": [
-        "monism",
-        "social_darwinism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "dirigisme",
+      "technology": "industrialism",
+      "culture": "reactionary_modernism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "ethical_statism",
+      "foreign": "Imperialism",
+      "nation": "pan_nationalism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "monism"
     },
     "Neo-Nazism": {
-      "nation": [
-        "racial_nationalism",
-        "restrictionism"
-      ],
-      "social_control": [
-        "totalism"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "authority": [
-        "autocracy",
-        "ethical_statism",
-        "kratocracy"
-      ],
-      "philosophy": [
-        "monism",
-        "social_darwinism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "scientific_socialism",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "Internationalism",
+      "nation": "racial_nationalism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "resource_management",
+      "philosophy": "monism"
     },
     "Agrarian Fascism": {
-      "technology": [
-        "agrarianism"
-      ],
-      "economics": [
-        "agrarian_socialism"
-      ],
-      "authority": [
-        "autocracy",
-        "ethical_statism",
-        "kratocracy"
-      ],
-      "nation": [
-        "romantic_nationalism"
-      ],
-      "culture": [
-        "traditionalist_conservatism"
-      ],
-      "social_control": [
-        "disciplinarianism"
-      ],
-      "philosophy": [
-        "idealism",
-        "stoicism"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "agrarianism",
+      "culture": "traditionalist_conservatism",
+      "social_control": "disciplinarianism",
+      "social_change": "electoralism",
+      "authority": "autocracy",
+      "foreign": "foreign",
+      "nation": "romantic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "idealism"
     },
     "Strasserism": {
-      "economics": [
-        "guild_socialism",
-        "social_corporatism",
-        "hierarchical_communism",
-        "producerism",
-        "social_credit"
-      ],
-      "nation": [
-        "racial_nationalism"
-      ],
-      "authority": [
-        "ethical_statism",
-        "organic_statism",
-        "kratocracy"
-      ],
-      "resource_management": [
-        "protectionism"
-      ],
-      "philosophy": [
-        "monism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "guild_socialism",
+      "technology": "industrialism",
+      "culture": "reactionary_modernism",
+      "social_control": "regimentalism",
+      "social_change": "revolutionism",
+      "authority": "ethical_statism",
+      "foreign": "Internationalism",
+      "nation": "racial_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "protectionism",
+      "philosophy": "monism"
     },
     "Falangism": {
-      "economics": [
-        "corporatism",
-        "state_corporatism",
-        "producerism",
-        "social_credit"
-      ],
-      "culture": [
-        "traditionalist_conservatism"
-      ],
-      "authority": [
-        "ethical_statism",
-        "organic_statism",
-        "kratocracy"
-      ],
-      "nation": [
-        "romantic_nationalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "social_control": [
-        "regimentalism"
-      ],
-      "resource_management": [
-        "protectionism",
-        "tributary_system"
-      ],
-      "philosophy": [
-        "absolute_idealism",
-        "idealism",
-        "monism",
-        "stoicism"
-      ],
-      "social_change": [
-        "putsch"
-      ]
+      "economics": "yellow_socialism",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "regimentalism",
+      "social_change": "putsch",
+      "authority": "ethical_statism",
+      "foreign": "Imperialism",
+      "nation": "romantic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "protectionism",
+      "philosophy": "absolute_idealism"
     },
     "Sansepolcrismo": {
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "culture": [
-        "progressivism",
-        "alternative_modernism",
-        "futurism"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "philosophy": [
-        "actual_idealism",
-        "pragmatism"
-      ],
-      "economics": [
-        "syndicalism",
-        "producerism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "corporatism",
+      "technology": "industrialism",
+      "culture": "progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "Imperialism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "actual_idealism"
     },
     "Ecofascism": {
-      "technology": [
-        "conservationism",
-        "environmentalism"
-      ],
-      "nation": [
-        "ethnic_nationalism"
-      ],
-      "authority": [
-        "ethical_statism",
-        "kratocracy"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "philosophy": [
-        "monism"
-      ]
+      "economics": "dirigisme",
+      "technology": "conservationism",
+      "culture": "reactionaryism",
+      "social_control": "totalism",
+      "social_change": "reformism",
+      "authority": "ethical_statism",
+      "foreign": "Isolationism",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "monism"
     },
     "Sorelianism": {
-      "economics": [
-        "syndicalism",
-        "hierarchical_communism",
-        "producerism",
-        "social_credit"
-      ],
-      "authority": [
-        "productive_democracy"
-      ],
-      "philosophy": [
-        "materialism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "insurrectionism",
-        "general_strike"
-      ]
+      "economics": "syndicalism",
+      "technology": "technology",
+      "culture": "alternative_modernism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "ethical_statism",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "materialism"
     },
     "Legionarianism": {
-      "nation": [
-        "religious_nationalism",
-        "dynastic_loyalty"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "authority": [
-        "religious_authoritarianism"
-      ],
-      "economics": [
-        "corporatism",
-        "state_corporatism",
-        "producerism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "social_control": [
-        "regimentalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "idealism",
-        "stoicism",
-        "dualism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "corporatism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "regimentalism",
+      "social_change": "revolutionism",
+      "authority": "religious_authoritarianism",
+      "foreign": "foreign",
+      "nation": "religious_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "idealism"
     },
     "Peronism": {
-      "economics": [
-        "dirigisme",
-        "social_corporatism",
-        "state_corporatism",
-        "producerism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "protectionism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "foreign": [
-        "Non_Interventionism",
-        "settlerism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "authority": [
-        "productive_democracy",
-        "organic_statism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "democratization"
-      ]
+      "economics": "dirigisme",
+      "technology": "technology",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "democratization",
+      "authority": "productive_democracy",
+      "foreign": "Non_Interventionism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Techno-Fascism": {
-      "technology": [
-        "transhumanism"
-      ],
-      "culture": [
-        "reactionary_modernism",
-        "futurism"
-      ],
-      "economics": [
-        "corporatism"
-      ],
-      "authority": [
-        "ethical_statism",
-        "kratocracy"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "social_control": [
-        "mass_surveillance"
-      ]
+      "economics": "corporatism",
+      "technology": "transhumanism",
+      "culture": "reactionary_modernism",
+      "social_control": "mass_surveillance",
+      "social_change": "electoralism",
+      "authority": "ethical_statism",
+      "foreign": "Imperialism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "monism"
     },
     "Gay Techno-Fascism": {
-      "technology": [
-        "transhumanism",
-        "prometheanism"
-      ],
-      "social_control": [
-        "permissivism",
-        "regimentalism"
-      ],
-      "authority": [
-        "autocracy",
-        "partocracy",
-        "kratocracy"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "culture": [
-        "alternative_modernism",
-        "postmodernism",
-        "social_progressivism"
-      ],
-      "economics": [
-        "state_capitalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "neo_colonialism"
-      ]
+      "economics": "state_capitalism",
+      "technology": "transhumanism",
+      "culture": "alternative_modernism",
+      "social_control": "permissivism",
+      "social_change": "social_change",
+      "authority": "autocracy",
+      "foreign": "Imperialism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "amoralism"
     },
     "National Solidarity": {
-      "economics": [
-        "yellow_socialism"
-      ],
-      "authority": [
-        "autocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "yellow_socialism",
+      "technology": "technology",
+      "culture": "reactionary_modernism",
+      "social_control": "mass_surveillance",
+      "social_change": "social_change",
+      "authority": "autocracy",
+      "foreign": "Imperialism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "pragmatism"
     },
     "Clerical Fascism": {
-      "economics": [
-        "corporatism",
-        "state_corporatism",
-        "producerism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "authority": [
-        "religious_authoritarianism",
-        "organic_statism"
-      ],
-      "nation": [
-        "religious_nationalism",
-        "dynastic_loyalty"
-      ],
-      "resource_management": [
-        "protectionism"
-      ],
-      "philosophy": [
-        "idealism",
-        "dualism"
-      ]
+      "economics": "corporatism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "legal_moralism",
+      "social_change": "electoralism",
+      "authority": "religious_authoritarianism",
+      "foreign": "Imperialism",
+      "nation": "religious_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "protectionism",
+      "philosophy": "idealism"
     },
     "Rexism": {
-      "economics": [
-        "corporatism",
-        "state_corporatism",
-        "producerism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "authority": [
-        "religious_authoritarianism",
-        "organic_statism"
-      ],
-      "nation": [
-        "religious_nationalism",
-        "dynastic_loyalty"
-      ],
-      "foreign": [
-        "armed_neutrality"
-      ],
-      "resource_management": [
-        "protectionism"
-      ],
-      "philosophy": [
-        "idealism",
-        "dualism",
-        "deontology"
-      ]
+      "economics": "corporatism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "mass_surveillance",
+      "social_change": "electoralism",
+      "authority": "religious_authoritarianism",
+      "foreign": "armed_neutrality",
+      "nation": "religious_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "protectionism",
+      "philosophy": "idealism"
     },
     "Ba'athism": {
-      "nation": [
-        "pan_nationalism"
-      ],
-      "economics": [
-        "state_socialism"
-      ],
-      "authority": [
-        "partocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "resource_management": [
-        "state_enterprise_revenue",
-        "tributary_system"
-      ],
-      "social_change": [
-        "revolutionism",
-        "military_coup",
-        "putsch"
-      ]
+      "economics": "state_capitalism",
+      "technology": "technology",
+      "culture": "alternative_modernism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "Imperialism",
+      "nation": "pan_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "state_enterprise_revenue",
+      "philosophy": "naturalism"
     },
     "Cosmist Vanguardism": {
-      "technology": [
-        "extropianism",
-        "transhumanism",
-        "prometheanism"
-      ],
-      "culture": [
-        "futurism",
-        "progressivism"
-      ],
-      "philosophy": [
-        "materialism",
-        "rationalism"
-      ]
+      "economics": "state_capitalism",
+      "technology": "extropianism",
+      "culture": "alternative_modernism",
+      "social_control": "social_control",
+      "social_change": "social_change",
+      "authority": "ethical_statism",
+      "foreign": "foreign",
+      "nation": "pan_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "materialism"
     },
     "Duginism": {
-      "nation": [
-        "civilizationism"
-      ],
-      "culture": [
-        "perennial_traditionalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism"
-      ],
-      "philosophy": [
-        "idealism",
-        "dualism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "corporatism",
+      "technology": "technology",
+      "culture": "perennial_traditionalism",
+      "social_control": "legal_moralism",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "Imperialism",
+      "nation": "civilizationism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "idealism"
     },
     "Fiumanism": {
-      "economics": [
-        "social_corporatism",
-        "corporatism",
-        "producerism",
-        "social_credit"
-      ],
-      "nation": [
-        "romantic_nationalism"
-      ],
-      "resource_management": [
-        "protectionism"
-      ],
-      "philosophy": [
-        "actual_idealism"
-      ],
-      "social_change": [
-        "putsch"
-      ]
+      "economics": "social_corporatism",
+      "technology": "technology",
+      "culture": "alternative_modernism",
+      "social_control": "permissivism",
+      "social_change": "putsch",
+      "authority": "ethical_statism",
+      "foreign": "Non_Interventionism",
+      "nation": "romantic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "protectionism",
+      "philosophy": "actual_idealism"
     },
     "Pekerism": {
-      "technology": [
-        "industrialism"
-      ],
-      "economics": [
-        "dirigisme",
-        "corporatism",
-        "producerism",
-        "social_credit"
-      ],
-      "authority": [
-        "partocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "naturalism"
-      ]
+      "economics": "dirigisme",
+      "technology": "industrialism",
+      "culture": "progressivism",
+      "social_control": "social_control",
+      "social_change": "social_change",
+      "authority": "partocracy",
+      "foreign": "foreign",
+      "nation": "restrictionism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "naturalism"
     },
     "Ethnonationalist Kemalism": {
-      "nation": [
-        "ethnic_nationalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "economics": [
-        "dirigisme",
-        "producerism",
-        "social_credit"
-      ],
-      "social_control": [
-        "securitism"
-      ],
-      "philosophy": [
-        "naturalism",
-        "pragmatism",
-        "stoicism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ],
-      "authority": [
-        "presidential",
-        "semi_presidential"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "dirigisme",
+      "technology": "industrialism",
+      "culture": "secularism",
+      "social_control": "securitism",
+      "social_change": "secessionism",
+      "authority": "presidential",
+      "foreign": "settlerism",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "naturalism"
     },
     "Eneasism": {
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "economics": [
-        "dirigisme",
-        "producerism",
-        "social_credit"
-      ],
-      "foreign": [
-        "armed_neutrality",
-        "settlerism"
-      ],
-      "philosophy": [
-        "stoicism"
-      ]
+      "economics": "dirigisme",
+      "technology": "industrialism",
+      "culture": "traditionalist_conservatism",
+      "social_control": "disciplinarianism",
+      "social_change": "social_change",
+      "authority": "technocracy",
+      "foreign": "armed_neutrality",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "stoicism"
     },
     "Social Nationalism": {
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "economics": [
-        "social_market",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "rhine_capitalism",
+      "technology": "industrialism",
+      "culture": "traditionalist_conservatism",
+      "social_control": "legal_moralism",
+      "social_change": "social_change",
+      "authority": "representative_democracy",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "absolute_idealism"
     },
     "Ethnocacerismo": {
-      "nation": [
-        "ethnic_nationalism",
-        "racial_nationalism"
-      ],
-      "authority": [
-        "stratocracy",
-        "kratocracy"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "economics": [
-        "agrarian_socialism"
-      ],
-      "social_control": [
-        "regimentalism"
-      ],
-      "social_change": [
-        "guerrilla_warfare",
-        "military_coup"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "reactionaryism",
+      "social_control": "regimentalism",
+      "social_change": "guerrilla_warfare",
+      "authority": "stratocracy",
+      "foreign": "Imperialism",
+      "nation": "racial_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "stoicism"
     },
     "National Primitivism": {
-      "technology": [
-        "primitivism"
-      ],
-      "nation": [
-        "ethnic_nationalism",
-        "Tribalism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "corporatism",
+      "technology": "primitivism",
+      "culture": "reactionaryism",
+      "social_control": "regimentalism",
+      "social_change": "revolutionism",
+      "authority": "ethical_statism",
+      "foreign": "Isolationism",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "monism"
     },
     "Social-Bonapartism": {
-      "authority": [
-        "autocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "economics": [
-        "dirigisme",
-        "producerism",
-        "social_credit"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "social_change": [
-        "military_coup",
-        "autocoup",
-        "putsch"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "dirigisme",
+      "technology": "industrialism",
+      "culture": "alternative_modernism",
+      "social_control": "civic_paternalism",
+      "social_change": "military_coup",
+      "authority": "autocracy",
+      "foreign": "Imperialism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "monism"
     },
     "Tridemism": {
-      "authority": [
-        "meritocracy",
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "scientocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "resource_management": [
-        "lvt"
-      ],
-      "economics": [
-        "dirigisme"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "dirigisme",
+      "technology": "technology",
+      "culture": "culture",
+      "social_control": "civic_paternalism",
+      "social_change": "electoralism",
+      "authority": "meritocracy",
+      "foreign": "Realpolitik",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "lvt",
+      "philosophy": "rationalism"
     },
     "Nationalist Kemalism": {
-      "economics": [
-        "dirigisme",
-        "corporatism",
-        "producerism",
-        "social_credit"
-      ],
-      "culture": [
-        "conservatism",
-        "reactionary_modernism"
-      ],
-      "authority": [
-        "partocracy",
-        "ethical_statism",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "cultural_nationalism",
-        "ethnic_nationalism"
-      ],
-      "foreign": [
-        "Realpolitik",
-        "Isolationism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "disciplinarianism",
-        "regimentalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "naturalism",
-        "pragmatism",
-        "stoicism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "dirigisme",
+      "technology": "industrialism",
+      "culture": "conservatism",
+      "social_control": "disciplinarianism",
+      "social_change": "social_change",
+      "authority": "partocracy",
+      "foreign": "Realpolitik",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "naturalism"
     },
     "National Collectivism": {
-      "economics": [
-        "state_socialism",
-        "producerism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "tributary_system",
-        "circulus"
-      ],
-      "authority": [
-        "ethical_statism",
-        "kratocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "nation": [
-        "ethnic_nationalism"
-      ],
-      "culture": [
-        "reactionary_modernism"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "technology": [
-        "instrumentalism",
-        "industrialism"
-      ],
-      "social_control": [
-        "totalism"
-      ],
-      "territorial_organization": [
-        "hypercentralism",
-        "centralism"
-      ],
-      "philosophy": [
-        "monism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "state_socialism",
+      "technology": "instrumentalism",
+      "culture": "reactionary_modernism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "ethical_statism",
+      "foreign": "Isolationism",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "monism"
     },
     "Nazi-Maoism": {
-      "economics": [
-        "agrarian_socialism",
-        "producerism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "tributary_system",
-        "circulus"
-      ],
-      "culture": [
-        "reactionary_modernism"
-      ],
-      "authority": [
-        "autocracy",
-        "ethical_statism",
-        "kratocracy"
-      ],
-      "nation": [
-        "racial_nationalism"
-      ],
-      "foreign": [
-        "alter_globalism"
-      ],
-      "technology": [
-        "instrumentalism",
-        "industrialism"
-      ],
-      "social_control": [
-        "totalism",
-        "regimentalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "monism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "instrumentalism",
+      "culture": "reactionary_modernism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "alter_globalism",
+      "nation": "racial_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "monism"
     },
     "Savinkovism": {
-      "economics": [
-        "dirigisme",
-        "corporatism",
-        "producerism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation",
-        "tributary_system"
-      ],
-      "culture": [
-        "reactionary_modernism"
-      ],
-      "authority": [
-        "autocracy",
-        "kratocracy"
-      ],
-      "nation": [
-        "romantic_nationalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "irredentism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "regimentalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ]
+      "economics": "dirigisme",
+      "technology": "industrialism",
+      "culture": "reactionary_modernism",
+      "social_control": "regimentalism",
+      "social_change": "electoralism",
+      "authority": "autocracy",
+      "foreign": "Imperialism",
+      "nation": "romantic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "monism"
     },
     "Mosleyism": {
-      "economics": [
-        "corporatism",
-        "state_corporatism",
-        "producerism",
-        "social_credit"
-      ],
-      "authority": [
-        "syndicracy",
-        "ethical_statism",
-        "organic_statism",
-        "kratocracy"
-      ],
-      "culture": [
-        "reactionary_modernism"
-      ],
-      "nation": [
-        "civilizationism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "mercantilism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "regimentalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "resource_management": [
-        "protectionism",
-        "tributary_system"
-      ],
-      "philosophy": [
-        "monism"
-      ]
+      "economics": "corporatism",
+      "technology": "industrialism",
+      "culture": "reactionary_modernism",
+      "social_control": "regimentalism",
+      "social_change": "democratization",
+      "authority": "ethical_statism",
+      "foreign": "Imperialism",
+      "nation": "civilizationism",
+      "territorial_organization": "centralism",
+      "resource_management": "protectionism",
+      "philosophy": "monism"
     },
     "Revolutionary Nationalism": {
-      "economics": [
-        "syndicalism",
-        "guild_socialism",
-        "producerism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "culture": [
-        "alternative_modernism"
-      ],
-      "authority": [
-        "syndicracy",
-        "councilism",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "pan_nationalism"
-      ],
-      "foreign": [
-        "alter_globalism"
-      ],
-      "territorial_organization": [
-        "subsidiarity",
-        "municipalism"
-      ],
-      "philosophy": [
-        "materialism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "guerrilla_warfare"
-      ]
+      "economics": "guild_socialism",
+      "technology": "technology",
+      "culture": "alternative_modernism",
+      "social_control": "reputationalism",
+      "social_change": "revolutionism",
+      "authority": "syndicracy",
+      "foreign": "alter_globalism",
+      "nation": "pan_nationalism",
+      "territorial_organization": "subsidiarity",
+      "resource_management": "collective_distribution",
+      "philosophy": "materialism"
     },
     "Volkism": {
-      "nation": [
-        "romantic_nationalism",
-        "ethnic_nationalism",
-        "restrictionism"
-      ],
-      "technology": [
-        "agrarianism"
-      ],
-      "authority": [
-        "autocracy",
-        "organic_statism",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "culture": [
-        "reactionaryism"
-      ],
-      "philosophy": [
-        "monism",
-        "idealism"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "agrarianism",
+      "culture": "reactionaryism",
+      "social_control": "legal_moralism",
+      "social_change": "social_change",
+      "authority": "autocracy",
+      "foreign": "settlerism",
+      "nation": "romantic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "monism"
     },
     "Optimateism": {
-      "authority": [
-        "aristocracy"
-      ],
-      "culture": [
-        "traditionalist_conservatism"
-      ],
-      "resource_management": [
-        "regressive_taxation"
-      ],
-      "nation": [
-        "dynastic_loyalty"
-      ]
+      "economics": "feudalism",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "legal_moralism",
+      "social_change": "revolutionism",
+      "authority": "aristocracy",
+      "foreign": "Imperialism",
+      "nation": "dynastic_loyalty",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "regressive_taxation",
+      "philosophy": "stoicism"
     },
     "Integralism": {
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "authority": [
-        "religious_authoritarianism",
-        "organic_democracy",
-        "organic_statism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "territorial_organization": [
-        "regionalism",
-        "subsidiarity"
-      ],
-      "economics": [
-        "distributism",
-        "corporatism",
-        "social_distributism",
-        "producerism",
-        "national_distributism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "protectionism"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism",
-        "dualism",
-        "deontology"
-      ],
-      "social_change": [
-        "democratization"
-      ]
+      "economics": "social_distributism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "mass_surveillance",
+      "social_change": "democratization",
+      "authority": "religious_authoritarianism",
+      "foreign": "foreign",
+      "nation": "communitarianism",
+      "territorial_organization": "regionalism",
+      "resource_management": "protectionism",
+      "philosophy": "thomism"
     },
     "National Capitalism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "resource_management": [
-        "tariff_funding",
-        "protectionism",
-        "negative_income_taxation"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "reactionaryism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "Imperialism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "tariff_funding",
+      "philosophy": "dualism"
     },
     "Carlism": {
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "authority": [
-        "absolute",
-        "organic_democracy"
-      ],
-      "nation": [
-        "religious_nationalism",
-        "dynastic_loyalty"
-      ],
-      "territorial_organization": [
-        "regionalism",
-        "confederalism"
-      ],
-      "economics": [
-        "corporatism",
-        "integral_humanism"
-      ],
-      "social_control": [
-        "legal_moralism"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism",
-        "dualism",
-        "deontology"
-      ]
+      "economics": "distributism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "legal_moralism",
+      "social_change": "democratization",
+      "authority": "absolute",
+      "foreign": "foreign",
+      "nation": "religious_nationalism",
+      "territorial_organization": "regionalism",
+      "resource_management": "tributary_system",
+      "philosophy": "thomism"
     },
     "Autocratic Monarchism": {
-      "authority": [
-        "absolute",
-        "autocracy",
-        "kratocracy"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "cameralism",
+      "technology": "industrialism",
+      "culture": "traditionalist_conservatism",
+      "social_control": "mass_surveillance",
+      "social_change": "insurrectionism",
+      "authority": "absolute",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "tributary_system",
+      "philosophy": "idealism"
     },
     "Theocratic Distributism": {
-      "authority": [
-        "theocracy"
-      ],
-      "economics": [
-        "distributism",
-        "producerism",
-        "national_distributism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism",
-        "dualism",
-        "deontology"
-      ]
+      "economics": "distributism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "mass_surveillance",
+      "social_change": "social_change",
+      "authority": "theocracy",
+      "foreign": "Isolationism",
+      "nation": "communitarianism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "thomism"
     },
     "Reactionary Feudalism": {
-      "economics": [
-        "feudalism"
-      ],
-      "culture": [
-        "reactionaryism"
-      ],
-      "authority": [
-        "aristocracy"
-      ],
-      "resource_management": [
-        "regressive_taxation",
-        "tributary_system"
-      ],
-      "social_change": [
-        "restorationism"
-      ],
-      "nation": [
-        "dynastic_loyalty"
-      ]
+      "economics": "feudalism",
+      "technology": "technology",
+      "culture": "reactionaryism",
+      "social_control": "legal_moralism",
+      "social_change": "restorationism",
+      "authority": "aristocracy",
+      "foreign": "Isolationism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "regressive_taxation",
+      "philosophy": "stoicism"
     },
     "Neo-Absolutism": {
-      "authority": [
-        "absolute"
-      ],
-      "culture": [
-        "neoreactionaryism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ],
-      "nation": [
-        "dynastic_loyalty"
-      ]
+      "economics": "state_capitalism",
+      "technology": "technology",
+      "culture": "neoreactionaryism",
+      "social_control": "social_control",
+      "social_change": "electoralism",
+      "authority": "absolute",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "tributary_system",
+      "philosophy": "rationalism"
     },
     "Aristocratic Cameralism": {
-      "economics": [
-        "cameralism",
-        "state_capitalism"
-      ],
-      "authority": [
-        "aristocracy"
-      ],
-      "culture": [
-        "reactionaryism"
-      ],
-      "resource_management": [
-        "protectionism"
-      ],
-      "philosophy": [
-        "stoicism",
-        "pragmatism"
-      ]
+      "economics": "cameralism",
+      "technology": "technology",
+      "culture": "reactionaryism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "aristocracy",
+      "foreign": "Isolationism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "protectionism",
+      "philosophy": "stoicism"
     },
     "Feudal Monarchism": {
-      "economics": [
-        "feudalism"
-      ],
-      "culture": [
-        "traditionalist_conservatism"
-      ],
-      "authority": [
-        "aristocracy"
-      ],
-      "territorial_organization": [
-        "suzerainty"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ],
-      "nation": [
-        "dynastic_loyalty"
-      ]
+      "economics": "feudalism",
+      "technology": "neoluddism",
+      "culture": "religious_traditionalism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "absolute",
+      "foreign": "Non_Interventionism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "suzerainty",
+      "resource_management": "tributary_system",
+      "philosophy": "stoicism"
     },
     "Clerical Monarchism": {
-      "authority": [
-        "religious_authoritarianism",
-        "absolute"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "nation": [
-        "religious_nationalism",
-        "dynastic_loyalty"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism",
-        "deontology",
-        "dualism"
-      ],
-      "economics": [
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "cameralism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "mass_surveillance",
+      "social_change": "revolutionism",
+      "authority": "semi_constitutional",
+      "foreign": "Non_Interventionism",
+      "nation": "religious_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "tributary_system",
+      "philosophy": "thomism"
     },
     "Developmental Theocracy": {
-      "authority": [
-        "theocracy"
-      ],
-      "nation": [
-        "religious_nationalism",
-        "dynastic_loyalty"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "culture": [
-        "traditionalist_conservatism",
-        "religious_traditionalism"
-      ],
-      "economics": [
-        "dirigisme",
-        "producerism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "philosophy": [
-        "idealism",
-        "dualism",
-        "deontology",
-        "stoicism"
-      ]
+      "economics": "third_way",
+      "technology": "industrialism",
+      "culture": "traditionalist_conservatism",
+      "social_control": "mass_surveillance",
+      "social_change": "social_change",
+      "authority": "theocracy",
+      "foreign": "foreign",
+      "nation": "religious_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "idealism"
     },
     "Classical Eurasianism": {
-      "nation": [
-        "civilizationism"
-      ],
-      "culture": [
-        "traditionalist_conservatism"
-      ],
-      "foreign": [
-        "Realpolitik"
-      ],
-      "economics": [
-        "dirigisme",
-        "producerism",
-        "social_credit"
-      ],
-      "territorial_organization": [
-        "suzerainty"
-      ],
-      "resource_management": [
-        "protectionism"
-      ],
-      "philosophy": [
-        "idealism"
-      ]
+      "economics": "dirigisme",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "disciplinarianism",
+      "social_change": "social_change",
+      "authority": "meritocracy",
+      "foreign": "Realpolitik",
+      "nation": "civilizationism",
+      "territorial_organization": "federalism",
+      "resource_management": "protectionism",
+      "philosophy": "idealism"
     },
     "Mladorossism": {
-      "authority": [
-        "absolute"
-      ],
-      "economics": [
-        "state_socialism",
-        "dirigisme",
-        "producerism",
-        "social_credit"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "social_control": [
-        "regimentalism"
-      ],
-      "resource_management": [
-        "protectionism",
-        "tributary_system"
-      ],
-      "philosophy": [
-        "idealism"
-      ],
-      "nation": [
-        "dynastic_loyalty"
-      ]
+      "economics": "state_socialism",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "regimentalism",
+      "social_change": "electoralism",
+      "authority": "absolute",
+      "foreign": "foreign",
+      "nation": "civilizationism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "protectionism",
+      "philosophy": "idealism"
     },
     "National Social Capitalism": {
-      "economics": [
-        "social_market",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation",
-        "tributary_system"
-      ],
-      "nation": [
-        "ethnic_nationalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "authority": [
-        "presidential",
-        "semi_presidential"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "social_market",
+      "technology": "industrialism",
+      "culture": "reactionaryism",
+      "social_control": "legal_moralism",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "Isolationism",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Right-State Liberalism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "resource_management": [
-        "flat_taxation",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "transhumanism",
+      "culture": "progressivism",
+      "social_control": "disciplinarianism",
+      "social_change": "guerrilla_warfare",
+      "authority": "autocracy",
+      "foreign": "Imperialism",
+      "nation": "racial_nationalism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "flat_taxation",
+      "philosophy": "pragmatism"
     },
     "Monarquia Syndicalista": {
-      "economics": [
-        "syndicalism",
-        "producerism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "authority": [
-        "semi_constitutional",
-        "syndicracy",
-        "organic_democracy"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "Non_Interventionism",
-        "settlerism"
-      ],
-      "social_control": [
-        "disciplinarianism"
-      ],
-      "territorial_organization": [
-        "regionalism",
-        "subsidiarity"
-      ],
-      "philosophy": [
-        "idealism"
-      ]
+      "economics": "syndicalism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "disciplinarianism",
+      "social_change": "democratization",
+      "authority": "constitutional",
+      "foreign": "Non_Interventionism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "regionalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "idealism"
     },
     "Serenissimism": {
-      "economics": [
-        "cameralism",
-        "corporatism",
-        "producerism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "tariff_funding"
-      ],
-      "culture": [
-        "traditionalist_conservatism"
-      ],
-      "authority": [
-        "aristocracy",
-        "oligarchy",
-        "kratocracy",
-        "noocracy"
-      ],
-      "nation": [
-        "communitarianism",
-        "dynastic_loyalty"
-      ],
-      "foreign": [
-        "mercantilism",
-        "neo_colonialism"
-      ],
-      "social_control": [
-        "legal_moralism"
-      ],
-      "territorial_organization": [
-        "suzerainty"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ]
+      "economics": "cameralism",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "legal_moralism",
+      "social_change": "revolutionism",
+      "authority": "aristocracy",
+      "foreign": "mercantilism",
+      "nation": "communitarianism",
+      "territorial_organization": "suzerainty",
+      "resource_management": "tariff_funding",
+      "philosophy": "pragmatism"
     },
     "National Conservatism": {
-      "nation": [
-        "cultural_nationalism",
-        "restrictionism"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "social_control": [
-        "legal_moralism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "residualism",
+      "technology": "technology",
+      "culture": "conservatism",
+      "social_control": "legal_moralism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Paternalistic Conservatism": {
-      "economics": [
-        "paternalistic_capitalism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "paternalistic_capitalism",
+      "technology": "technology",
+      "culture": "conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "organic_democracy",
+      "foreign": "settlerism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Buchanan Paleoconservatism": {
-      "culture": [
-        "paleoconservatism"
-      ],
-      "nation": [
-        "cultural_nationalism",
-        "restrictionism"
-      ],
-      "resource_management": [
-        "tariff_funding"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "social_control": [
-        "legal_moralism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ]
+      "economics": "scientific_socialism",
+      "technology": "technology",
+      "culture": "paleoconservatism",
+      "social_control": "legal_moralism",
+      "social_change": "guerrilla_warfare",
+      "authority": "scientocracy",
+      "foreign": "Isolationism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "tariff_funding",
+      "philosophy": "pragmatism"
     },
     "Hard Right Paleoconservatism": {
-      "culture": [
-        "paleoconservatism",
-        "religious_traditionalism"
-      ],
-      "nation": [
-        "cultural_nationalism",
-        "restrictionism"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "social_control": [
-        "legal_moralism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "economics": [
-        "integral_humanism"
-      ]
+      "economics": "integral_humanism",
+      "technology": "technology",
+      "culture": "paleoconservatism",
+      "social_control": "legal_moralism",
+      "social_change": "social_change",
+      "authority": "scientocracy",
+      "foreign": "Isolationism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "pragmatism"
     },
     "Old Right Paleoconservatism": {
-      "culture": [
-        "paleoconservatism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "Isolationism",
-        "Non_Interventionism"
-      ],
-      "territorial_organization": [
-        "federalism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "authority": [
-        "semi_presidential"
-      ]
+      "economics": "distributism",
+      "technology": "technology",
+      "culture": "paleoconservatism",
+      "social_control": "legal_moralism",
+      "social_change": "revolutionism",
+      "authority": "semi_presidential",
+      "foreign": "Isolationism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "resource_management",
+      "philosophy": "pragmatism"
     },
     "Neoconservatism": {
-      "foreign": [
-        "Interventionism"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "economics": [
-        "residualism"
-      ],
-      "culture": [
-        "liberal_conservatism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "residualism",
+      "technology": "technology",
+      "culture": "liberal_conservatism",
+      "social_control": "rehabilitationism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Interventionism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "pragmatism"
     },
     "Mesoconservatism": {
-      "culture": [
-        "conservatism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "Interventionism",
-        "containment"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "residualism",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "legal_moralism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Interventionism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "pragmatism"
     },
     "Red Toryism": {
-      "culture": [
-        "traditionalist_conservatism"
-      ],
-      "nation": [
-        "communitarianism",
-        "cultural_nationalism",
-        "dynastic_loyalty"
-      ],
-      "authority": [
-        "constitutional",
-        "organic_democracy",
-        "parliamentary_republic"
-      ],
-      "economics": [
-        "social_distributism",
-        "paternalistic_capitalism",
-        "national_distributism"
-      ],
-      "philosophy": [
-        "idealism",
-        "virtue_ethics"
-      ],
-      "social_change": [
-        "reformism",
-        "democratization"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "paternalistic_capitalism",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "constitutional",
+      "foreign": "Non_Interventionism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "idealism"
     },
     "Green Conservatism": {
-      "technology": [
-        "conservationism",
-        "environmentalism"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "economics": [
-        "social_market"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism"
-      ],
-      "territorial_organization": [
-        "subsidiarity"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "social_market",
+      "technology": "conservationism",
+      "culture": "conservatism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "foreign",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "subsidiarity",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "pragmatism"
     },
     "Clerical Conservatism": {
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "nation": [
-        "religious_nationalism",
-        "dynastic_loyalty"
-      ],
-      "social_control": [
-        "legal_moralism"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism",
-        "deontology",
-        "dualism"
-      ],
-      "economics": [
-        "integral_humanism"
-      ]
+      "economics": "paternalistic_capitalism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "legal_moralism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Non_Interventionism",
+      "nation": "religious_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "thomism"
     },
     "Gaullism": {
-      "economics": [
-        "dirigisme"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "armed_neutrality",
-        "settlerism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "culture": [
-        "secularism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "dirigisme",
+      "technology": "technology",
+      "culture": "conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "insurrectionism",
+      "authority": "representative_democracy",
+      "foreign": "armed_neutrality",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "pragmatism"
     },
     "Free-Market Conservatism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "nation": [
-        "civic_nationalism",
-        "individualism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "deontology"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "conservatism",
+      "social_control": "legal_moralism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Realpolitik",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "flat_taxation",
+      "philosophy": "deontology"
     },
     "Agrarian Conservatism": {
-      "technology": [
-        "agrarianism"
-      ],
-      "economics": [
-        "distributism",
-        "producerism",
-        "national_distributism",
-        "social_credit"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "authority": [
-        "organic_democracy"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "democratization"
-      ]
+      "economics": "distributism",
+      "technology": "agrarianism",
+      "culture": "conservatism",
+      "social_control": "social_control",
+      "social_change": "democratization",
+      "authority": "representative_democracy",
+      "foreign": "foreign",
+      "nation": "communitarianism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "pragmatism"
     },
     "Liberal Toryism": {
-      "culture": [
-        "progressive_conservatism",
-        "conservatism"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "keynesianism",
+      "technology": "technology",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "pragmatism"
     },
     "Social Gaullism": {
-      "economics": [
-        "yellow_socialism",
-        "rhine_capitalism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "foreign": [
-        "armed_neutrality"
-      ],
-      "culture": [
-        "progressive_conservatism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "yellow_socialism",
+      "technology": "industrialism",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "armed_neutrality",
+      "nation": "civic_nationalism",
+      "territorial_organization": "regionalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Neo-Gaullism": {
-      "nation": [
-        "civic_nationalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "culture": [
-        "liberal_conservatism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "rhine_capitalism",
+      "technology": "instrumentalism",
+      "culture": "liberal_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "guerrilla_warfare",
+      "authority": "representative_democracy",
+      "foreign": "Realpolitik",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "pragmatism"
     },
     "Bonapartist Gaullism": {
-      "authority": [
-        "autocracy",
-        "kratocracy"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "economics": [
-        "dirigisme",
-        "producerism",
-        "social_credit"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "foreign": [
-        "armed_neutrality",
-        "settlerism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ]
+      "economics": "dirigisme",
+      "technology": "industrialism",
+      "culture": "conservatism",
+      "social_control": "disciplinarianism",
+      "social_change": "insurrectionism",
+      "authority": "autocracy",
+      "foreign": "armed_neutrality",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Conservative Atlanticism": {
-      "nation": [
-        "civilizationism"
-      ],
-      "foreign": [
-        "Realpolitik",
-        "containment",
-        "neo_colonialism"
-      ],
-      "culture": [
-        "liberal_conservatism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "scientific_socialism",
+      "technology": "technology",
+      "culture": "liberal_conservatism",
+      "social_control": "social_control",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Realpolitik",
+      "nation": "civilizationism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "pragmatism"
     },
     "Neoconservative Atlanticism": {
-      "foreign": [
-        "Interventionism",
-        "containment"
-      ],
-      "nation": [
-        "civilizationism"
-      ],
-      "social_control": [
-        "securitism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "scientific_socialism",
+      "technology": "technology",
+      "culture": "liberal_conservatism",
+      "social_control": "securitism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Interventionism",
+      "nation": "civilizationism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "pragmatism"
     },
     "One-Nation Conservatism": {
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "culture": [
-        "progressive_conservatism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "authority": [
-        "organic_democracy"
-      ],
-      "philosophy": [
-        "pragmatism",
-        "skepticism"
-      ],
-      "social_change": [
-        "reformism",
-        "democratization"
-      ],
-      "economics": [
-        "social_credit"
-      ]
+      "economics": "paternalistic_capitalism",
+      "technology": "instrumentalism",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "constitutional",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "regionalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Conservative Kemalism": {
-      "territorial_organization": [
-        "centralism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "philosophy": [
-        "naturalism",
-        "empiricism",
-        "rationalism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism"
-      ],
-      "authority": [
-        "presidential",
-        "semi_presidential"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "scientific_socialism",
+      "technology": "technology",
+      "culture": "conservatism",
+      "social_control": "legal_moralism",
+      "social_change": "reformism",
+      "authority": "presidential",
+      "foreign": "settlerism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "naturalism"
     },
     "Conservative Technoliberalism": {
-      "technology": [
-        "post_industrialism"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "culture": [
-        "liberal_conservatism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "social_market",
+      "technology": "post_industrialism",
+      "culture": "liberal_conservatism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "flat_taxation",
+      "philosophy": "pragmatism"
     },
     "Right-Social Authoritarianism": {
-      "social_control": [
-        "securitism",
-        "civic_paternalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "authority": [
-        "autocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "third_way",
+      "technology": "industrialism",
+      "culture": "liberal_conservatism",
+      "social_control": "securitism",
+      "social_change": "insurrectionism",
+      "authority": "autocracy",
+      "foreign": "Realpolitik",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "flat_taxation",
+      "philosophy": "idealism"
     },
     "Kjærsgaardism": {
-      "nation": [
-        "cultural_nationalism",
-        "restrictionism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "rhine_capitalism",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "legal_moralism",
+      "social_change": "revolutionism",
+      "authority": "representative_democracy",
+      "foreign": "Isolationism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Kekkonism": {
-      "foreign": [
-        "armed_neutrality",
-        "Non_Interventionism"
-      ],
-      "economics": [
-        "neo_corporatism",
-        "dirigisme"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "neo_corporatism",
+      "technology": "industrialism",
+      "culture": "progressive_conservatism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "representative_democracy",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "pragmatism"
     },
     "Reform Gaullism": {
-      "economics": [
-        "neo_corporatism",
-        "yellow_socialism",
-        "dirigisme"
-      ],
-      "culture": [
-        "progressive_conservatism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "neo_corporatism",
+      "technology": "industrialism",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "anarchism",
+      "foreign": "armed_neutrality",
+      "nation": "nation",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "pragmatism"
     },
     "Paleoconservatism": {
-      "culture": [
-        "paleoconservatism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "economics": [
-        "distributism",
-        "national_distributism"
-      ],
-      "resource_management": [
-        "tariff_funding"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "social_control": [
-        "legal_moralism"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "territorial_organization": [
-        "federalism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "distributism",
+      "technology": "technology",
+      "culture": "paleoconservatism",
+      "social_control": "legal_moralism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Isolationism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "tariff_funding",
+      "philosophy": "pragmatism"
     },
     "Putinism": {
-      "economics": [
-        "state_capitalism",
-        "corporatocracy",
-        "dirigisme"
-      ],
-      "resource_management": [
-        "flat_taxation",
-        "tributary_system"
-      ],
-      "culture": [
-        "conservatism",
-        "traditionalist_conservatism"
-      ],
-      "authority": [
-        "autocracy",
-        "oligarchy",
-        "kratocracy"
-      ],
-      "nation": [
-        "civilizationism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "Realpolitik",
-        "irredentism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "industrialism",
-        "instrumentalism"
-      ],
-      "social_control": [
-        "securitism",
-        "mass_surveillance"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "autocoup"
-      ]
+      "economics": "state_capitalism",
+      "technology": "industrialism",
+      "culture": "conservatism",
+      "social_control": "securitism",
+      "social_change": "autocoup",
+      "authority": "autocracy",
+      "foreign": "Imperialism",
+      "nation": "civilizationism",
+      "territorial_organization": "centralism",
+      "resource_management": "flat_taxation",
+      "philosophy": "pragmatism"
     },
     "Post-Soviet Autocracy": {
-      "economics": [
-        "state_capitalism",
-        "corporatocracy",
-        "producerism"
-      ],
-      "resource_management": [
-        "flat_taxation",
-        "tributary_system"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "authority": [
-        "autocracy",
-        "oligarchy",
-        "kratocracy"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "foreign": [
-        "Realpolitik",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "securitism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "autocoup"
-      ]
+      "economics": "state_capitalism",
+      "technology": "industrialism",
+      "culture": "conservatism",
+      "social_control": "securitism",
+      "social_change": "autocoup",
+      "authority": "autocracy",
+      "foreign": "Realpolitik",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "flat_taxation",
+      "philosophy": "pragmatism"
     },
     "Radicalism": {
-      "culture": [
-        "civil_liberalism",
-        "secular_humanism",
-        "secularism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "demarchy",
-        "deliberative_democracy",
-        "sortition",
-        "noocracy",
-        "anocracy",
-        "scientocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "civic_nationalism",
-        "individualism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "naturalism",
-        "pluralism",
-        "rationalism",
-        "empiricism",
-        "utilitarianism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "social_solidarity_economy",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "circulus",
+      "philosophy": "naturalism"
     },
     "Third Way": {
-      "economics": [
-        "third_way"
-      ],
-      "technology": [
-        "post_industrialism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization",
-        "negotiated_transition"
-      ]
+      "economics": "third_way",
+      "technology": "post_industrialism",
+      "culture": "civil_liberalism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Christian Democracy": {
-      "economics": [
-        "social_market",
-        "integral_humanism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism",
-        "deontology",
-        "dualism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization",
-        "negotiated_transition"
-      ],
-      "territorial_organization": [
-        "subsidiarity"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "social_market",
+      "technology": "technology",
+      "culture": "liberal_conservatism",
+      "social_control": "rehabilitationism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "subsidiarity",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "thomism"
     },
     "Compassionate Conservatism": {
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "philosophy": [
-        "idealism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "residualism",
+      "technology": "technology",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "idealism"
     },
     "Rockefeller Republicanism": {
-      "culture": [
-        "liberal_conservatism"
-      ],
-      "foreign": [
-        "Internationalism",
-        "containment"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "keynesianism",
+      "technology": "technology",
+      "culture": "liberal_conservatism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Realpolitik",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "pragmatism"
     },
     "Democratic Transhumanism": {
-      "technology": [
-        "transhumanism"
-      ],
-      "economics": [
-        "basic_income_capitalism",
-        "social_credit"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "nation": [
-        "Cosmopolitanism"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "naturalism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "basic_income_capitalism",
+      "technology": "transhumanism",
+      "culture": "progressivism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "utilitarianism"
     },
     "Neo-Solidarism": {
-      "economics": [
-        "social_solidarity_economy",
-        "producerism",
-        "social_credit"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "technology": [
-        "ecomodernism",
-        "environmentalism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ],
-      "resource_management": [
-        "circulus"
-      ]
+      "economics": "social_solidarity_economy",
+      "technology": "ecomodernism",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "circulus",
+      "philosophy": "naturalism"
     },
     "Steppe Eurasianism": {
-      "nation": [
-        "civilizationism"
-      ],
-      "resource_management": [
-        "state_enterprise_revenue",
-        "tributary_system"
-      ],
-      "philosophy": [
-        "idealism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "dirigisme",
+      "technology": "technology",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "technocracy",
+      "foreign": "Realpolitik",
+      "nation": "civilizationism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "state_enterprise_revenue",
+      "philosophy": "idealism"
     },
     "Classical Kemalism": {
-      "economics": [
-        "dirigisme",
-        "producerism",
-        "social_credit"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "culture": [
-        "progressivism",
-        "secular_humanism",
-        "secularism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "philosophy": [
-        "positivism",
-        "empiricism",
-        "naturalism",
-        "rationalism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism"
-      ],
-      "authority": [
-        "scientocracy"
-      ]
+      "economics": "dirigisme",
+      "technology": "industrialism",
+      "culture": "progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Non_Interventionism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "positivism"
     },
     "Centrist Kemalism": {
-      "nation": [
-        "civic_nationalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "scientocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "positivism",
-        "naturalism",
-        "empiricism",
-        "rationalism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "dirigisme",
+      "technology": "technology",
+      "culture": "secularism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "foreign",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "positivism"
     },
     "Catholic Social Teaching": {
-      "nation": [
-        "communitarianism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "technology": [
-        "conservationism",
-        "environmentalism"
-      ],
-      "authority": [
-        "organic_democracy"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism",
-        "deontology",
-        "dualism",
-        "virtue_ethics"
-      ],
-      "social_change": [
-        "reformism",
-        "democratization"
-      ],
-      "economics": [
-        "integral_humanism"
-      ]
+      "economics": "paternalistic_capitalism",
+      "technology": "conservationism",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "communitarianism",
+      "territorial_organization": "regionalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "thomism"
     },
     "Bleeding-Heart Authoritarianism": {
-      "authority": [
-        "autocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "social_control": [
-        "permissivism"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "ordnungspolitik",
+      "technology": "instrumentalism",
+      "culture": "progressivism",
+      "social_control": "permissivism",
+      "social_change": "social_change",
+      "authority": "autocracy",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "centralism",
+      "resource_management": "flat_taxation",
+      "philosophy": "pragmatism"
     },
     "Austro-Corporatism": {
-      "economics": [
-        "neo_corporatism",
-        "state_corporatism",
-        "integral_humanism"
-      ],
-      "foreign": [
-        "armed_neutrality"
-      ],
-      "authority": [
-        "organic_democracy",
-        "organic_statism"
-      ],
-      "resource_management": [
-        "protectionism"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism"
-      ],
-      "social_change": [
-        "democratization"
-      ]
+      "economics": "neo_corporatism",
+      "technology": "technology",
+      "culture": "liberal_conservatism",
+      "social_control": "social_control",
+      "social_change": "democratization",
+      "authority": "representative_democracy",
+      "foreign": "armed_neutrality",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "protectionism",
+      "philosophy": "thomism"
     },
     "Davos System": {
-      "economics": [
-        "rhine_capitalism",
-        "third_way"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "culture": [
-        "progressivism",
-        "civil_liberalism"
-      ],
-      "authority": [
-        "technocracy",
-        "noocracy",
-        "scientocracy",
-        "semi_presidential"
-      ],
-      "nation": [
-        "Cosmopolitanism"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "post_industrialism",
-        "ecomodernism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "territorial_organization": [
-        "federalism"
-      ],
-      "philosophy": [
-        "pragmatism",
-        "naturalism",
-        "utilitarianism",
-        "empiricism",
-        "pluralism",
-        "rationalism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "rhine_capitalism",
+      "technology": "post_industrialism",
+      "culture": "progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "technocracy",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "federalism",
+      "resource_management": "mixed_lvt",
+      "philosophy": "pragmatism"
     },
     "Nordic Model": {
-      "economics": [
-        "neo_corporatism",
-        "rhine_capitalism",
-        "ghent_system",
-        "social_credit"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation"
-      ],
-      "social_control": [
-        "civic_paternalism",
-        "rehabilitationism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization",
-        "negotiated_transition"
-      ]
+      "economics": "neo_corporatism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "utilitarianism"
     },
     "Social Democracy": {
-      "economics": [
-        "social_market",
-        "keynesianism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "social_control": [
-        "civic_paternalism",
-        "rehabilitationism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization",
-        "negotiated_transition"
-      ]
+      "economics": "social_market",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "utilitarianism"
     },
     "Conservative Social Democracy": {
-      "culture": [
-        "conservatism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "economics": [
-        "social_market",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "social_market",
+      "technology": "technology",
+      "culture": "conservatism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "communitarianism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "utilitarianism"
     },
     "Social Distributism": {
-      "economics": [
-        "social_distributism",
-        "distributism",
-        "producerism",
-        "national_distributism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "foreign": [
-        "alter_globalism"
-      ],
-      "authority": [
-        "organic_democracy"
-      ],
-      "philosophy": [
-        "thomism",
-        "deontology",
-        "idealism"
-      ],
-      "social_change": [
-        "democratization"
-      ]
+      "economics": "social_distributism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "democratization",
+      "authority": "representative_democracy",
+      "foreign": "alter_globalism",
+      "nation": "communitarianism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "thomism"
     },
     "Eurocommunism": {
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism"
-      ],
-      "social_change": [
-        "reformism",
-        "evolutionism",
-        "electoralism",
-        "democratization"
-      ],
-      "economics": [
-        "social_credit",
-        "scientific_socialism"
-      ]
+      "economics": "market_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "historical_materialism"
     },
     "Liberal Socialism": {
-      "economics": [
-        "market_socialism",
-        "producerism",
-        "barter_trade",
-        "social_credit"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "deliberative_democracy",
-        "noocracy"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "state_enterprise_revenue",
-        "negative_income_taxation",
-        "tributary_system"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "deontology",
-        "pluralism",
-        "existentialism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization",
-        "negotiated_transition"
-      ]
+      "economics": "market_socialism",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "rehabilitationism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "state_enterprise_revenue",
+      "philosophy": "deontology"
     },
     "Social Georgism": {
-      "resource_management": [
-        "lvt",
-        "mixed_lvt",
-        "negative_income_taxation"
-      ],
-      "economics": [
-        "social_market",
-        "integral_humanism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "social_market",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "lvt",
+      "philosophy": "utilitarianism"
     },
     "Agrarian Social Democracy": {
-      "technology": [
-        "agrarianism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "economics": [
-        "social_distributism",
-        "producerism",
-        "national_distributism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "social_distributism",
+      "technology": "agrarianism",
+      "culture": "progressive_conservatism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "communitarianism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "utilitarianism"
     },
     "Progressive Corporatism": {
-      "economics": [
-        "neo_corporatism",
-        "rhine_capitalism",
-        "corporatism",
-        "ghent_system",
-        "producerism",
-        "social_credit"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "authority": [
-        "representative_democracy",
-        "organic_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "neo_corporatism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "individualism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Left-Gaullism": {
-      "economics": [
-        "dirigisme"
-      ],
-      "foreign": [
-        "armed_neutrality"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "dirigisme",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "armed_neutrality",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Labour Atlanticism": {
-      "economics": [
-        "keynesianism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "civilizationism"
-      ],
-      "foreign": [
-        "Internationalism",
-        "containment"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "keynesianism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civilizationism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "utilitarianism"
     },
     "Green Social Democracy": {
-      "technology": [
-        "environmentalism"
-      ],
-      "economics": [
-        "social_market",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "utilitarianism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "social_market",
+      "technology": "environmentalism",
+      "culture": "social_progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "utilitarianism"
     },
     "Geo-Social Democracy": {
-      "resource_management": [
-        "lvt",
-        "mixed_lvt"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "social_corporatism",
+      "technology": "environmentalism",
+      "culture": "social_progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "lvt",
+      "philosophy": "utilitarianism"
     },
     "Christian Social Democracy": {
-      "nation": [
-        "communitarianism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation",
-        "circulus"
-      ],
-      "economics": [
-        "social_solidarity_economy"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "social_solidarity_economy",
+      "technology": "environmentalism",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "communitarianism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "thomism"
     },
     "Police Labourism": {
-      "social_control": [
-        "securitism",
-        "civic_paternalism",
-        "retributivism"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism"
-      ]
+      "economics": "social_corporatism",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "securitism",
+      "social_change": "revolutionism",
+      "authority": "representative_democracy",
+      "foreign": "Realpolitik",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "utilitarianism"
     },
     "Ecevitism": {
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "philosophy": [
-        "positivism",
-        "naturalism",
-        "empiricism",
-        "rationalism",
-        "materialism",
-        "pragmatism",
-        "utilitarianism"
-      ],
-      "social_change": [
-        "reformism"
-      ],
-      "authority": [
-        "scientocracy"
-      ]
+      "economics": "scientific_socialism",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "scientocracy",
+      "foreign": "foreign",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "positivism"
     },
     "Left-Social Authoritarianism": {
-      "authority": [
-        "autocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "state_enterprise_revenue",
-        "tributary_system"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "economics": [
-        "dirigisme",
-        "social_credit"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ]
+      "economics": "social_corporatism",
+      "technology": "industrialism",
+      "culture": "progressive_conservatism",
+      "social_control": "disciplinarianism",
+      "social_change": "social_change",
+      "authority": "autocracy",
+      "foreign": "Realpolitik",
+      "nation": "pan_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "state_enterprise_revenue",
+      "philosophy": "pragmatism"
     },
     "Progressive Social Authoritarianism": {
-      "authority": [
-        "autocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "state_enterprise_revenue",
-        "tributary_system"
-      ],
-      "economics": [
-        "dirigisme"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ]
+      "economics": "state_capitalism",
+      "technology": "industrialism",
+      "culture": "progressivism",
+      "social_control": "disciplinarianism",
+      "social_change": "social_change",
+      "authority": "autocracy",
+      "foreign": "Realpolitik",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "state_enterprise_revenue",
+      "philosophy": "pragmatism"
     },
     "Left-Wing Populism": {
-      "authority": [
-        "referendum_democracy",
-        "anocracy",
-        "presidential",
-        "parliamentary_republic"
-      ],
-      "resource_management": [
-        "Confiscatory_Taxation"
-      ],
-      "foreign": [
-        "alter_globalism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "democratization"
-      ]
+      "economics": "keynesianism",
+      "technology": "environmentalism",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "democratization",
+      "authority": "referendum_democracy",
+      "foreign": "alter_globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "Confiscatory_Taxation",
+      "philosophy": "pragmatism"
     },
     "Left-Social Democracy": {
-      "economics": [
-        "market_socialism",
-        "producerism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Confiscatory_Taxation",
-        "Progressive_Taxation"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "foreign": [
-        "alter_globalism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization",
-        "negotiated_transition"
-      ]
+      "economics": "market_socialism",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "communitarianism",
+      "territorial_organization": "centralism",
+      "resource_management": "Confiscatory_Taxation",
+      "philosophy": "utilitarianism"
     },
     "Social-Helveticism": {
-      "authority": [
-        "referendum_democracy",
-        "parliamentary_republic"
-      ],
-      "territorial_organization": [
-        "federalism"
-      ],
-      "foreign": [
-        "armed_neutrality"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "philosophy": [
-        "pluralism",
-        "utilitarianism"
-      ],
-      "social_change": [
-        "reformism",
-        "democratization"
-      ]
+      "economics": "social_market",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "referendum_democracy",
+      "foreign": "armed_neutrality",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pluralism"
     },
     "Left Kemalism": {
-      "economics": [
-        "state_socialism",
-        "market_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "state_enterprise_revenue",
-        "Confiscatory_Taxation",
-        "tributary_system"
-      ],
-      "culture": [
-        "social_progressivism",
-        "secularism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "scientocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "foreign": [
-        "armed_neutrality"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "positivism",
-        "naturalism",
-        "empiricism",
-        "materialism",
-        "rationalism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "armed_neutrality",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Confiscatory_Taxation",
+      "philosophy": "positivism"
     },
     "Longism": {
-      "economics": [
-        "keynesianism",
-        "paternalistic_capitalism"
-      ],
-      "resource_management": [
-        "Confiscatory_Taxation"
-      ],
-      "culture": [
-        "progressive_conservatism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "foreign": [
-        "Isolationism"
-      ],
-      "technology": [
-        "instrumentalism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "territorial_organization": [
-        "federalism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "keynesianism",
+      "technology": "industrialism",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Isolationism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "Confiscatory_Taxation",
+      "philosophy": "pragmatism"
     },
     "Classical Liberalism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "minarchism",
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "social_control": [
-        "civil_libertarianism",
-        "free_speech_absolutism"
-      ],
-      "nation": [
-        "individualism",
-        "open_borders"
-      ],
-      "philosophy": [
-        "deontology",
-        "pluralism",
-        "naturalism",
-        "rationalism",
-        "empiricism",
-        "skepticism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization",
-        "negotiated_transition"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "minarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "flat_taxation",
+      "philosophy": "deontology"
     },
     "Neoliberalism": {
-      "economics": [
-        "laissez_faire",
-        "residualism",
-        "barter_trade"
-      ],
-      "foreign": [
-        "Globalism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "empiricism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "residualism",
+      "technology": "post_industrialism",
+      "culture": "civil_liberalism",
+      "social_control": "social_control",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "flat_taxation",
+      "philosophy": "empiricism"
     },
     "National Liberalism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "culture": [
-        "conservative_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "conservative_liberalism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "flat_taxation",
+      "philosophy": "pragmatism"
     },
     "Social Liberalism": {
-      "economics": [
-        "social_market",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "culture": [
-        "civil_liberalism",
-        "secularism",
-        "abortionism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "deliberative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "absolute_idealism",
-        "pluralism",
-        "utilitarianism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization",
-        "negotiated_transition"
-      ]
+      "economics": "social_market",
+      "technology": "post_industrialism",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "absolute_idealism"
     },
     "Ordoliberalism": {
-      "economics": [
-        "ordnungspolitik",
-        "social_market",
-        "integral_humanism"
-      ],
-      "culture": [
-        "conservative_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "ordnungspolitik",
+      "technology": "technology",
+      "culture": "conservative_liberalism",
+      "social_control": "totalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "pragmatism"
     },
     "Bleeding-Heart Liberalism": {
-      "economics": [
-        "basic_income_capitalism",
-        "social_credit"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "social_control": [
-        "civil_libertarianism",
-        "rehabilitationism"
-      ],
-      "nation": [
-        "Cosmopolitanism",
-        "individualism"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "utilitarianism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "basic_income_capitalism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "utilitarianism"
     },
     "Bleeding-Heart Libertarianism": {
-      "authority": [
-        "minarchism"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "nation": [
-        "Cosmopolitanism",
-        "individualism",
-        "open_borders"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "philosophy": [
-        "deontology"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "minarchism",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Voluntaryism",
+      "philosophy": "deontology"
     },
     "Geo-Liberalism": {
-      "resource_management": [
-        "lvt",
-        "mixed_lvt"
-      ],
-      "economics": [
-        "basic_income_capitalism",
-        "social_credit"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "basic_income_capitalism",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "totalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "lvt",
+      "philosophy": "deontology"
     },
     "Green Liberalism": {
-      "technology": [
-        "environmentalism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "economics": [
-        "social_market",
-        "integral_humanism"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "social_market",
+      "technology": "environmentalism",
+      "culture": "civil_liberalism",
+      "social_control": "totalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pluralism"
     },
     "Whiggism": {
-      "authority": [
-        "constitutional",
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "culture": [
-        "conservative_liberalism"
-      ],
-      "philosophy": [
-        "pluralism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization",
-        "negotiated_transition"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "conservative_liberalism",
+      "social_control": "totalism",
+      "social_change": "reformism",
+      "authority": "constitutional",
+      "foreign": "Realpolitik",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "pluralism"
     },
     "Muscular Liberalism": {
-      "culture": [
-        "civil_liberalism"
-      ],
-      "foreign": [
-        "Interventionism",
-        "containment",
-        "settlerism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "third_way",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civic_paternalism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Interventionism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "tributary_system",
+      "philosophy": "pragmatism"
     },
     "Liberal Atlanticism": {
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "civilizationism"
-      ],
-      "foreign": [
-        "Interventionism",
-        "containment"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "scientific_socialism",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Interventionism",
+      "nation": "civilizationism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "tributary_system",
+      "philosophy": "pluralism"
     },
     "Transatlantic Federalism": {
-      "territorial_organization": [
-        "federalism"
-      ],
-      "nation": [
-        "civilizationism"
-      ],
-      "foreign": [
-        "Globalism",
-        "containment",
-        "neo_colonialism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "pragmatism",
-        "pluralism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "ordnungspolitik",
+      "technology": "post_industrialism",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civilizationism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "New Deal Liberalism": {
-      "economics": [
-        "keynesianism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "pragmatism",
-        "utilitarianism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "keynesianism",
+      "technology": "industrialism",
+      "culture": "civil_liberalism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Venizelism": {
-      "culture": [
-        "conservative_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "pan_nationalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "irredentism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "social_solidarity_economy",
+      "technology": "industrialism",
+      "culture": "conservative_liberalism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Imperialism",
+      "nation": "pan_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Liberal Kemalism": {
-      "culture": [
-        "civil_liberalism",
-        "secularism"
-      ],
-      "nation": [
-        "civic_nationalism",
-        "individualism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "scientocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "positivism",
-        "naturalism",
-        "empiricism",
-        "pluralism",
-        "rationalism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "foreign",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "positivism"
     },
     "Liberal Social Authoritarianism": {
-      "authority": [
-        "autocracy",
-        "kratocracy"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ]
+      "economics": "third_way",
+      "technology": "instrumentalism",
+      "culture": "social_progressivism",
+      "social_control": "securitism",
+      "social_change": "insurrectionism",
+      "authority": "partocracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Techno-Social Liberalism": {
-      "technology": [
-        "post_industrialism"
-      ],
-      "economics": [
-        "social_market",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "scientocracy",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "philosophy": [
-        "positivism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "social_market",
+      "technology": "post_industrialism",
+      "culture": "progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "individualism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "positivism"
     },
     "Technoliberalism": {
-      "technology": [
-        "post_industrialism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "nation": [
-        "Cosmopolitanism",
-        "individualism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "liquid_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "deontology"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "ordnungspolitik",
+      "technology": "post_industrialism",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "deontology"
     },
     "American Model": {
-      "territorial_organization": [
-        "federalism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "civic_nationalism",
-        "individualism"
-      ],
-      "foreign": [
-        "Interventionism",
-        "containment"
-      ],
-      "economics": [
-        "residualism"
-      ],
-      "philosophy": [
-        "pluralism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "laissez_faire",
+      "technology": "industrialism",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Interventionism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pluralism"
     },
     "Techno-Neoliberalism": {
-      "authority": [
-        "technocracy",
-        "noocracy",
-        "scientocracy"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "post_industrialism"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "nation": [
-        "Cosmopolitanism"
-      ],
-      "philosophy": [
-        "rationalism"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "residualism",
+      "technology": "post_industrialism",
+      "culture": "civil_liberalism",
+      "social_control": "securitism",
+      "social_change": "revolutionism",
+      "authority": "technocracy",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "centralism",
+      "resource_management": "flat_taxation",
+      "philosophy": "rationalism"
     },
     "Tsaingwenism": {
-      "economics": [
-        "third_way"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "technology": [
-        "environmentalism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "third_way",
+      "technology": "environmentalism",
+      "culture": "progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Liberal Imperialism": {
-      "economics": [
-        "laissez_faire",
-        "ordnungspolitik",
-        "barter_trade"
-      ],
-      "culture": [
-        "conservative_liberalism",
-        "civil_liberalism",
-        "liberal_conservatism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "meritocracy",
-        "noocracy",
-        "anocracy",
-        "scientocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "cultural_nationalism",
-        "civic_nationalism",
-        "individualism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "pragmatism",
-        "pluralism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "conservative_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Imperialism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "flat_taxation",
+      "philosophy": "pragmatism"
     },
     "Liberal Meritocracy": {
-      "economics": [
-        "social_market",
-        "third_way",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "meritocracy",
-        "noocracy",
-        "scientocracy"
-      ],
-      "nation": [
-        "civic_nationalism",
-        "individualism"
-      ],
-      "foreign": [
-        "Interventionism",
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "post_industrialism",
-        "ecomodernism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "territorial_organization": [
-        "federalism"
-      ],
-      "philosophy": [
-        "rationalism",
-        "pragmatism",
-        "pluralism",
-        "empiricism",
-        "utilitarianism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "social_market",
+      "technology": "ecomodernism",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "meritocracy",
+      "foreign": "Interventionism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "rationalism"
     },
     "Christian Socialism": {
-      "nation": [
-        "communitarianism"
-      ],
-      "economics": [
-        "utopian_socialism",
-        "integral_humanism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "philosophy": [
-        "idealism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "utopian_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Non_Interventionism",
+      "nation": "communitarianism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "regressive_taxation",
+      "philosophy": "idealism"
     },
     "National Bolshevism": {
-      "economics": [
-        "state_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy"
-      ],
-      "nation": [
-        "cultural_nationalism",
-        "romantic_nationalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "state_socialism",
+      "technology": "technology",
+      "culture": "perennial_traditionalism",
+      "social_control": "mass_surveillance",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Imperialism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "monism"
     },
     "Democratic Socialism": {
-      "economics": [
-        "market_socialism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "pluralism",
-        "existentialism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ],
-      "social_control": [
-        "rehabilitationism"
-      ]
+      "economics": "market_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "rehabilitationism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "alter_globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "pluralism"
     },
     "Conservative Socialism": {
-      "economics": [
-        "state_socialism"
-      ],
-      "resource_management": [
-        "Confiscatory_Taxation"
-      ],
-      "culture": [
-        "conservatism",
-        "traditionalist_conservatism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "state_socialism",
+      "technology": "technology",
+      "culture": "conservatism",
+      "social_control": "social_control",
+      "social_change": "social_change",
+      "authority": "partocracy",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Confiscatory_Taxation",
+      "philosophy": "absolute_idealism"
     },
     "Paleosocialism": {
-      "economics": [
-        "state_socialism",
-        "integral_humanism"
-      ],
-      "culture": [
-        "paleoconservatism"
-      ],
-      "nation": [
-        "communitarianism",
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "resource_management": [
-        "Confiscatory_Taxation"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ]
+      "economics": "state_socialism",
+      "technology": "technology",
+      "culture": "paleoconservatism",
+      "social_control": "social_control",
+      "social_change": "social_change",
+      "authority": "authority",
+      "foreign": "Isolationism",
+      "nation": "communitarianism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Confiscatory_Taxation",
+      "philosophy": "pragmatism"
     },
     "Cybernetic Socialism": {
-      "economics": [
-        "state_socialism",
-        "dirigisme",
-        "cybernetic_socialism",
-        "scientific_socialism"
-      ],
-      "authority": [
-        "technocracy",
-        "digital_democracy",
-        "noocracy",
-        "scientocracy"
-      ],
-      "technology": [
-        "prometheanism"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "positivism",
-        "materialism",
-        "rationalism",
-        "empiricism",
-        "naturalism"
-      ]
+      "economics": "cybernetic_socialism",
+      "technology": "prometheanism",
+      "culture": "social_progressivism",
+      "social_control": "mass_surveillance",
+      "social_change": "evolutionism",
+      "authority": "digital_democracy",
+      "foreign": "Internationalism",
+      "nation": "nation",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "historical_materialism"
     },
     "Utopian Communitarianism": {
-      "economics": [
-        "utopian_socialism",
-        "integral_humanism"
-      ],
-      "authority": [
-        "communalism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ]
+      "economics": "utopian_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "permissivism",
+      "social_change": "insurrectionism",
+      "authority": "communalism",
+      "foreign": "Non_Interventionism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "virtue_ethics"
     },
     "Syndicalist Republicanism": {
-      "economics": [
-        "syndicalism",
-        "producerism",
-        "social_credit"
-      ],
-      "authority": [
-        "representative_democracy",
-        "syndicracy",
-        "productive_democracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "syndicalism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "pluralism"
     },
     "Left-Eurasianism": {
-      "nation": [
-        "civilizationism"
-      ],
-      "economics": [
-        "state_socialism",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "foreign": [
-        "alter_globalism"
-      ],
-      "authority": [
-        "partocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ]
+      "economics": "state_socialism",
+      "technology": "technology",
+      "culture": "alternative_modernism",
+      "social_control": "regimentalism",
+      "social_change": "social_change",
+      "authority": "partocracy",
+      "foreign": "alter_globalism",
+      "nation": "civilizationism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "materialism"
     },
     "Socialist Kemalism": {
-      "economics": [
-        "state_socialism",
-        "dirigisme",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "positivism",
-        "naturalism",
-        "empiricism",
-        "materialism",
-        "rationalism",
-        "pragmatism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ],
-      "authority": [
-        "scientocracy",
-        "presidential",
-        "semi_presidential"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "progressivism",
+      "social_control": "social_control",
+      "social_change": "social_change",
+      "authority": "scientocracy",
+      "foreign": "foreign",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "historical_materialism"
     },
     "Socialist Technoliberalism": {
-      "economics": [
-        "market_socialism",
-        "producerism",
-        "barter_trade",
-        "social_credit"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "foreign": [
-        "alter_globalism"
-      ],
-      "resource_management": [
-        "Progressive_Taxation",
-        "negative_income_taxation"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "market_socialism",
+      "technology": "ecomodernism",
+      "culture": "progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "alter_globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "positivism"
     },
     "Mugabeism": {
-      "economics": [
-        "agrarian_socialism",
-        "producerism",
-        "social_credit"
-      ],
-      "nation": [
-        "pan_nationalism"
-      ],
-      "authority": [
-        "partocracy",
-        "autocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "instrumentalism",
+      "culture": "conservatism",
+      "social_control": "disciplinarianism",
+      "social_change": "social_change",
+      "authority": "autocracy",
+      "foreign": "Non_Interventionism",
+      "nation": "pan_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Confiscatory_Taxation",
+      "philosophy": "pragmatism"
     },
     "Old Left-Populism": {
-      "economics": [
-        "state_socialism"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "pragmatism"
-      ],
-      "social_change": [
-        "electoralism",
-        "democratization"
-      ],
-      "foreign": [
-        "settlerism"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "conservatism",
+      "social_control": "legal_moralism",
+      "social_change": "electoralism",
+      "authority": "representative_democracy",
+      "foreign": "Non_Interventionism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "Confiscatory_Taxation",
+      "philosophy": "pragmatism"
     },
     "Left-State Liberalism": {
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "nation": [
-        "Cosmopolitanism"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "economics": [
-        "dirigisme",
-        "social_credit"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism"
-      ],
-      "social_change": [
-        "reformism"
-      ],
-      "authority": [
-        "presidential",
-        "semi_presidential"
-      ]
+      "economics": "state_capitalism",
+      "technology": "instrumentalism",
+      "culture": "postmodernism",
+      "social_control": "totalism",
+      "social_change": "reformism",
+      "authority": "autocracy",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "utilitarianism"
     },
     "American Technocracy": {
-      "economics": [
-        "state_socialism",
-        "cybernetic_socialism",
-        "producerism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "authority": [
-        "technocracy",
-        "noocracy",
-        "scientocracy"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "foreign": [
-        "Isolationism"
-      ],
-      "technology": [
-        "prometheanism"
-      ],
-      "social_control": [
-        "civic_paternalism",
-        "mass_surveillance"
-      ],
-      "territorial_organization": [
-        "federalism"
-      ],
-      "philosophy": [
-        "positivism",
-        "naturalism",
-        "materialism",
-        "utilitarianism",
-        "rationalism",
-        "empiricism"
-      ],
-      "social_change": [
-        "evolutionism"
-      ]
+      "economics": "state_socialism",
+      "technology": "prometheanism",
+      "culture": "progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "evolutionism",
+      "authority": "technocracy",
+      "foreign": "Isolationism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "positivism"
     },
     "Fabian Socialism": {
-      "economics": [
-        "state_socialism",
-        "dirigisme",
-        "social_credit"
-      ],
-      "resource_management": [
-        "Progressive_Taxation"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "technocracy",
-        "noocracy",
-        "anocracy",
-        "scientocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "technology": [
-        "post_industrialism",
-        "instrumentalism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "territorial_organization": [
-        "municipalism"
-      ],
-      "philosophy": [
-        "pragmatism",
-        "utilitarianism",
-        "empiricism",
-        "naturalism"
-      ],
-      "social_change": [
-        "reformism",
-        "evolutionism",
-        "electoralism",
-        "democratization"
-      ]
+      "economics": "state_socialism",
+      "technology": "post_industrialism",
+      "culture": "progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "municipalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "Ujamaa": {
-      "economics": [
-        "agrarian_socialism",
-        "producerism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "culture": [
-        "progressive_conservatism"
-      ],
-      "authority": [
-        "partocracy",
-        "organic_democracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "pan_nationalism"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "technology": [
-        "agrarianism"
-      ],
-      "social_control": [
-        "civic_paternalism"
-      ],
-      "territorial_organization": [
-        "regionalism"
-      ],
-      "social_change": [
-        "democratization"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "agrarianism",
+      "culture": "progressive_conservatism",
+      "social_control": "civic_paternalism",
+      "social_change": "democratization",
+      "authority": "partocracy",
+      "foreign": "Non_Interventionism",
+      "nation": "pan_nationalism",
+      "territorial_organization": "regionalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "pragmatism"
     },
     "Bordigism": {
-      "economics": [
-        "communization",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "nation": [
-        "Cosmopolitanism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "evolutionism"
-      ]
+      "economics": "communization",
+      "technology": "technology",
+      "culture": "culture",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Italian Left Communism": {
-      "economics": [
-        "communization",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "evolutionism"
-      ]
+      "economics": "communization",
+      "technology": "technology",
+      "culture": "progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Juche": {
-      "economics": [
-        "state_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy",
-        "autocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "social_control": [
-        "regimentalism",
-        "mass_surveillance"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "conservatism",
+      "social_control": "regimentalism",
+      "social_change": "social_change",
+      "authority": "autocracy",
+      "foreign": "Isolationism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "stoicism"
     },
     "Mao Zedong Thought": {
-      "economics": [
-        "agrarian_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism",
-        "monism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "guerrilla_warfare",
-        "evolutionism"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Maoism Third Worldism": {
-      "economics": [
-        "agrarian_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "alter_globalism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "guerrilla_warfare",
-        "evolutionism"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "technology",
+      "culture": "culture",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "alter_globalism",
+      "nation": "individualism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Marxism Leninism Maoism": {
-      "economics": [
-        "agrarian_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "guerrilla_warfare",
-        "evolutionism"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Internationalism",
+      "nation": "pan_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Luxemburgism": {
-      "authority": [
-        "councilism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "nation": [
-        "Cosmopolitanism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism",
-        "monism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "insurrectionism",
-        "evolutionism",
-        "general_strike"
-      ],
-      "economics": [
-        "scientific_socialism"
-      ]
+      "economics": "state_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "councilism",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Trotskyism": {
-      "economics": [
-        "state_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "nation": [
-        "Cosmopolitanism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism",
-        "monism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "evolutionism"
-      ]
+      "economics": "state_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Marxism-Leninism": {
-      "economics": [
-        "state_socialism",
-        "dirigisme",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "tributary_system",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "monism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "evolutionism"
-      ]
+      "economics": "state_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "free_speech_absolutism",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Stalinism": {
-      "economics": [
-        "state_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "tributary_system",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy",
-        "autocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "totalism",
-        "mass_surveillance"
-      ],
-      "territorial_organization": [
-        "centralism",
-        "hypercentralism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "monism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "evolutionism"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "conservatism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Titoism": {
-      "economics": [
-        "market_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "state_enterprise_revenue",
-        "tributary_system",
-        "circulus"
-      ],
-      "territorial_organization": [
-        "federalism"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "authority": [
-        "partocracy",
-        "productive_democracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "guerrilla_warfare",
-        "democratization"
-      ]
+      "economics": "market_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Non_Interventionism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "state_enterprise_revenue",
+      "philosophy": "historical_materialism"
     },
     "Dengism": {
-      "economics": [
-        "state_capitalism",
-        "scientific_socialism"
-      ],
-      "authority": [
-        "partocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "culture": [
-        "alternative_modernism"
-      ],
-      "foreign": [
-        "Realpolitik",
-        "neo_colonialism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "resource_management": [
-        "state_enterprise_revenue",
-        "tributary_system"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "pragmatism",
-        "materialism",
-        "empiricism"
-      ],
-      "social_change": [
-        "reformism",
-        "evolutionism"
-      ]
+      "economics": "state_capitalism",
+      "technology": "industrialism",
+      "culture": "alternative_modernism",
+      "social_control": "disciplinarianism",
+      "social_change": "reformism",
+      "authority": "partocracy",
+      "foreign": "Realpolitik",
+      "nation": "civic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "state_enterprise_revenue",
+      "philosophy": "historical_materialism"
     },
     "Hoxhaism": {
-      "economics": [
-        "state_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "Isolationism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "evolutionism"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "conservatism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Isolationism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Castroism": {
-      "economics": [
-        "state_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy",
-        "autocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "Interventionism",
-        "Internationalism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "guerrilla_warfare",
-        "evolutionism"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "Interventionism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Guevarism": {
-      "economics": [
-        "agrarian_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "foreign": [
-        "Interventionism",
-        "Internationalism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "guerrilla_warfare"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "Interventionism",
+      "nation": "individualism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Cyber-Communism": {
-      "economics": [
-        "state_socialism",
-        "cybernetic_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "technocracy",
-        "noocracy",
-        "scientocracy"
-      ],
-      "technology": [
-        "prometheanism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "rationalism",
-        "empiricism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "cybernetic_socialism",
+      "technology": "prometheanism",
+      "culture": "social_progressivism",
+      "social_control": "mass_surveillance",
+      "social_change": "revolutionism",
+      "authority": "technocracy",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "De Leonism": {
-      "economics": [
-        "syndicalism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "authority": [
-        "syndicracy",
-        "productive_democracy"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "democratization"
-      ]
+      "economics": "syndicalism",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "councilism",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Marxism-Kemalism": {
-      "economics": [
-        "state_socialism",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "nation": [
-        "civic_nationalism"
-      ],
-      "authority": [
-        "partocracy",
-        "anocracy",
-        "scientocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism",
-        "rationalism",
-        "empiricism"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "secularism",
+      "social_control": "social_control",
+      "social_change": "social_change",
+      "authority": "partocracy",
+      "foreign": "foreign",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "National Communism": {
-      "economics": [
-        "state_socialism",
-        "producerism",
-        "social_credit",
-        "scientific_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "tributary_system",
-        "circulus"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "authority": [
-        "partocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "Realpolitik",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "civic_paternalism",
-        "disciplinarianism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "naturalism",
-        "materialism",
-        "pragmatism",
-        "utilitarianism",
-        "empiricism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "evolutionism"
-      ]
+      "economics": "state_socialism",
+      "technology": "ecomodernism",
+      "culture": "social_progressivism",
+      "social_control": "civic_paternalism",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Realpolitik",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Libertarian Municipalism": {
-      "territorial_organization": [
-        "municipalism",
-        "confederalism"
-      ],
-      "authority": [
-        "communalism",
-        "deliberative_democracy",
-        "scientocracy"
-      ],
-      "economics": [
-        "free_socialism",
-        "integral_humanism"
-      ],
-      "technology": [
-        "environmentalism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "pluralism",
-        "materialism",
-        "rationalism"
-      ],
-      "social_change": [
-        "democratization"
-      ],
-      "resource_management": [
-        "circulus"
-      ]
+      "economics": "free_socialism",
+      "technology": "environmentalism",
+      "culture": "culture",
+      "social_control": "mass_surveillance",
+      "social_change": "democratization",
+      "authority": "communalism",
+      "foreign": "Internationalism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "circulus",
+      "philosophy": "pluralism"
     },
     "Communalism": {
-      "authority": [
-        "communalism",
-        "referendum_democracy",
-        "anocracy",
-        "scientocracy",
-        "parliamentary_republic"
-      ],
-      "territorial_organization": [
-        "confederalism",
-        "municipalism"
-      ],
-      "economics": [
-        "free_socialism",
-        "integral_humanism"
-      ],
-      "technology": [
-        "environmentalism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "philosophy": [
-        "naturalism",
-        "materialism",
-        "rationalism"
-      ]
+      "economics": "free_socialism",
+      "technology": "environmentalism",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "democratization",
+      "authority": "communalism",
+      "foreign": "alter_globalism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "naturalism"
     },
     "Minarcho-Socialism": {
-      "authority": [
-        "minarchism"
-      ],
-      "economics": [
-        "free_socialism"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "social_control": [
-        "social_autonomy"
-      ],
-      "philosophy": [
-        "deontology"
-      ]
+      "economics": "free_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_autonomy",
+      "social_change": "social_change",
+      "authority": "minarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "nation",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "deontology"
     },
     "Libertarian Socialism": {
-      "economics": [
-        "free_socialism",
-        "parecon"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "councilism",
-        "anarchism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "existentialism",
-        "deontology",
-        "materialism",
-        "pluralism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "free_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "revolutionism",
+      "authority": "councilism",
+      "foreign": "alter_globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "existentialism"
     },
     "Council Communism": {
-      "economics": [
-        "communization",
-        "scientific_socialism"
-      ],
-      "authority": [
-        "councilism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism",
-        "monism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "free_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "councilism",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Democratic Confederalism": {
-      "authority": [
-        "communalism"
-      ],
-      "territorial_organization": [
-        "confederalism"
-      ],
-      "technology": [
-        "environmentalism",
-        "convivialism"
-      ],
-      "nation": [
-        "communitarianism",
-        "multiculturalism"
-      ],
-      "economics": [
-        "free_socialism",
-        "parecon",
-        "integral_humanism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "pluralism"
-      ],
-      "social_change": [
-        "guerrilla_warfare"
-      ],
-      "resource_management": [
-        "circulus"
-      ]
+      "economics": "free_socialism",
+      "technology": "environmentalism",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "guerrilla_warfare",
+      "authority": "communalism",
+      "foreign": "alter_globalism",
+      "nation": "multiculturalism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "pluralism"
     },
     "Guild Socialism": {
-      "economics": [
-        "guild_socialism",
-        "producerism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "authority": [
-        "productive_democracy"
-      ]
+      "economics": "guild_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "totalism",
+      "social_change": "democratization",
+      "authority": "councilism",
+      "foreign": "Non_Interventionism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "materialism"
     },
     "Eco-Socialism": {
-      "technology": [
-        "environmentalism",
-        "conservationism"
-      ],
-      "economics": [
-        "free_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "communalism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "philosophy": [
-        "naturalism"
-      ]
+      "economics": "free_socialism",
+      "technology": "conservationism",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "social_change",
+      "authority": "communalism",
+      "foreign": "Internationalism",
+      "nation": "individualism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "naturalism"
     },
     "Cybersyn Socialism": {
-      "authority": [
-        "technocracy",
-        "noocracy",
-        "scientocracy"
-      ],
-      "technology": [
-        "prometheanism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "economics": [
-        "state_socialism",
-        "yellow_socialism",
-        "scientific_socialism"
-      ],
-      "philosophy": [
-        "historical_materialism",
-        "materialism",
-        "naturalism",
-        "rationalism",
-        "empiricism"
-      ]
+      "economics": "state_socialism",
+      "technology": "prometheanism",
+      "culture": "progressivism",
+      "social_control": "social_control",
+      "social_change": "democratization",
+      "authority": "technocracy",
+      "foreign": "foreign",
+      "nation": "individualism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "historical_materialism"
     },
     "Fourierism": {
-      "economics": [
-        "utopian_socialism",
-        "integral_humanism"
-      ],
-      "authority": [
-        "communalism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "social_control": [
-        "permissivism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "resource_management": [
-        "circulus"
-      ]
+      "economics": "utopian_socialism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "permissivism",
+      "social_change": "guerrilla_warfare",
+      "authority": "communalism",
+      "foreign": "alter_globalism",
+      "nation": "communitarianism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "circulus",
+      "philosophy": "idealism"
     },
     "Gandhian Socialism": {
-      "nation": [
-        "communitarianism"
-      ],
-      "foreign": [
-        "Non_Interventionism",
-        "pacifism"
-      ],
-      "technology": [
-        "neoluddism",
-        "convivialism"
-      ],
-      "economics": [
-        "distributism",
-        "agrarian_socialism",
-        "national_distributism",
-        "integral_humanism"
-      ],
-      "social_control": [
-        "reputationalism",
-        "social_autonomy",
-        "rehabilitationism"
-      ],
-      "authority": [
-        "organic_democracy"
-      ],
-      "philosophy": [
-        "idealism",
-        "deontology",
-        "monism",
-        "stoicism",
-        "virtue_ethics"
-      ],
-      "social_change": [
-        "reformism",
-        "civil_resistance"
-      ]
+      "economics": "market_socialism",
+      "technology": "agrarianism",
+      "culture": "religious_traditionalism",
+      "social_control": "reputationalism",
+      "social_change": "reformism",
+      "authority": "communalism",
+      "foreign": "Internationalism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "tributary_system",
+      "philosophy": "idealism"
     },
     "Scythianism": {
-      "economics": [
-        "agrarian_socialism",
-        "producerism",
-        "social_credit"
-      ],
-      "nation": [
-        "civilizationism"
-      ],
-      "culture": [
-        "alternative_modernism"
-      ],
-      "authority": [
-        "ochlocracy"
-      ],
-      "philosophy": [
-        "idealism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "insurrectionism"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "technology",
+      "culture": "alternative_modernism",
+      "social_control": "permissivism",
+      "social_change": "revolutionism",
+      "authority": "referendum_democracy",
+      "foreign": "foreign",
+      "nation": "civilizationism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "idealism"
     },
     "Proutism": {
-      "nation": [
-        "Cosmopolitanism"
-      ],
-      "technology": [
-        "conservationism"
-      ],
-      "territorial_organization": [
-        "confederalism"
-      ],
-      "culture": [
-        "progressivism"
-      ]
+      "economics": "free_socialism",
+      "technology": "conservationism",
+      "culture": "progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "democratization",
+      "authority": "referendum_democracy",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "confederalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "pluralism"
     },
     "Geolibertarianism": {
-      "resource_management": [
-        "lvt",
-        "negative_income_taxation"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "minarchism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "deontology"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "minarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "individualism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "lvt",
+      "philosophy": "deontology"
     },
     "Social Libertarianism": {
-      "economics": [
-        "basic_income_capitalism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "lvt",
-        "negative_income_taxation"
-      ],
-      "authority": [
-        "minarchism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "basic_income_capitalism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "minarchism",
+      "foreign": "Globalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "lvt",
+      "philosophy": "deontology"
     },
     "Helvetic Model": {
-      "authority": [
-        "referendum_democracy",
-        "parliamentary_republic"
-      ],
-      "territorial_organization": [
-        "confederalism",
-        "federalism"
-      ],
-      "foreign": [
-        "armed_neutrality"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "pluralism"
-      ],
-      "social_change": [
-        "reformism",
-        "democratization"
-      ]
+      "economics": "ordnungspolitik",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "referendum_democracy",
+      "foreign": "armed_neutrality",
+      "nation": "civic_nationalism",
+      "territorial_organization": "confederalism",
+      "resource_management": "tributary_system",
+      "philosophy": "pluralism"
     },
     "Minarcho-Distributism": {
-      "economics": [
-        "distributism",
-        "free_market_distributism",
-        "producerism",
-        "national_distributism",
-        "social_credit"
-      ],
-      "authority": [
-        "minarchism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "culture": [
-        "traditionalist_conservatism"
-      ],
-      "social_control": [
-        "social_autonomy"
-      ],
-      "philosophy": [
-        "deontology",
-        "idealism"
-      ]
+      "economics": "free_market_distributism",
+      "technology": "neoluddism",
+      "culture": "traditionalist_conservatism",
+      "social_control": "social_autonomy",
+      "social_change": "social_change",
+      "authority": "minarchism",
+      "foreign": "foreign",
+      "nation": "communitarianism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "resource_management",
+      "philosophy": "deontology"
     },
     "Pirate Politics": {
-      "authority": [
-        "digital_democracy",
-        "sortition",
-        "liquid_democracy"
-      ],
-      "social_control": [
-        "civil_libertarianism",
-        "free_speech_absolutism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "pluralism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "basic_income_capitalism",
+      "technology": "prometheanism",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "digital_democracy",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "pluralism"
     },
     "Agorist Minarchism": {
-      "economics": [
-        "countereconomics",
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "authority": [
-        "minarchism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "negative_income_taxation"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "deontology"
-      ]
+      "economics": "countereconomics",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "minarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "individualism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "Voluntaryism",
+      "philosophy": "deontology"
     },
     "Communal Distributism": {
-      "economics": [
-        "social_distributism",
-        "distributism",
-        "producerism",
-        "national_distributism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "authority": [
-        "communalism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "territorial_organization": [
-        "municipalism"
-      ],
-      "philosophy": [
-        "deontology",
-        "idealism"
-      ],
-      "resource_management": [
-        "circulus"
-      ]
+      "economics": "social_distributism",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "democratization",
+      "authority": "communalism",
+      "foreign": "alter_globalism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "circulus",
+      "philosophy": "deontology"
     },
     "Yangism": {
-      "economics": [
-        "basic_income_capitalism",
-        "social_credit"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "authority": [
-        "representative_democracy",
-        "noocracy",
-        "parliamentary_republic"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "pragmatism",
-        "empiricism"
-      ],
-      "social_change": [
-        "reformism",
-        "electoralism",
-        "democratization"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "basic_income_capitalism",
+      "technology": "ecomodernism",
+      "culture": "progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "representative_democracy",
+      "foreign": "Internationalism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "utilitarianism"
     },
     "Libertarian Social Democracy": {
-      "economics": [
-        "basic_income_capitalism",
-        "social_credit"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "authority": [
-        "minarchism"
-      ],
-      "resource_management": [
-        "lvt",
-        "negative_income_taxation"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "utilitarianism"
-      ],
-      "social_change": [
-        "reformism"
-      ]
+      "economics": "social_market",
+      "technology": "environmentalism",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "minarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "federalism",
+      "resource_management": "lvt",
+      "philosophy": "utilitarianism"
     },
     "Progressive Helveticism": {
-      "authority": [
-        "referendum_democracy",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "armed_neutrality"
-      ],
-      "territorial_organization": [
-        "federalism"
-      ],
-      "economics": [
-        "social_market",
-        "integral_humanism"
-      ],
-      "culture": [
-        "progressivism"
-      ],
-      "technology": [
-        "environmentalism"
-      ],
-      "philosophy": [
-        "pluralism"
-      ],
-      "social_change": [
-        "reformism",
-        "democratization"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "social_market",
+      "technology": "ecomodernism",
+      "culture": "progressivism",
+      "social_control": "permissivism",
+      "social_change": "reformism",
+      "authority": "referendum_democracy",
+      "foreign": "armed_neutrality",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "pluralism"
     },
     "Cosmopolitan Distributism": {
-      "economics": [
-        "social_distributism",
-        "producerism",
-        "national_distributism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "authority": [
-        "communalism"
-      ],
-      "nation": [
-        "Cosmopolitanism",
-        "individualism",
-        "open_borders"
-      ],
-      "foreign": [
-        "alter_globalism"
-      ],
-      "technology": [
-        "conservationism",
-        "environmentalism",
-        "convivialism"
-      ],
-      "social_control": [
-        "permissivism",
-        "civil_libertarianism"
-      ],
-      "territorial_organization": [
-        "municipalism"
-      ],
-      "philosophy": [
-        "pluralism",
-        "deontology"
-      ]
+      "economics": "social_distributism",
+      "technology": "conservationism",
+      "culture": "social_progressivism",
+      "social_control": "permissivism",
+      "social_change": "social_change",
+      "authority": "communalism",
+      "foreign": "alter_globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "pluralism"
     },
     "Cyber-Federalism": {
-      "economics": [
-        "social_solidarity_economy",
-        "social_market",
-        "producerism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "culture": [
-        "civil_liberalism",
-        "conservative_liberalism"
-      ],
-      "authority": [
-        "digital_democracy",
-        "liquid_democracy"
-      ],
-      "nation": [
-        "communitarianism",
-        "civic_nationalism",
-        "individualism"
-      ],
-      "foreign": [
-        "Realpolitik",
-        "armed_neutrality",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "ecomodernism",
-        "post_industrialism"
-      ],
-      "social_control": [
-        "permissivism",
-        "civil_libertarianism"
-      ],
-      "territorial_organization": [
-        "federalism",
-        "subsidiarity"
-      ],
-      "philosophy": [
-        "pluralism",
-        "deontology",
-        "existentialism",
-        "pragmatism"
-      ],
-      "resource_management": [
-        "negative_income_taxation",
-        "circulus"
-      ]
+      "economics": "social_solidarity_economy",
+      "technology": "ecomodernism",
+      "culture": "conservative_liberalism",
+      "social_control": "permissivism",
+      "social_change": "social_change",
+      "authority": "digital_democracy",
+      "foreign": "Realpolitik",
+      "nation": "communitarianism",
+      "territorial_organization": "federalism",
+      "resource_management": "flat_taxation",
+      "philosophy": "pluralism"
     },
     "Neolibertarianism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "authority": [
-        "minarchism"
-      ],
-      "foreign": [
-        "Interventionism"
-      ],
-      "resource_management": [
-        "flat_taxation",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "nation": [
-        "individualism",
-        "open_borders"
-      ],
-      "philosophy": [
-        "deontology"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "securitism",
+      "social_change": "social_change",
+      "authority": "minarchism",
+      "foreign": "Interventionism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "flat_taxation",
+      "philosophy": "deontology"
     },
     "Libertarian Conservatism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "authority": [
-        "minarchism",
-        "semi_presidential"
-      ],
-      "culture": [
-        "conservatism"
-      ],
-      "nation": [
-        "cultural_nationalism",
-        "individualism"
-      ],
-      "foreign": [
-        "Non_Interventionism",
-        "settlerism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "resource_management": [
-        "flat_taxation",
-        "negative_income_taxation"
-      ],
-      "territorial_organization": [
-        "federalism"
-      ],
-      "philosophy": [
-        "deontology"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "conservatism",
+      "social_control": "civil_libertarianism",
+      "social_change": "revolutionism",
+      "authority": "minarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "flat_taxation",
+      "philosophy": "deontology"
     },
     "National Libertarianism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "authority": [
-        "minarchism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "social_control": [
-        "securitism"
-      ],
-      "resource_management": [
-        "flat_taxation",
-        "negative_income_taxation"
-      ],
-      "philosophy": [
-        "deontology"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "paleoconservatism",
+      "social_control": "securitism",
+      "social_change": "revolutionism",
+      "authority": "minarchism",
+      "foreign": "Isolationism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "flat_taxation",
+      "philosophy": "deontology"
     },
     "Paleolibertarianism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "paleoconservatism"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "territorial_organization": [
-        "confederalism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "deontology"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "paleoconservatism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "minarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "confederalism",
+      "resource_management": "Voluntaryism",
+      "philosophy": "deontology"
     },
     "Dark Enlightenment": {
-      "culture": [
-        "neoreactionaryism"
-      ],
-      "authority": [
-        "neocameralism"
-      ],
-      "technology": [
-        "technocapitalism"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "philosophy": [
-        "social_darwinism"
-      ],
-      "social_change": [
-        "putsch"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technocapitalism",
+      "culture": "neoreactionaryism",
+      "social_control": "securitism",
+      "social_change": "putsch",
+      "authority": "neocameralism",
+      "foreign": "foreign",
+      "nation": "nation",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "social_darwinism"
     },
     "Cyber-Libertarianism": {
-      "social_control": [
-        "civil_libertarianism",
-        "free_speech_absolutism"
-      ],
-      "technology": [
-        "technocapitalism"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "authority": [
-        "minarchism",
-        "liquid_democracy"
-      ],
-      "nation": [
-        "Cosmopolitanism",
-        "individualism"
-      ],
-      "philosophy": [
-        "deontology"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technocapitalism",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "minarchism",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "deontology"
     },
     "Objectivism": {
-      "philosophy": [
-        "egoism",
-        "rationalism",
-        "naturalism"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "authority": [
-        "minarchism",
-        "scientocracy"
-      ],
-      "culture": [
-        "civil_liberalism",
-        "secular_humanism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "social_control": [
-        "free_speech_absolutism"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "laissez_faire",
+      "technology": "industrialism",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "minarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "individualism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Voluntaryism",
+      "philosophy": "egoism"
     },
     "Fusionism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "culture": [
-        "traditionalist_conservatism"
-      ],
-      "authority": [
-        "minarchism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "foreign": [
-        "Interventionism",
-        "containment"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "deontology",
-        "dualism",
-        "idealism"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "laissez_faire",
+      "technology": "industrialism",
+      "culture": "traditionalist_conservatism",
+      "social_control": "civil_libertarianism",
+      "social_change": "revolutionism",
+      "authority": "minarchism",
+      "foreign": "Interventionism",
+      "nation": "civic_nationalism",
+      "territorial_organization": "federalism",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "deontology"
     },
     "Minarcho-Avaritionism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "philosophy": [
-        "egoism"
-      ],
-      "authority": [
-        "minarchism"
-      ],
-      "social_control": [
-        "permissivism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technocapitalism",
+      "culture": "postmodernism",
+      "social_control": "permissivism",
+      "social_change": "social_change",
+      "authority": "minarchism",
+      "foreign": "foreign",
+      "nation": "individualism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Voluntaryism",
+      "philosophy": "egoism"
     },
     "Libertarian Helveticism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "resource_management": [
-        "flat_taxation",
-        "negative_income_taxation"
-      ],
-      "authority": [
-        "referendum_democracy",
-        "anocracy",
-        "presidential",
-        "parliamentary_republic"
-      ],
-      "foreign": [
-        "armed_neutrality"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "territorial_organization": [
-        "confederalism"
-      ],
-      "philosophy": [
-        "pluralism"
-      ],
-      "social_change": [
-        "reformism",
-        "democratization"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "culture",
+      "social_control": "civil_libertarianism",
+      "social_change": "reformism",
+      "authority": "referendum_democracy",
+      "foreign": "armed_neutrality",
+      "nation": "individualism",
+      "territorial_organization": "confederalism",
+      "resource_management": "flat_taxation",
+      "philosophy": "pluralism"
     },
     "Yarvinism": {
-      "economics": [
-        "cameralism",
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "resource_management": [
-        "flat_taxation",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "neoreactionaryism"
-      ],
-      "authority": [
-        "neocameralism"
-      ],
-      "technology": [
-        "instrumentalism",
-        "industrialism"
-      ],
-      "social_control": [
-        "securitism",
-        "disciplinarianism"
-      ],
-      "territorial_organization": [
-        "patchwork"
-      ],
-      "philosophy": [
-        "pragmatism",
-        "social_darwinism"
-      ],
-      "social_change": [
-        "putsch",
-        "secessionism"
-      ]
+      "economics": "cameralism",
+      "technology": "instrumentalism",
+      "culture": "neoreactionaryism",
+      "social_control": "securitism",
+      "social_change": "putsch",
+      "authority": "neocameralism",
+      "foreign": "foreign",
+      "nation": "nation",
+      "territorial_organization": "patchwork",
+      "resource_management": "flat_taxation",
+      "philosophy": "pragmatism"
     },
     "Landianism": {
-      "economics": [
-        "laissez_faire",
-        "countereconomics",
-        "barter_trade"
-      ],
-      "culture": [
-        "neoreactionaryism"
-      ],
-      "authority": [
-        "neocameralism",
-        "polycentrism"
-      ],
-      "technology": [
-        "technocapitalism",
-        "posthumanism"
-      ],
-      "social_control": [
-        "permissivism"
-      ],
-      "territorial_organization": [
-        "patchwork"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "nihilism",
-        "social_darwinism"
-      ],
-      "social_change": [
-        "secessionism"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technocapitalism",
+      "culture": "neoreactionaryism",
+      "social_control": "permissivism",
+      "social_change": "secessionism",
+      "authority": "neocameralism",
+      "foreign": "foreign",
+      "nation": "individualism",
+      "territorial_organization": "patchwork",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "nihilism"
     },
     "Anarcho-Syndicalism": {
-      "economics": [
-        "syndicalism",
-        "producerism",
-        "social_credit"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "territorial_organization": [
-        "confederalism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "existentialism",
-        "materialism",
-        "pluralism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "general_strike"
-      ]
+      "economics": "syndicalism",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "Internationalism",
+      "nation": "individualism",
+      "territorial_organization": "confederalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "existentialism"
     },
     "Platformism": {
-      "authority": [
-        "anarchism"
-      ],
-      "economics": [
-        "communization",
-        "free_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "territorial_organization": [
-        "confederalism"
-      ],
-      "philosophy": [
-        "existentialism",
-        "materialism",
-        "pluralism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "communization",
+      "technology": "technology",
+      "culture": "culture",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "Internationalism",
+      "nation": "individualism",
+      "territorial_organization": "confederalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "existentialism"
     },
     "Left-Agorism": {
-      "economics": [
-        "countereconomics",
-        "barter_trade"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "nation": [
-        "Cosmopolitanism",
-        "individualism",
-        "open_borders"
-      ],
-      "philosophy": [
-        "existentialism",
-        "deontology",
-        "pluralism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "countereconomics",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "alter_globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "existentialism"
     },
     "Lys Noir": {
-      "culture": [
-        "reactionaryism"
-      ],
-      "authority": [
-        "anarcho_monarchism"
-      ],
-      "nation": [
-        "ethnic_nationalism"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "technology": [
-        "neoluddism"
-      ]
+      "economics": "agrarian_socialism",
+      "technology": "neoluddism",
+      "culture": "reactionaryism",
+      "social_control": "legal_moralism",
+      "social_change": "social_change",
+      "authority": "anarcho_monarchism",
+      "foreign": "Isolationism",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "regionalism",
+      "resource_management": "circulus",
+      "philosophy": "idealism"
     },
     "Anarcho-Communism": {
-      "authority": [
-        "anarchism"
-      ],
-      "economics": [
-        "communization",
-        "producerism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "territorial_organization": [
-        "confederalism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "existentialism",
-        "materialism",
-        "pluralism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "insurrectionism"
-      ],
-      "nation": [
-        "open_borders"
-      ]
+      "economics": "communization",
+      "technology": "environmentalism",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "confederalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "existentialism"
     },
     "Solarpunk Anarchism": {
-      "authority": [
-        "anarchism"
-      ],
-      "technology": [
-        "technogaianism",
-        "environmentalism",
-        "convivialism"
-      ],
-      "economics": [
-        "free_socialism"
-      ],
-      "social_control": [
-        "civil_libertarianism",
-        "reputationalism",
-        "social_autonomy"
-      ],
-      "nation": [
-        "Cosmopolitanism"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "philosophy": [
-        "naturalism",
-        "deontology"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "free_socialism",
+      "technology": "technogaianism",
+      "culture": "social_progressivism",
+      "social_control": "permissivism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "alter_globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "naturalism"
     },
     "Christian Anarchism": {
-      "authority": [
-        "anarchism"
-      ],
-      "resource_management": [
-        "Voluntaryism"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "foreign": [
-        "Non_Interventionism",
-        "pacifism"
-      ],
-      "social_control": [
-        "civil_libertarianism",
-        "reputationalism",
-        "rehabilitationism"
-      ],
-      "philosophy": [
-        "idealism",
-        "deontology",
-        "dualism"
-      ],
-      "economics": [
-        "integral_humanism"
-      ]
+      "economics": "utopian_socialism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "reputationalism",
+      "social_change": "insurrectionism",
+      "authority": "anarchism",
+      "foreign": "pacifism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "Voluntaryism",
+      "philosophy": "idealism"
     },
     "Insurrectionary Anarchism": {
-      "authority": [
-        "anarchism"
-      ],
-      "philosophy": [
-        "egoism",
-        "existentialism",
-        "nihilism",
-        "pluralism",
-        "post_structuralism"
-      ],
-      "social_control": [
-        "permissivism",
-        "civil_libertarianism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "insurrectionism"
-      ]
+      "economics": "communization",
+      "technology": "technology",
+      "culture": "postmodernism",
+      "social_control": "permissivism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "alter_globalism",
+      "nation": "individualism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "egoism"
     },
     "Catholic Workerism": {
-      "authority": [
-        "anarchism"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "foreign": [
-        "Non_Interventionism",
-        "pacifism"
-      ],
-      "technology": [
-        "convivialism"
-      ],
-      "social_control": [
-        "reputationalism",
-        "social_autonomy",
-        "rehabilitationism"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism",
-        "deontology",
-        "dualism"
-      ],
-      "economics": [
-        "integral_humanism"
-      ]
+      "economics": "mutual_distributism",
+      "technology": "agrarianism",
+      "culture": "religious_traditionalism",
+      "social_control": "reputationalism",
+      "social_change": "insurrectionism",
+      "authority": "anarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "thomism"
     },
     "Mutualism": {
-      "economics": [
-        "mutualism",
-        "integral_humanism"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "territorial_organization": [
-        "confederalism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "resource_management": [
-        "circulus"
-      ]
+      "economics": "mutualism",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "alter_globalism",
+      "nation": "communitarianism",
+      "territorial_organization": "confederalism",
+      "resource_management": "circulus",
+      "philosophy": "pluralism"
     },
     "Market Anarchism": {
-      "authority": [
-        "anarchism"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "social_control": [
-        "civil_libertarianism",
-        "free_speech_absolutism"
-      ],
-      "economics": [
-        "laissez_faire"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "territorial_organization": [
-        "panarchy"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "deontology",
-        "existentialism",
-        "pluralism"
-      ]
+      "economics": "market_socialism",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "alter_globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "confederalism",
+      "resource_management": "Voluntaryism",
+      "philosophy": "deontology"
     },
     "Mutualist Distributism": {
-      "economics": [
-        "mutual_distributism",
-        "distributism",
-        "producerism",
-        "national_distributism",
-        "social_credit"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "deontology"
-      ]
+      "economics": "mutual_distributism",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "tributary_system",
+      "philosophy": "deontology"
     },
     "Panarchism": {
-      "resource_management": [
-        "Voluntaryism"
-      ],
-      "authority": [
-        "anarchism",
-        "polycentrism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "nation": [
-        "Cosmopolitanism",
-        "individualism"
-      ],
-      "social_control": [
-        "permissivism"
-      ],
-      "territorial_organization": [
-        "patchwork",
-        "panarchy"
-      ],
-      "philosophy": [
-        "pluralism",
-        "existentialism",
-        "deontology"
-      ],
-      "social_change": [
-        "secessionism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "permissivism",
+      "social_change": "secessionism",
+      "authority": "polycentrism",
+      "foreign": "Non_Interventionism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "patchwork",
+      "resource_management": "Voluntaryism",
+      "philosophy": "pluralism"
     },
     "Geoanarchism": {
-      "resource_management": [
-        "lvt",
-        "negative_income_taxation"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "deontology"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "municipalism",
+      "resource_management": "lvt",
+      "philosophy": "deontology"
     },
     "Green Anarchism": {
-      "authority": [
-        "anarchism"
-      ],
-      "technology": [
-        "environmentalism",
-        "conservationism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "economics": [
-        "free_socialism",
-        "integral_humanism"
-      ],
-      "foreign": [
-        "alter_globalism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "monism",
-        "naturalism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "insurrectionism"
-      ]
+      "economics": "free_socialism",
+      "technology": "conservationism",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "alter_globalism",
+      "nation": "communitarianism",
+      "territorial_organization": "confederalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "monism"
     },
     "Anarcho-Primitivism": {
-      "technology": [
-        "primitivism",
-        "neoluddism"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "nation": [
-        "Tribalism"
-      ],
-      "territorial_organization": [
-        "anti_organizationalism"
-      ],
-      "philosophy": [
-        "naturalism",
-        "post_structuralism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "insurrectionism"
-      ]
+      "economics": "free_socialism",
+      "technology": "primitivism",
+      "culture": "futurism",
+      "social_control": "permissivism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "Isolationism",
+      "nation": "Tribalism",
+      "territorial_organization": "anti_organizationalism",
+      "resource_management": "resource_management",
+      "philosophy": "naturalism"
     },
     "Post-Anarchism": {
-      "culture": [
-        "postmodernism"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "social_control": [
-        "permissivism",
-        "civil_libertarianism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "pluralism",
-        "existentialism",
-        "deontology",
-        "skepticism",
-        "relativism",
-        "post_structuralism"
-      ]
+      "economics": "free_socialism",
+      "technology": "technology",
+      "culture": "postmodernism",
+      "social_control": "permissivism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "alter_globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "confederalism",
+      "resource_management": "resource_management",
+      "philosophy": "pluralism"
     },
     "Post-left": {
-      "authority": [
-        "anarchism"
-      ],
-      "philosophy": [
-        "egoism",
-        "amoralism",
-        "existentialism",
-        "nihilism",
-        "pluralism",
-        "relativism",
-        "post_structuralism"
-      ],
-      "culture": [
-        "postmodernism"
-      ],
-      "social_control": [
-        "permissivism",
-        "civil_libertarianism"
-      ],
-      "territorial_organization": [
-        "anti_organizationalism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "insurrectionism"
-      ]
+      "economics": "communization",
+      "technology": "neoluddism",
+      "culture": "postmodernism",
+      "social_control": "permissivism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "foreign",
+      "nation": "individualism",
+      "territorial_organization": "anti_organizationalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "egoism"
     },
     "Anarcho-Transhumanism": {
-      "authority": [
-        "anarchism"
-      ],
-      "technology": [
-        "transhumanism"
-      ],
-      "social_control": [
-        "permissivism",
-        "civil_libertarianism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "existentialism",
-        "deontology"
-      ]
+      "economics": "free_socialism",
+      "technology": "transhumanism",
+      "culture": "social_progressivism",
+      "social_control": "permissivism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "foreign",
+      "nation": "individualism",
+      "territorial_organization": "confederalism",
+      "resource_management": "resource_management",
+      "philosophy": "existentialism"
     },
     "Ego-Communism": {
-      "philosophy": [
-        "egoism",
-        "amoralism",
-        "existentialism",
-        "nihilism"
-      ],
-      "economics": [
-        "communization"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "social_control": [
-        "permissivism"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "insurrectionism"
-      ]
+      "economics": "communization",
+      "technology": "technology",
+      "culture": "postmodernism",
+      "social_control": "permissivism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "alter_globalism",
+      "nation": "individualism",
+      "territorial_organization": "municipalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "egoism"
     },
     "National-Anarchism": {
-      "authority": [
-        "anarchism"
-      ],
-      "nation": [
-        "Tribalism",
-        "ethnic_nationalism"
-      ],
-      "culture": [
-        "perennial_traditionalism"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "distributism",
+      "technology": "neoluddism",
+      "culture": "perennial_traditionalism",
+      "social_control": "legal_moralism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "Isolationism",
+      "nation": "Tribalism",
+      "territorial_organization": "municipalism",
+      "resource_management": "resource_management",
+      "philosophy": "idealism"
     },
     "Ego-Mutualism": {
-      "economics": [
-        "mutualism",
-        "barter_trade"
-      ],
-      "culture": [
-        "postmodernism",
-        "civil_liberalism"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "philosophy": [
-        "egoism",
-        "amoralism",
-        "existentialism",
-        "pluralism",
-        "nihilism"
-      ],
-      "foreign": [
-        "alter_globalism",
-        "Non_Interventionism"
-      ],
-      "social_control": [
-        "permissivism",
-        "civil_libertarianism"
-      ],
-      "territorial_organization": [
-        "municipalism",
-        "confederalism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "resource_management": [
-        "circulus"
-      ]
+      "economics": "mutualism",
+      "technology": "technology",
+      "culture": "postmodernism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "alter_globalism",
+      "nation": "individualism",
+      "territorial_organization": "municipalism",
+      "resource_management": "circulus",
+      "philosophy": "egoism"
     },
     "Anarcho-Capitalism": {
-      "authority": [
-        "anarchism",
-        "polycentrism"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "social_control": [
-        "civil_libertarianism",
-        "free_speech_absolutism"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "territorial_organization": [
-        "panarchy"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "deontology",
-        "existentialism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "confederalism",
+      "resource_management": "Voluntaryism",
+      "philosophy": "deontology"
     },
     "Hoppeanism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "negative_income_taxation"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "nation": [
-        "communitarianism",
-        "individualism"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "territorial_organization": [
-        "patchwork"
-      ],
-      "social_change": [
-        "secessionism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "paleoconservatism",
+      "social_control": "disciplinarianism",
+      "social_change": "secessionism",
+      "authority": "anarcho_monarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "communitarianism",
+      "territorial_organization": "patchwork",
+      "resource_management": "Voluntaryism",
+      "philosophy": "deontology"
     },
     "Bleeding-Heart Anarcho-Capitalism": {
-      "authority": [
-        "anarchism"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "social_progressivism"
-      ],
-      "nation": [
-        "Cosmopolitanism",
-        "individualism"
-      ],
-      "foreign": [
-        "Globalism",
-        "neo_colonialism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "deontology"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "civil_resistance",
+      "authority": "anarchism",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "confederalism",
+      "resource_management": "Voluntaryism",
+      "philosophy": "deontology"
     },
     "Traditionalist Anarcho-Distributism": {
-      "economics": [
-        "distributism",
-        "producerism",
-        "national_distributism",
-        "social_credit",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Voluntaryism"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "nation": [
-        "communitarianism"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism",
-        "deontology"
-      ]
+      "economics": "distributism",
+      "technology": "neoluddism",
+      "culture": "religious_traditionalism",
+      "social_control": "legal_moralism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "Voluntaryism",
+      "philosophy": "thomism"
     },
     "Crypto-Anarchism": {
-      "economics": [
-        "countereconomics",
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "social_control": [
-        "civil_libertarianism",
-        "free_speech_absolutism"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "technology": [
-        "technocapitalism"
-      ],
-      "nation": [
-        "Cosmopolitanism",
-        "individualism"
-      ],
-      "philosophy": [
-        "deontology",
-        "existentialism",
-        "pluralism"
-      ]
+      "economics": "countereconomics",
+      "technology": "technocapitalism",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "Globalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Voluntaryism",
+      "philosophy": "deontology"
     },
     "Avaritionism": {
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "philosophy": [
-        "egoism",
-        "amoralism",
-        "existentialism",
-        "nihilism",
-        "social_darwinism"
-      ],
-      "authority": [
-        "anarchism",
-        "polycentrism"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "negative_income_taxation"
-      ],
-      "technology": [
-        "technocapitalism"
-      ],
-      "social_control": [
-        "permissivism"
-      ],
-      "territorial_organization": [
-        "panarchy"
-      ],
-      "nation": [
-        "individualism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technocapitalism",
+      "culture": "postmodernism",
+      "social_control": "permissivism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "foreign",
+      "nation": "individualism",
+      "territorial_organization": "panarchy",
+      "resource_management": "Voluntaryism",
+      "philosophy": "egoism"
     },
     "Autarchism": {
-      "philosophy": [
-        "egoism",
-        "existentialism",
-        "deontology"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "negative_income_taxation"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "nation": [
-        "individualism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "Isolationism",
+      "nation": "individualism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "Voluntaryism",
+      "philosophy": "egoism"
     },
     "Free-Market Anarcho-Distributism": {
-      "economics": [
-        "free_market_distributism",
-        "laissez_faire",
-        "distributism",
-        "producerism",
-        "national_distributism",
-        "barter_trade",
-        "social_credit"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "negative_income_taxation"
-      ],
-      "authority": [
-        "anarchism"
-      ],
-      "nation": [
-        "communitarianism",
-        "individualism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "philosophy": [
-        "deontology"
-      ]
+      "economics": "free_market_distributism",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "anarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "communitarianism",
+      "territorial_organization": "municipalism",
+      "resource_management": "Voluntaryism",
+      "philosophy": "deontology"
     },
     "Agorism": {
-      "economics": [
-        "countereconomics",
-        "barter_trade"
-      ],
-      "resource_management": [
-        "Voluntaryism"
-      ],
-      "culture": [
-        "civil_liberalism"
-      ],
-      "authority": [
-        "anarchism",
-        "polycentrism"
-      ],
-      "philosophy": [
-        "egoism",
-        "existentialism",
-        "deontology",
-        "pluralism"
-      ],
-      "nation": [
-        "Cosmopolitanism",
-        "individualism"
-      ],
-      "foreign": [
-        "Non_Interventionism"
-      ],
-      "social_control": [
-        "permissivism",
-        "civil_libertarianism"
-      ],
-      "territorial_organization": [
-        "confederalism",
-        "panarchy"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "countereconomics",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "Non_Interventionism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "confederalism",
+      "resource_management": "Voluntaryism",
+      "philosophy": "egoism"
     },
     "Left-Accelerationism": {
-      "technology": [
-        "prometheanism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "foreign": [
-        "Internationalism"
-      ],
-      "culture": [
-        "social_progressivism",
-        "futurism"
-      ],
-      "philosophy": [
-        "materialism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "free_socialism",
+      "technology": "prometheanism",
+      "culture": "social_progressivism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "digital_democracy",
+      "foreign": "Internationalism",
+      "nation": "open_borders",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "materialism"
     },
     "Right-Accelerationism": {
-      "technology": [
-        "technocapitalism"
-      ],
-      "economics": [
-        "laissez_faire"
-      ],
-      "territorial_organization": [
-        "patchwork"
-      ],
-      "culture": [
-        "futurism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "nihilism",
-        "social_darwinism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "secessionism"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "countereconomics",
+      "technology": "technocapitalism",
+      "culture": "postmodernism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "foreign",
+      "nation": "individualism",
+      "territorial_organization": "patchwork",
+      "resource_management": "Voluntaryism",
+      "philosophy": "nihilism"
     },
     "Effective Accelerationism": {
-      "technology": [
-        "technocapitalism",
-        "prometheanism",
-        "extropianism"
-      ],
-      "economics": [
-        "laissez_faire",
-        "barter_trade"
-      ],
-      "culture": [
-        "futurism"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "rationalism"
-      ],
-      "resource_management": [
-        "negative_income_taxation"
-      ]
+      "economics": "laissez_faire",
+      "technology": "extropianism",
+      "culture": "progressivism",
+      "social_control": "social_control",
+      "social_change": "social_change",
+      "authority": "minarchism",
+      "foreign": "foreign",
+      "nation": "individualism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "utilitarianism"
     },
     "Unconditional Accelerationism": {
-      "technology": [
-        "techno_fatalism",
-        "technocapitalism"
-      ],
-      "philosophy": [
-        "amoralism",
-        "nihilism",
-        "social_darwinism"
-      ],
-      "culture": [
-        "futurism"
-      ],
-      "social_change": [
-        "revolutionism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "techno_fatalism",
+      "culture": "postmodernism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "foreign",
+      "nation": "nation",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "resource_management",
+      "philosophy": "amoralism"
     },
     "Neo-Libertarian Falangism": {
-      "economics": [
-        "yellow_socialism"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "authority": [
-        "minarchism"
-      ],
-      "nation": [
-        "ethnic_nationalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ]
+      "economics": "yellow_socialism",
+      "technology": "industrialism",
+      "culture": "religious_traditionalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "social_change",
+      "authority": "minarchism",
+      "foreign": "Imperialism",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "resource_management",
+      "philosophy": "idealism"
     },
     "Ingsoc": {
-      "economics": [
-        "state_socialism"
-      ],
-      "authority": [
-        "partocracy",
-        "evil_statism"
-      ],
-      "social_control": [
-        "totalism",
-        "mass_surveillance"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "philosophy": [
-        "idealism",
-        "monism"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "postmodernism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "partocracy",
+      "foreign": "Imperialism",
+      "nation": "individualism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "idealism"
     },
     "Neo-Bolshevism": {
-      "economics": [
-        "state_socialism",
-        "producerism",
-        "social_credit"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "authority": [
-        "partocracy",
-        "evil_statism",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "totalism"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "philosophy": [
-        "materialism",
-        "monism"
-      ]
+      "economics": "state_socialism",
+      "technology": "industrialism",
+      "culture": "culture",
+      "social_control": "totalism",
+      "social_change": "insurrectionism",
+      "authority": "partocracy",
+      "foreign": "Imperialism",
+      "nation": "individualism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "materialism"
     },
     "Obliteration of the Self": {
-      "social_control": [
-        "totalism"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "authority": [
-        "ethical_statism",
-        "partocracy",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential",
-        "parliamentary_republic"
-      ],
-      "economics": [
-        "state_socialism"
-      ],
-      "philosophy": [
-        "monism"
-      ]
+      "economics": "state_socialism",
+      "technology": "technology",
+      "culture": "alternative_modernism",
+      "social_control": "totalism",
+      "social_change": "secessionism",
+      "authority": "ethical_statism",
+      "foreign": "Imperialism",
+      "nation": "individualism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "resource_management",
+      "philosophy": "monism"
     },
     "World State Fordism": {
-      "economics": [
-        "state_capitalism"
-      ],
-      "authority": [
-        "technocracy",
-        "noocracy",
-        "scientocracy"
-      ],
-      "foreign": [
-        "Globalism"
-      ],
-      "technology": [
-        "transhumanism"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "philosophy": [
-        "positivism",
-        "utilitarianism",
-        "naturalism",
-        "materialism"
-      ]
+      "economics": "state_capitalism",
+      "technology": "transhumanism",
+      "culture": "culture",
+      "social_control": "disciplinarianism",
+      "social_change": "secessionism",
+      "authority": "technocracy",
+      "foreign": "Globalism",
+      "nation": "individualism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "resource_management",
+      "philosophy": "positivism"
     },
     "Gileadism": {
-      "authority": [
-        "theocracy"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "nation": [
-        "religious_nationalism",
-        "dynastic_loyalty"
-      ],
-      "social_control": [
-        "totalism",
-        "securitism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "idealism",
-        "dualism"
-      ],
-      "economics": [
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "integral_humanism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "theocracy",
+      "foreign": "foreign",
+      "nation": "religious_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "idealism"
     },
     "One State Benefactorism": {
-      "social_control": [
-        "totalism",
-        "mass_surveillance"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "authority": [
-        "technocracy",
-        "autocracy",
-        "evil_statism",
-        "kratocracy",
-        "noocracy",
-        "anocracy",
-        "scientocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "technology": [
-        "prometheanism"
-      ],
-      "philosophy": [
-        "positivism",
-        "rationalism",
-        "utilitarianism",
-        "monism"
-      ]
+      "economics": "state_capitalism",
+      "technology": "industrialism",
+      "culture": "religious_traditionalism",
+      "social_control": "disciplinarianism",
+      "social_change": "secessionism",
+      "authority": "absolute",
+      "foreign": "Isolationism",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "resource_management",
+      "philosophy": "positivism"
     },
     "Cyberpunk Corpostatism": {
-      "economics": [
-        "laissez_faire",
-        "corporatocracy",
-        "state_corporatism",
-        "barter_trade"
-      ],
-      "authority": [
-        "neocameralism",
-        "oligarchy",
-        "kratocracy"
-      ],
-      "technology": [
-        "technocapitalism",
-        "transhumanism"
-      ],
-      "social_control": [
-        "securitism",
-        "mass_surveillance"
-      ],
-      "resource_management": [
-        "regressive_taxation",
-        "negative_income_taxation"
-      ],
-      "philosophy": [
-        "materialism",
-        "pragmatism",
-        "social_darwinism"
-      ]
+      "economics": "laissez_faire",
+      "technology": "technocapitalism",
+      "culture": "culture",
+      "social_control": "securitism",
+      "social_change": "revolutionism",
+      "authority": "neocameralism",
+      "foreign": "foreign",
+      "nation": "nation",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "regressive_taxation",
+      "philosophy": "materialism"
     },
     "Fireman Statism": {
-      "authority": [
-        "autocracy",
-        "evil_statism",
-        "kratocracy",
-        "anocracy",
-        "presidential",
-        "semi_presidential"
-      ],
-      "social_control": [
-        "totalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "utilitarianism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "scientific_socialism",
+      "technology": "technology",
+      "culture": "civil_liberalism",
+      "social_control": "totalism",
+      "social_change": "insurrectionism",
+      "authority": "autocracy",
+      "foreign": "foreign",
+      "nation": "individualism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "utilitarianism"
     },
     "Soylentism": {
-      "economics": [
-        "state_capitalism",
-        "producerism",
-        "social_credit"
-      ],
-      "culture": [
-        "reactionary_modernism"
-      ],
-      "authority": [
-        "autocracy",
-        "kratocracy",
-        "semi_presidential"
-      ],
-      "foreign": [
-        "Isolationism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "totalism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "philosophy": [
-        "utilitarianism",
-        "materialism",
-        "social_darwinism"
-      ],
-      "resource_management": [
-        "tributary_system"
-      ]
+      "economics": "state_capitalism",
+      "technology": "industrialism",
+      "culture": "reactionary_modernism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "Isolationism",
+      "nation": "restrictionism",
+      "territorial_organization": "centralism",
+      "resource_management": "tributary_system",
+      "philosophy": "utilitarianism"
     },
     "Burgundian System": {
-      "economics": [
-        "state_socialism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "culture": [
-        "reactionary_modernism"
-      ],
-      "authority": [
-        "stratocracy",
-        "evil_statism",
-        "kratocracy"
-      ],
-      "nation": [
-        "racial_nationalism"
-      ],
-      "foreign": [
-        "Isolationism"
-      ],
-      "technology": [
-        "techno_fatalism"
-      ],
-      "social_control": [
-        "totalism"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "philosophy": [
-        "monism",
-        "stoicism",
-        "social_darwinism"
-      ]
+      "economics": "state_socialism",
+      "technology": "techno_fatalism",
+      "culture": "reactionary_modernism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "stratocracy",
+      "foreign": "Isolationism",
+      "nation": "racial_nationalism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "monism"
     },
     "Russian Imperial Cult": {
-      "economics": [
-        "state_capitalism",
-        "integral_humanism"
-      ],
-      "resource_management": [
-        "Confiscatory_Taxation",
-        "tributary_system"
-      ],
-      "culture": [
-        "religious_traditionalism"
-      ],
-      "authority": [
-        "absolute",
-        "theocracy"
-      ],
-      "nation": [
-        "ethnic_nationalism",
-        "dynastic_loyalty"
-      ],
-      "foreign": [
-        "Isolationism",
-        "settlerism"
-      ],
-      "technology": [
-        "industrialism"
-      ],
-      "social_control": [
-        "disciplinarianism"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "philosophy": [
-        "idealism",
-        "stoicism"
-      ]
+      "economics": "state_capitalism",
+      "technology": "industrialism",
+      "culture": "religious_traditionalism",
+      "social_control": "disciplinarianism",
+      "social_change": "revolutionism",
+      "authority": "absolute",
+      "foreign": "Isolationism",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "Confiscatory_Taxation",
+      "philosophy": "idealism"
     },
     "Nihilist Anarchism": {
-      "authority": [
-        "anarchism"
-      ],
-      "territorial_organization": [
-        "anti_organizationalism"
-      ],
-      "social_control": [
-        "civil_libertarianism"
-      ],
-      "nation": [
-        "individualism"
-      ],
-      "philosophy": [
-        "nihilism",
-        "existentialism",
-        "post_structuralism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "insurrectionism"
-      ]
+      "economics": "scientific_socialism",
+      "technology": "technology",
+      "culture": "religious_traditionalism",
+      "social_control": "civil_libertarianism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "foreign",
+      "nation": "individualism",
+      "territorial_organization": "anti_organizationalism",
+      "resource_management": "tributary_system",
+      "philosophy": "nihilism"
     },
     "Paetel's National Bolshevism": {
-      "economics": [
-        "state_socialism",
-        "scientific_socialism"
-      ],
-      "authority": [
-        "councilism"
-      ],
-      "nation": [
-        "cultural_nationalism"
-      ],
-      "foreign": [
-        "alter_globalism",
-        "irredentism",
-        "settlerism"
-      ],
-      "resource_management": [
-        "collective_distribution",
-        "circulus"
-      ],
-      "culture": [
-        "alternative_modernism"
-      ],
-      "philosophy": [
-        "materialism",
-        "monism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "evolutionism"
-      ]
+      "economics": "state_socialism",
+      "technology": "technology",
+      "culture": "alternative_modernism",
+      "social_control": "social_control",
+      "social_change": "revolutionism",
+      "authority": "councilism",
+      "foreign": "alter_globalism",
+      "nation": "cultural_nationalism",
+      "territorial_organization": "territorial_organization",
+      "resource_management": "collective_distribution",
+      "philosophy": "materialism"
     },
     "National Radicalism": {
       "economics": "corporatism",
-      "technology": "industrialism",
+      "technology": "instrumentalism",
       "culture": "religious_traditionalism",
       "social_control": "legal_moralism",
       "social_change": "military_coup",
@@ -7802,166 +3523,60 @@ const GUIDED_ASSIGNMENTS = {
       "foreign": "settlerism",
       "nation": "ethnic_nationalism",
       "territorial_organization": "centralism",
-      "resource_management": "state_enterprise_revenue",
+      "resource_management": "tariff_funding",
       "philosophy": "thomism"
     },
     "Anarcho-Fascism": {
-      "territorial_organization": [
-        "patchwork",
-        "subsidiarity",
-        "confederalism"
-      ],
-      "nation": [
-        "Tribalism",
-        "civilizationism",
-        "communitarianism"
-      ],
-      "foreign": [
-        "armed_neutrality"
-      ],
-      "authority": [
-        "anarchism",
-        "ethical_statism",
-        "kratocracy"
-      ],
-      "economics": [
-        "mutualism",
-        "corporatism",
-        "laissez_faire",
-        "barter_trade",
-        "integral_humanism"
-      ],
-      "philosophy": [
-        "idealism"
-      ],
-      "social_change": [
-        "secessionism"
-      ],
-      "resource_management": [
-        "negative_income_taxation",
-        "circulus"
-      ]
+      "economics": "mutualism",
+      "technology": "technology",
+      "culture": "traditionalist_conservatism",
+      "social_control": "social_control",
+      "social_change": "secessionism",
+      "authority": "anarchism",
+      "foreign": "armed_neutrality",
+      "nation": "Tribalism",
+      "territorial_organization": "patchwork",
+      "resource_management": "negative_income_taxation",
+      "philosophy": "idealism"
     },
     "Gigaism": {
-      "economics": [
-        "laissez_faire",
-        "countereconomics",
-        "barter_trade"
-      ],
-      "technology": [
-        "primitivism",
-        "neoluddism"
-      ],
-      "culture": [
-        "postmodernism",
-        "reactionary_modernism"
-      ],
-      "social_control": [
-        "permissivism",
-        "free_speech_absolutism"
-      ],
-      "social_change": [
-        "revolutionism",
-        "general_strike"
-      ],
-      "authority": [
-        "anarchism",
-        "anarcho_monarchism"
-      ],
-      "foreign": [
-        "Realpolitik",
-        "mercantilism"
-      ],
-      "nation": [
-        "racial_nationalism",
-        "multiculturalism"
-      ],
-      "territorial_organization": [
-        "confederalism",
-        "anti_organizationalism"
-      ],
-      "resource_management": [
-        "Voluntaryism",
-        "state_enterprise_revenue",
-        "negative_income_taxation"
-      ],
-      "philosophy": [
-        "virtue_ethics"
-      ]
+      "economics": "laissez_faire",
+      "technology": "primitivism",
+      "culture": "postmodernism",
+      "social_control": "permissivism",
+      "social_change": "revolutionism",
+      "authority": "anarchism",
+      "foreign": "Realpolitik",
+      "nation": "racial_nationalism",
+      "territorial_organization": "confederalism",
+      "resource_management": "Voluntaryism",
+      "philosophy": "virtue_ethics"
     },
     "TikTokianism": {
-      "economics": [
-        "pornocracy"
-      ],
-      "culture": [
-        "abortionism"
-      ],
-      "authority": [
-        "evil_statism"
-      ],
-      "resource_management": [
-        "regressive_taxation"
-      ],
-      "nation": [
-        "racial_nationalism"
-      ],
-      "foreign": [
-        "Imperialism",
-        "settlerism",
-        "neo_colonialism"
-      ],
-      "technology": [
-        "technocapitalism"
-      ],
-      "social_control": [
-        "totalism"
-      ],
-      "territorial_organization": [
-        "hypercentralism"
-      ],
-      "social_change": [
-        "reformism"
-      ],
-      "philosophy": [
-        "social_darwinism"
-      ]
+      "economics": "pornocracy",
+      "technology": "technocapitalism",
+      "culture": "abortionism",
+      "social_control": "totalism",
+      "social_change": "reformism",
+      "authority": "evil_statism",
+      "foreign": "Imperialism",
+      "nation": "racial_nationalism",
+      "territorial_organization": "hypercentralism",
+      "resource_management": "regressive_taxation",
+      "philosophy": "social_darwinism"
     },
     "Tsarist Socialism": {
-      "philosophy": [
-        "byzantinism"
-      ],
-      "culture": [
-        "religious_traditionalism",
-        "traditionalist_conservatism",
-        "perennial_traditionalism"
-      ],
-      "authority": [
-        "absolute",
-        "autocracy"
-      ],
-      "nation": [
-        "civilizationism",
-        "dynastic_loyalty"
-      ],
-      "economics": [
-        "feudalism",
-        "guild_socialism"
-      ],
-      "social_control": [
-        "disciplinarianism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "social_change": [
-        "restorationism"
-      ],
-      "resource_management": [
-        "collective_distribution"
-      ],
-      "foreign": [
-        "Imperialism"
-      ]
+      "economics": "feudalism",
+      "technology": "conservationism",
+      "culture": "religious_traditionalism",
+      "social_control": "disciplinarianism",
+      "social_change": "restorationism",
+      "authority": "absolute",
+      "foreign": "Imperialism",
+      "nation": "civilizationism",
+      "territorial_organization": "centralism",
+      "resource_management": "collective_distribution",
+      "philosophy": "byzantinism"
     }
   }
 };
