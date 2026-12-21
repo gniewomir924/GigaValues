@@ -16,16 +16,22 @@
         #results-container { display: grid; grid-template-columns: repeat(3, 140px); justify-content: center; gap: 24px 30px; margin: 10px 0 25px; width: 100%; box-sizing: border-box; }
         @media (max-width: 560px) { #results-container { grid-template-columns: repeat(3, 1fr); gap: 18px 10px; } }
         .results-instruction { text-align: center; opacity: .75; margin: 18px 0 0; }
-        .all-ideologies { width: min(900px, 100%); margin: 28px auto 0; }
-        .ideology-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; margin-top: 14px; }
-        .ideology-entry { border: 1px solid var(--border-color, #555); border-radius: 10px; overflow: hidden; }
-        .ideology-entry > button { width: 100%; text-align: left; margin: 0; border-radius: 0; }
-        .ideology-values { display: none; padding: 10px; border-top: 1px solid var(--border-color, #555); }
-        .ideology-values.open { display: block; }
-        .ideology-value { display: flex; align-items: center; gap: 9px; padding: 5px 0; font-size: .9rem; }
-        .ideology-value img { width: 30px; height: 30px; object-fit: contain; flex: 0 0 30px; }
+        .all-ideologies { width: 100%; margin: 28px auto 0; }
+        .guided-ideology-group { width: 100%; margin: 0 0 34px; }
+        .guided-ideology-group h3 { font-size: 1.5rem; color: var(--accent-primary); margin: 0 0 12px; border-bottom: 1px solid var(--accent-soft); padding-bottom: 8px; }
+        .guided-ideology-bubbles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .guided-ideology-bubble { border: 0; cursor: pointer; font-size: 1.1rem; margin: 3px; padding: 10px 25px; }
+        .guided-ideology-bubble.selected { outline: 3px solid var(--text-primary); outline-offset: 3px; }
+        .guided-profile-panel { display: none; margin: 18px 0 30px; padding: 18px; width: 100%; box-sizing: border-box; border: 1px solid var(--border-color); border-radius: 18px; background: var(--card-bg); }
+        .guided-profile-panel.open { display: block; }
+        .guided-profile-panel h3 { margin: 0 0 14px; text-align: left; }
+        .guided-profile-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+        .ideology-value { display: flex; align-items: center; gap: 9px; padding: 8px; border: 1px solid var(--border-color); border-radius: 10px; font-size: .9rem; }
+        .ideology-value img { width: 38px; height: 38px; object-fit: contain; flex: 0 0 38px; }
         .ideology-value small { display: block; opacity: .65; font-size: .75rem; }
-        .ideology-search { width: 100%; max-width: 460px; box-sizing: border-box; margin: 10px auto; display: block; }
+        .ideology-search { width: 100%; max-width: 460px; box-sizing: border-box; margin: 10px auto 22px; display: block; }
+        @media (max-width: 800px) { .guided-ideology-bubble { font-size: .88rem; padding: 8px 18px; margin: 3px; } .guided-profile-values { grid-template-columns: 1fr 1fr; gap: 7px; } }
+        @media (max-width: 420px) { .guided-profile-values { grid-template-columns: 1fr; } }
         .mode-badge { margin-left: 8px; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--bg-color); font-size: .8rem; font-weight: 700; }
     </style>
 </head>
@@ -59,9 +65,13 @@
 
                 <section class="all-ideologies">
                     <h2>All ideologies</h2>
-                    <p class="intro-text">Select an ideology to reveal its complete Guided Path profile: one assigned value in each of the 11 categories.</p>
+                    <p class="intro-text">Ideologies are grouped by political category, just like the All Ideologies page. Tap any ideology to reveal its 11 assigned Guided Path values.</p>
                     <input id="ideology-search" class="ideology-search" type="search" placeholder="Search ideologies..." aria-label="Search ideologies">
-                    <div id="all-ideologies-list" class="ideology-list"></div>
+                    <div id="all-ideologies-list"></div>
+                    <section id="guided-profile-panel" class="guided-profile-panel" aria-live="polite">
+                        <h3 id="guided-profile-title"></h3>
+                        <div id="guided-profile-values" class="guided-profile-values"></div>
+                    </section>
                 </section>
 
                 <div id="buttons" style="margin-top: 30px;">
@@ -115,48 +125,83 @@
             function renderAllIdeologies(allRanked) {
                 const list = document.getElementById('all-ideologies-list');
                 const search = document.getElementById('ideology-search');
+                const panel = document.getElementById('guided-profile-panel');
+                const panelTitle = document.getElementById('guided-profile-title');
+                const panelValues = document.getElementById('guided-profile-values');
                 if (!list || typeof GUIDED_ASSIGNMENTS === 'undefined') return;
+
+                const rankedByName = new Map(allRanked.map(item => [item.label, item]));
+                let selectedName = null;
+
+                function showProfile(name) {
+                    if (selectedName === name) {
+                        selectedName = null;
+                        panel.classList.remove('open');
+                        list.querySelectorAll('.guided-ideology-bubble').forEach(button => button.classList.remove('selected'));
+                        return;
+                    }
+                    selectedName = name;
+                    const profile = GUIDED_ASSIGNMENTS.assignments[name] || {};
+                    const ranked = rankedByName.get(name);
+                    panelTitle.textContent = name + (ranked ? ' · ' + ranked.matched + '/' + ranked.total + ' matches' : '');
+                    panelValues.innerHTML = '';
+                    GUIDED_ASSIGNMENTS.categories.forEach(category => {
+                        const value = profile[category];
+                        const line = document.createElement('div');
+                        line.className = 'ideology-value';
+                        if (value) {
+                            const img = document.createElement('img');
+                            img.src = 'icons/' + category + '/' + value + '.svg';
+                            img.alt = '';
+                            img.onerror = () => { img.style.display = 'none'; };
+                            line.appendChild(img);
+                        }
+                        const copy = document.createElement('div');
+                        const categoryName = document.createElement('small');
+                        categoryName.textContent = categoryTitles[category] || category;
+                        const valueName = document.createElement('strong');
+                        valueName.textContent = value ? HV.nameOf(category, value) : 'Unassigned';
+                        copy.append(categoryName, valueName);
+                        line.appendChild(copy);
+                        panelValues.appendChild(line);
+                    });
+                    panel.classList.add('open');
+                    list.querySelectorAll('.guided-ideology-bubble').forEach(button => {
+                        button.classList.toggle('selected', button.dataset.ideology === name);
+                    });
+                }
+
                 function draw() {
                     const query = (search.value || '').trim().toLowerCase();
                     list.innerHTML = '';
-                    allRanked.filter(item => item.label.toLowerCase().includes(query)).forEach((item, index) => {
-                        const entry = document.createElement('div');
-                        entry.className = 'ideology-entry';
-                        const toggle = document.createElement('button');
-                        toggle.type = 'button';
-                        toggle.textContent = item.label + ' · ' + item.matched + '/' + item.total;
-                        toggle.setAttribute('aria-expanded', 'false');
-                        const values = document.createElement('div');
-                        values.className = 'ideology-values';
-                        const profile = GUIDED_ASSIGNMENTS.assignments[item.label] || {};
-                        GUIDED_ASSIGNMENTS.categories.forEach(category => {
-                            const value = profile[category];
-                            const line = document.createElement('div');
-                            line.className = 'ideology-value';
-                            if (value) {
-                                const img = document.createElement('img');
-                                img.src = 'icons/' + category + '/' + value + '.svg';
-                                img.alt = '';
-                                img.onerror = () => { img.style.display = 'none'; };
-                                line.appendChild(img);
-                            }
-                            const copy = document.createElement('div');
-                            const categoryName = document.createElement('small');
-                            categoryName.textContent = categoryTitles[category] || category;
-                            const valueName = document.createElement('strong');
-                            valueName.textContent = value ? HV.nameOf(category, value) : 'Unassigned';
-                            copy.append(categoryName, valueName);
-                            line.appendChild(copy);
-                            values.appendChild(line);
+                    for (const [groupName, names] of Object.entries(ideologyGroups)) {
+                        const matches = names.filter(name => rankedByName.has(name) && name.toLowerCase().includes(query));
+                        if (!matches.length) continue;
+                        const section = document.createElement('section');
+                        section.className = 'guided-ideology-group';
+                        const heading = document.createElement('h3');
+                        heading.textContent = groupName;
+                        const bubbles = document.createElement('div');
+                        bubbles.className = 'guided-ideology-bubbles';
+                        matches.forEach(name => {
+                            const item = rankedByName.get(name);
+                            const bubble = document.createElement('button');
+                            bubble.type = 'button';
+                            bubble.className = 'label-bubble guided-ideology-bubble' + (selectedName === name ? ' selected' : '');
+                            bubble.dataset.ideology = name;
+                            bubble.style.backgroundColor = labelColors[name] || '#7a7a7a';
+                            bubble.textContent = name + ' · ' + item.matched + '/' + item.total;
+                            bubble.addEventListener('click', () => showProfile(name));
+                            bubbles.appendChild(bubble);
                         });
-                        toggle.addEventListener('click', () => {
-                            const open = values.classList.toggle('open');
-                            toggle.setAttribute('aria-expanded', String(open));
-                        });
-                        entry.append(toggle, values);
-                        list.appendChild(entry);
-                    });
+                        section.append(heading, bubbles);
+                        list.appendChild(section);
+                    }
                     if (!list.children.length) list.textContent = 'No ideologies found.';
+                    if (selectedName && !rankedByName.has(selectedName)) {
+                        selectedName = null;
+                        panel.classList.remove('open');
+                    }
                 }
                 search.addEventListener('input', draw);
                 draw();
