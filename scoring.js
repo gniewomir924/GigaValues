@@ -514,13 +514,14 @@ const HV = (function () {
                 const allowed = Array.isArray(profile[category]) ? profile[category] : [profile[category]];
                 if (allowed.includes(userValue)) matched++;
             });
-            // Only categories the user actually answered and the ideology explicitly specifies
-            // are evaluated. Missing answers do not count as disagreements or prevent an exact match.
-            const total = evaluated;
-            const clashes = evaluated - matched;
+            // Every selected user value contributes to the denominator, even when the
+            // ideology leaves that category unspecified. Unspecified categories are not
+            // added to the ideology profile; they simply cannot earn an exact match.
+            const total = Object.keys(chosen).length;
+            const clashes = total - matched;
             const matchRate = total ? matched / total : 0;
             return {
-                label, matched, clash: clashes, evaluated, total,
+                label, matched, clash: clashes, evaluated: total, total,
                 score: matchRate, exactMatch: total > 0 && matched === total,
                 probability: probability[label] || 0
             };
