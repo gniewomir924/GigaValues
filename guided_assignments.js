@@ -7793,70 +7793,17 @@ const GUIDED_ASSIGNMENTS = {
       ]
     },
     "National Radicalism": {
-      "economics": [
-        "dirigisme",
-        "corporatism",
-        "state_corporatism",
-        "yellow_socialism",
-        "social_distributism",
-        "distributism",
-        "national_distributism",
-        "integral_humanism"
-      ],
-      "technology": [
-        "instrumentalism",
-        "industrialism"
-      ],
-      "culture": [
-        "religious_traditionalism",
-        "reactionary_modernism",
-        "alternative_modernism"
-      ],
-      "social_control": [
-        "civic_paternalism",
-        "legal_moralism",
-        "securitism",
-        "disciplinarianism",
-        "regimentalism",
-        "totalism",
-        "retributivism"
-      ],
-      "authority": [
-        "ethical_statism",
-        "religious_authoritarianism",
-        "autocracy",
-        "stratocracy",
-        "organic_democracy",
-        "organic_statism",
-        "kratocracy"
-      ],
-      "foreign": [
-        "Realpolitik",
-        "Imperialism",
-        "irredentism",
-        "mercantilism",
-        "settlerism"
-      ],
-      "nation": [
-        "cultural_nationalism",
-        "religious_nationalism",
-        "ethnic_nationalism",
-        "racial_nationalism",
-        "communitarianism",
-        "romantic_nationalism",
-        "civilizationism"
-      ],
-      "territorial_organization": [
-        "centralism"
-      ],
-      "resource_management": [
-        "tariff_funding",
-        "state_enterprise_revenue"
-      ],
-      "philosophy": [
-        "thomism",
-        "idealism"
-      ]
+      "economics": "corporatism",
+      "technology": "industrialism",
+      "culture": "religious_traditionalism",
+      "social_control": "legal_moralism",
+      "social_change": "military_coup",
+      "authority": "ethical_statism",
+      "foreign": "settlerism",
+      "nation": "ethnic_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "state_enterprise_revenue",
+      "philosophy": "thomism"
     },
     "Anarcho-Fascism": {
       "territorial_organization": [
