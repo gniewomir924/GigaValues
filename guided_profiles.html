@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guided Path Profiles · GigaValues</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="neon.css">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script src="theme.js"></script>
+<style>
+.profile-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.profile-tools input,.profile-tools select{flex:1;min-width:220px}
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}
+.profile-value{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--border-color, #555);border-radius:10px}
+.profile-value img{width:42px;height:42px;object-fit:contain;flex-shrink:0}
+.profile-value small{display:block;opacity:.65}
+.profile-count{opacity:.7;text-align:center}
+</style>
+</head>
+<body>
+<div class="main-container">
+<h1>Guided Path Profiles</h1>
+<p class="intro-text">Browse the independent 11-value profile assigned to each ideology. Each ideology has exactly one value in every category.</p>
+<div class="profile-tools">
+<input id="search" type="search" placeholder="Search ideologies..." aria-label="Search ideologies">
+<select id="ideology" aria-label="Choose ideology"></select>
+</div>
+<h2 id="profile-name"></h2>
+<div id="profile-values" class="profile-grid"></div>
+<p id="count" class="profile-count"></p>
+<div id="all-list"></div>
+<div id="buttons"><button onclick="location.href='index.html'">Back to menu</button></div>
+</div>
+<script src="data.js"></script>
+<script src="guided_assignments.js"></script>
+<script>
+const select=document.getElementById('ideology');
+const search=document.getElementById('search');
+const labels=Object.keys(GUIDED_ASSIGNMENTS.assignments).sort((a,b)=>a.localeCompare(b));
+function fillOptions(filter=''){
+ const current=select.value;
+ select.innerHTML='';
+ labels.filter(name=>name.toLowerCase().includes(filter.toLowerCase())).forEach(name=>{
+  const option=document.createElement('option'); option.value=name; option.textContent=name; select.appendChild(option);
+ });
+ if([...select.options].some(o=>o.value===current))select.value=current;
+ render();
+}
+function render(){
+ const label=select.value;
+ const profile=GUIDED_ASSIGNMENTS.assignments[label];
+ document.getElementById('profile-name').textContent=label||'No ideology found';
+ const box=document.getElementById('profile-values'); box.innerHTML='';
+ if(!profile){document.getElementById('count').textContent='';return;}
+ GUIDED_ASSIGNMENTS.categories.forEach(cat=>{
+  const value=profile[cat], card=document.createElement('div'); card.className='profile-value';
+  const img=document.createElement('img'); img.src='icons/'+cat+'/'+value+'.svg'; img.alt=''; img.onerror=()=>img.style.display='none';
+  const text=document.createElement('div'), small=document.createElement('small');
+  small.textContent=categoryTitles[cat]||cat;
+  const name=document.createElement('strong'); name.textContent=HVName(cat,value);
+  text.append(small,name); card.append(img,text); box.append(card);
+ });
+ document.getElementById('count').textContent=Object.keys(profile).length+' / 11 categories assigned';
+}
+function HVName(cat,value){return resultsMapping[cat]?.[value]||value.replace(/_/g,' ');}
+select.addEventListener('change',render);
+search.addEventListener('input',()=>fillOptions(search.value));
+fillOptions();
+</script>
+</body>
+</html>
