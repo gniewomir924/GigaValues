@@ -493,22 +493,40 @@ const HV = (function () {
     // Guided Path (the classic way): one value per category, and every ideology is scored by how many of those
     // single values it holds. matched = values it supports (stance 0.4 or more), clash = values it opposes
     // (stance -0.4 or less). Best first: matches minus clashes (strength counts), then the probability.
+    // Guided Path uses sparse requirements: only categories listed by an ideology are evaluated.
+    // Each category may accept one value or several alternatives; omitted categories are ignored.
     function guidedRank(answers) {
-        const chosen = [];
+        const chosen = {};
         Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
-            if (categoryOf[item.value] === cat && Number(item.agree) > 0) chosen.push({ category: cat, value: item.value });
+            if (categoryOf[item.value] === cat && Number(item.agree) > 0) chosen[cat] = item.value;
         }));
         const probability = {};
         rankIdeologies(answers).forEach(r => { probability[r.label] = r.probability; });
         const profiles = (typeof GUIDED_ASSIGNMENTS !== 'undefined' && GUIDED_ASSIGNMENTS.assignments) || {};
         return Object.keys(profiles).map(label => {
             const profile = profiles[label] || {};
-            let matched = 0, score = 0;
-            chosen.forEach(item => {
-                if (profile[item.category] === item.value) { matched++; score++; }
+            const requiredCategories = Object.keys(profile);
+            let matched = 0, evaluated = 0;
+            requiredCategories.forEach(category => {
+                const userValue = chosen[category];
+                if (!userValue) return;
+                evaluated++;
+                const allowed = Array.isArray(profile[category]) ? profile[category] : [profile[category]];
+                if (allowed.includes(userValue)) matched++;
             });
-            return { label, matched, clash: chosen.length - matched, total: chosen.length, score, probability: probability[label] || 0 };
-        }).sort((x, y) => (y.score - x.score) || (y.matched - x.matched) || (y.probability - x.probability));
+            const total = requiredCategories.length;
+            const clashes = evaluated - matched;
+            const matchRate = total ? matched / total : 0;
+            return {
+                label, matched, clash: clashes, evaluated, total,
+                score: matchRate, exactMatch: total > 0 && matched === total,
+                probability: probability[label] || 0
+            };
+        }).sort((x, y) =>
+            (y.score - x.score) ||
+            (y.matched - x.matched) ||
+            (y.probability - x.probability)
+        );
     }
 
     // The values an ideology does not list that it is most likely to hold, from the guesses:
