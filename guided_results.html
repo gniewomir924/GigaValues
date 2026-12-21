@@ -16,6 +16,16 @@
         #results-container { display: grid; grid-template-columns: repeat(3, 140px); justify-content: center; gap: 24px 30px; margin: 10px 0 25px; width: 100%; box-sizing: border-box; }
         @media (max-width: 560px) { #results-container { grid-template-columns: repeat(3, 1fr); gap: 18px 10px; } }
         .results-instruction { text-align: center; opacity: .75; margin: 18px 0 0; }
+        .all-ideologies { width: min(900px, 100%); margin: 28px auto 0; }
+        .ideology-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; margin-top: 14px; }
+        .ideology-entry { border: 1px solid var(--border-color, #555); border-radius: 10px; overflow: hidden; }
+        .ideology-entry > button { width: 100%; text-align: left; margin: 0; border-radius: 0; }
+        .ideology-values { display: none; padding: 10px; border-top: 1px solid var(--border-color, #555); }
+        .ideology-values.open { display: block; }
+        .ideology-value { display: flex; align-items: center; gap: 9px; padding: 5px 0; font-size: .9rem; }
+        .ideology-value img { width: 30px; height: 30px; object-fit: contain; flex: 0 0 30px; }
+        .ideology-value small { display: block; opacity: .65; font-size: .75rem; }
+        .ideology-search { width: 100%; max-width: 460px; box-sizing: border-box; margin: 10px auto; display: block; }
         .mode-badge { margin-left: 8px; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--bg-color); font-size: .8rem; font-weight: 700; }
     </style>
 </head>
@@ -46,6 +56,13 @@
                 </div>
 
                 <div id="hv-charts" style="width:100%"></div>
+
+                <section class="all-ideologies">
+                    <h2>All ideologies</h2>
+                    <p class="intro-text">Select an ideology to reveal its complete Guided Path profile: one assigned value in each of the 11 categories.</p>
+                    <input id="ideology-search" class="ideology-search" type="search" placeholder="Search ideologies..." aria-label="Search ideologies">
+                    <div id="all-ideologies-list" class="ideology-list"></div>
+                </section>
 
                 <div id="buttons" style="margin-top: 30px;">
                     <button onclick="location.href='results.html'">Refine in Multi Choice</button>
@@ -92,7 +109,58 @@
 
             // main label = best match, secondary label = next closest match (same scoring as Multi Choice)
             // classic scoring: an ideology is scored by how many of your single values it holds, shown as (matched/total)
-            const ranked = HV.guidedRank(answers).slice(0, 2);
+            const ranked = HV.guidedRank(answers);
+            renderAllIdeologies(ranked);
+
+            function renderAllIdeologies(allRanked) {
+                const list = document.getElementById('all-ideologies-list');
+                const search = document.getElementById('ideology-search');
+                if (!list || typeof GUIDED_ASSIGNMENTS === 'undefined') return;
+                function draw() {
+                    const query = (search.value || '').trim().toLowerCase();
+                    list.innerHTML = '';
+                    allRanked.filter(item => item.label.toLowerCase().includes(query)).forEach((item, index) => {
+                        const entry = document.createElement('div');
+                        entry.className = 'ideology-entry';
+                        const toggle = document.createElement('button');
+                        toggle.type = 'button';
+                        toggle.textContent = item.label + ' · ' + item.matched + '/' + item.total;
+                        toggle.setAttribute('aria-expanded', 'false');
+                        const values = document.createElement('div');
+                        values.className = 'ideology-values';
+                        const profile = GUIDED_ASSIGNMENTS.assignments[item.label] || {};
+                        GUIDED_ASSIGNMENTS.categories.forEach(category => {
+                            const value = profile[category];
+                            const line = document.createElement('div');
+                            line.className = 'ideology-value';
+                            if (value) {
+                                const img = document.createElement('img');
+                                img.src = 'icons/' + category + '/' + value + '.svg';
+                                img.alt = '';
+                                img.onerror = () => { img.style.display = 'none'; };
+                                line.appendChild(img);
+                            }
+                            const copy = document.createElement('div');
+                            const categoryName = document.createElement('small');
+                            categoryName.textContent = categoryTitles[category] || category;
+                            const valueName = document.createElement('strong');
+                            valueName.textContent = value ? HV.nameOf(category, value) : 'Unassigned';
+                            copy.append(categoryName, valueName);
+                            line.appendChild(copy);
+                            values.appendChild(line);
+                        });
+                        toggle.addEventListener('click', () => {
+                            const open = values.classList.toggle('open');
+                            toggle.setAttribute('aria-expanded', String(open));
+                        });
+                        entry.append(toggle, values);
+                        list.appendChild(entry);
+                    });
+                    if (!list.children.length) list.textContent = 'No ideologies found.';
+                }
+                search.addEventListener('input', draw);
+                draw();
+            }
             const best = ranked[0];
             const labelDiv = document.getElementById('label');
             labelDiv.className = 'label-bubble';
