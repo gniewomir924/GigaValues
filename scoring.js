@@ -496,23 +496,19 @@ const HV = (function () {
     function guidedRank(answers) {
         const chosen = [];
         Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
-            if (categoryOf[item.value] && Number(item.agree) > 0) chosen.push(item.value);
+            if (categoryOf[item.value] === cat && Number(item.agree) > 0) chosen.push({ category: cat, value: item.value });
         }));
         const probability = {};
         rankIdeologies(answers).forEach(r => { probability[r.label] = r.probability; });
-        return model.labels.map(label => {
-            const stances = stancesOf[label] || {};
-            let matched = 0, clash = 0, score = 0;
-            chosen.forEach(v => {
-                const s = stances[v];
-                if (s === undefined) return;
-                score += s;
-                if (s >= 0.4) matched++; else if (s <= -0.4) clash++;
+        const profiles = (typeof GUIDED_ASSIGNMENTS !== 'undefined' && GUIDED_ASSIGNMENTS.assignments) || {};
+        return Object.keys(profiles).map(label => {
+            const profile = profiles[label] || {};
+            let matched = 0, score = 0;
+            chosen.forEach(item => {
+                if (profile[item.category] === item.value) { matched++; score++; }
             });
-            return { label, matched, clash, total: chosen.length, score, probability: probability[label] || 0 };
-        })
-            .filter(item => item.matched > 0)
-            .sort((x, y) => (y.score - x.score) || (y.matched - x.matched) || (y.probability - x.probability));
+            return { label, matched, clash: chosen.length - matched, total: chosen.length, score, probability: probability[label] || 0 };
+        }).sort((x, y) => (y.score - x.score) || (y.matched - x.matched) || (y.probability - x.probability));
     }
 
     // The values an ideology does not list that it is most likely to hold, from the guesses:
