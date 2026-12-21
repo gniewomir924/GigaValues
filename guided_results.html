@@ -160,7 +160,7 @@
                         const categoryName = document.createElement('small');
                         categoryName.textContent = categoryTitles[category] || category;
                         const valueName = document.createElement('strong');
-                        valueName.textContent = value ? HV.nameOf(category, value) : 'Unassigned';
+                        valueName.textContent = HV.nameOf(category, value);
                         copy.append(categoryName, valueName);
                         line.appendChild(copy);
                         panelValues.appendChild(line);
