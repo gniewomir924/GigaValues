@@ -21,7 +21,7 @@
 <body>
 <div class="main-container">
 <h1>Guided Path Profiles</h1>
-<p class="intro-text">Browse the independent 11-value profile assigned to each ideology. Each ideology has exactly one value in every category.</p>
+<p class="intro-text">Browse each ideology's sparse Guided Path requirements. Only categories explicitly assigned to that ideology are shown; some categories may be omitted or accept multiple values.</p>
 <div class="profile-tools">
 <input id="search" type="search" placeholder="Search ideologies..." aria-label="Search ideologies">
 <select id="ideology" aria-label="Choose ideology"></select>
@@ -53,15 +53,15 @@ function render(){
  document.getElementById('profile-name').textContent=label||'No ideology found';
  const box=document.getElementById('profile-values'); box.innerHTML='';
  if(!profile){document.getElementById('count').textContent='';return;}
- GUIDED_ASSIGNMENTS.categories.forEach(cat=>{
-  const value=profile[cat], card=document.createElement('div'); card.className='profile-value';
-  const img=document.createElement('img'); img.src='icons/'+cat+'/'+value+'.svg'; img.alt=''; img.onerror=()=>img.style.display='none';
+ GUIDED_ASSIGNMENTS.categories.filter(cat=>Object.prototype.hasOwnProperty.call(profile,cat)).forEach(cat=>{
+  const values=Array.isArray(profile[cat])?profile[cat]:[profile[cat]];
+  const card=document.createElement('div'); card.className='profile-value';
   const text=document.createElement('div'), small=document.createElement('small');
   small.textContent=categoryTitles[cat]||cat;
-  const name=document.createElement('strong'); name.textContent=HVName(cat,value);
-  text.append(small,name); card.append(img,text); box.append(card);
+  const name=document.createElement('strong'); name.textContent=values.map(value=>HVName(cat,value)).join(' / ');
+  text.append(small,name); card.append(text); box.append(card);
  });
- document.getElementById('count').textContent=Object.keys(profile).length+' / 11 categories assigned';
+ document.getElementById('count').textContent=Object.keys(profile).length+' of 11 categories specified';
 }
 function HVName(cat,value){return resultsMapping[cat]?.[value]||value.replace(/_/g,' ');}
 select.addEventListener('change',render);
