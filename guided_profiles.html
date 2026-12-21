@@ -9,64 +9,91 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <script src="theme.js"></script>
 <style>
-.profile-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
-.profile-tools input,.profile-tools select{flex:1;min-width:220px}
-.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}
-.profile-value{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--border-color, #555);border-radius:10px}
-.profile-value img{width:42px;height:42px;object-fit:contain;flex-shrink:0}
-.profile-value small{display:block;opacity:.65}
-.profile-count{opacity:.7;text-align:center}
+.profile-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0 28px}
+.profile-tools input{width:100%;box-sizing:border-box}
+.guided-profile-panel{display:none;margin:22px 0 34px;padding:18px;border:1px solid var(--border-color,#555);border-radius:16px;background:var(--card-bg,rgba(20,20,30,.8))}
+.guided-profile-panel.open{display:block}
+.guided-profile-panel h2{margin:0 0 16px;text-align:left}
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.profile-value{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--border-color,#555);border-radius:10px;min-width:0}
+.profile-value small{display:block;opacity:.7;font-size:.8rem}
+.profile-value strong{overflow-wrap:anywhere}
+.profile-count{opacity:.7;margin:14px 0 0}
+.guided-category{margin:0 0 30px}
+.guided-category .category-title{margin-bottom:12px}
+.guided-bubbles{display:flex;flex-wrap:wrap;align-items:center}
+.guided-bubble{border:0;cursor:pointer;font-family:inherit;color:white;text-decoration:none;font-size:1.1rem;margin:8px;padding:10px 25px;border-radius:999px;transition:transform .15s,outline .15s}
+.guided-bubble:hover{transform:translateY(-2px)}
+.guided-bubble.selected{outline:3px solid var(--text-primary,#fff);outline-offset:3px}
+@media(max-width:600px){.guided-bubble{font-size:.95rem;margin:6px;padding:9px 18px}.profile-grid{grid-template-columns:1fr 1fr;gap:7px}.profile-value{padding:8px}}
+@media(max-width:380px){.profile-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="main-container">
 <h1>Guided Path Profiles</h1>
-<p class="intro-text">Browse each ideology's sparse Guided Path requirements. Only categories explicitly assigned to that ideology are shown; some categories may be omitted or accept multiple values.</p>
+<p class="intro-text">Browse the Guided Path ideology profiles, grouped by political category. Select an ideology to see the values assigned to it.</p>
 <div class="profile-tools">
 <input id="search" type="search" placeholder="Search ideologies..." aria-label="Search ideologies">
-<select id="ideology" aria-label="Choose ideology"></select>
 </div>
+<section id="guided-profile-panel" class="guided-profile-panel" aria-live="polite">
 <h2 id="profile-name"></h2>
 <div id="profile-values" class="profile-grid"></div>
 <p id="count" class="profile-count"></p>
+</section>
 <div id="all-list"></div>
-<div id="buttons"><button onclick="location.href='index.html'">Back to menu</button></div>
+<div id="buttons" style="margin-top:40px;padding-bottom:60px"><button onclick="location.href='index.html'">Back to menu</button></div>
 </div>
 <script src="data.js"></script>
 <script src="guided_assignments.js"></script>
 <script>
-const select=document.getElementById('ideology');
 const search=document.getElementById('search');
-const labels=Object.keys(GUIDED_ASSIGNMENTS.assignments).sort((a,b)=>a.localeCompare(b));
-function fillOptions(filter=''){
- const current=select.value;
- select.innerHTML='';
- labels.filter(name=>name.toLowerCase().includes(filter.toLowerCase())).forEach(name=>{
-  const option=document.createElement('option'); option.value=name; option.textContent=name; select.appendChild(option);
- });
- if([...select.options].some(o=>o.value===current))select.value=current;
- render();
-}
-function render(){
- const label=select.value;
- const profile=GUIDED_ASSIGNMENTS.assignments[label];
- document.getElementById('profile-name').textContent=label||'No ideology found';
- const box=document.getElementById('profile-values'); box.innerHTML='';
- if(!profile){document.getElementById('count').textContent='';return;}
+const list=document.getElementById('all-list');
+const panel=document.getElementById('guided-profile-panel');
+const labels=new Set(Object.keys(GUIDED_ASSIGNMENTS.assignments));
+let selected=null;
+
+function showProfile(label){
+ if(selected===label){selected=null;panel.classList.remove('open');draw();return;}
+ selected=label;
+ const profile=GUIDED_ASSIGNMENTS.assignments[label]||{};
+ document.getElementById('profile-name').textContent=label;
+ const box=document.getElementById('profile-values');box.innerHTML='';
  GUIDED_ASSIGNMENTS.categories.filter(cat=>Object.prototype.hasOwnProperty.call(profile,cat)).forEach(cat=>{
   const values=Array.isArray(profile[cat])?profile[cat]:[profile[cat]];
-  const card=document.createElement('div'); card.className='profile-value';
-  const text=document.createElement('div'), small=document.createElement('small');
-  small.textContent=categoryTitles[cat]||cat;
-  const name=document.createElement('strong'); name.textContent=values.map(value=>HVName(cat,value)).join(' / ');
-  text.append(small,name); card.append(text); box.append(card);
+  const card=document.createElement('div');card.className='profile-value';
+  const text=document.createElement('div');
+  const small=document.createElement('small');small.textContent=categoryTitles[cat]||cat;
+  const name=document.createElement('strong');name.textContent=values.map(value=>resultsMapping[cat]?.[value]||value.replace(/_/g,' ')).join(' / ');
+  text.append(small,name);card.append(text);box.append(card);
  });
  document.getElementById('count').textContent=Object.keys(profile).length+' of 11 categories specified';
+ panel.classList.add('open');
+ draw();
 }
-function HVName(cat,value){return resultsMapping[cat]?.[value]||value.replace(/_/g,' ');}
-select.addEventListener('change',render);
-search.addEventListener('input',()=>fillOptions(search.value));
-fillOptions();
+
+function draw(){
+ const query=search.value.trim().toLowerCase();list.innerHTML='';
+ for(const [groupName,names] of Object.entries(ideologyGroups)){
+  const matches=names.filter(name=>labels.has(name)&&name.toLowerCase().includes(query));
+  if(!matches.length)continue;
+  const section=document.createElement('section');section.className='category-section guided-category';
+  const title=document.createElement('h2');title.className='category-title';title.textContent=groupName;
+  const bubbles=document.createElement('div');bubbles.className='values-flex-container guided-bubbles';
+  matches.forEach(name=>{
+   const bubble=document.createElement('button');bubble.type='button';
+   bubble.className='label-bubble guided-bubble'+(selected===name?' selected':'');
+   bubble.textContent=name;bubble.style.backgroundColor=labelColors[name]||'#7a7a7a';
+   bubble.setAttribute('aria-pressed',String(selected===name));
+   bubble.addEventListener('click',()=>showProfile(name));
+   bubbles.appendChild(bubble);
+  });
+  section.append(title,bubbles);list.appendChild(section);
+ }
+ if(!list.children.length)list.textContent='No ideologies found.';
+}
+search.addEventListener('input',draw);
+draw();
 </script>
 </body>
 </html>
