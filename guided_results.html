@@ -145,26 +145,30 @@
                     const ranked = rankedByName.get(name);
                     panelTitle.textContent = name + (ranked ? ' · ' + ranked.matched + '/' + ranked.total + ' matches' : '');
                     panelValues.innerHTML = '';
-                    GUIDED_ASSIGNMENTS.categories.forEach(category => {
-                        const value = profile[category];
-                        const line = document.createElement('div');
-                        line.className = 'ideology-value';
-                        if (value) {
-                            const img = document.createElement('img');
-                            img.src = 'icons/' + category + '/' + value + '.svg';
-                            img.alt = '';
-                            img.onerror = () => { img.style.display = 'none'; };
-                            line.appendChild(img);
-                        }
-                        const copy = document.createElement('div');
-                        const categoryName = document.createElement('small');
-                        categoryName.textContent = categoryTitles[category] || category;
-                        const valueName = document.createElement('strong');
-                        valueName.textContent = HV.nameOf(category, value);
-                        copy.append(categoryName, valueName);
-                        line.appendChild(copy);
-                        panelValues.appendChild(line);
-                    });
+                    GUIDED_ASSIGNMENTS.categories
+                        .filter(category => Object.prototype.hasOwnProperty.call(profile, category))
+                        .forEach(category => {
+                            const allowedValues = Array.isArray(profile[category]) ? profile[category] : [profile[category]];
+                            const line = document.createElement('div');
+                            line.className = 'ideology-value';
+                            allowedValues.forEach(value => {
+                                const img = document.createElement('img');
+                                img.src = 'icons/' + category + '/' + value + '.svg';
+                                img.alt = '';
+                                img.onerror = () => { img.style.display = 'none'; };
+                                line.appendChild(img);
+                            });
+                            const copy = document.createElement('div');
+                            const categoryName = document.createElement('small');
+                            categoryName.textContent = categoryTitles[category] || category;
+                            const valueName = document.createElement('strong');
+                            valueName.textContent = allowedValues.map(value => HV.nameOf(category, value)).join(' / ');
+                            copy.append(categoryName, valueName);
+                            line.appendChild(copy);
+                            panelValues.appendChild(line);
+                        });
+                    document.getElementById('guided-profile-count').textContent =
+                        Object.keys(profile).length + ' of 11 categories specified';
                     panel.classList.add('open');
                     list.querySelectorAll('.guided-ideology-bubble').forEach(button => {
                         button.classList.toggle('selected', button.dataset.ideology === name);
