@@ -2,7 +2,7 @@
 // the whole result fits in one image that stays sharp when posted. The pictures can be made 2 or 3 times bigger with
 // the same proportions. Uses the font of the page. Needs data.js, scoring.js and a canvas.
 const HVImage = (function () {
-    let guided = false;   // Guided Path picture: badge, (3/11) scores, no charts
+    let guided = false;   // Guided Path picture: badge, percentage scores, no charts
     const SIZES = {
         phone: { w: 1080, h: 1920 },
         computer: { w: 1920, h: 1080 }
@@ -284,7 +284,7 @@ const HVImage = (function () {
             let baseline = y + (bubbleH - blockH) / 2 + name.px * 0.8;
             name.lines.forEach(line => { ctx.fillText(line, x + w / 2, baseline); baseline += lineH; });
             ctx.font = font(REGULAR, scoreSize);
-            ctx.fillText(guided ? `(${best.matched}/${best.total})` : `(${HV.matchPercent(best)})`, x + w / 2, baseline - lineH + 16 + scoreSize);
+            ctx.fillText(`(${HV.matchPercent(best)})`, x + w / 2, baseline - lineH + 16 + scoreSize);
         } else {
             ctx.font = font(BOLD, 56);
             ctx.fillText('No match', x + w / 2, y + bubbleH / 2 + 20);
@@ -302,7 +302,7 @@ const HVImage = (function () {
                 ctx.stroke();
                 ctx.fillStyle = th.text;
                 const label = guided ? `Next closest: ${match.label}` : `${index + 1}.  ${match.label}`;
-                const score = guided ? `(${match.matched}/${match.total})` : `(${HV.matchPercent(match)})`;
+                const score = `(${HV.matchPercent(match)})`;
                 ctx.font = font(REGULAR, 28);
                 const scoreW = ctx.measureText(score).width;
                 const px = fit(ctx, label, w - 70 - scoreW - 20, 32, BOLD);
@@ -531,7 +531,7 @@ const HVImage = (function () {
             let cy = y;
             if (best) {
                 const color = (labelColors[best.label] || '#7a7a7a').slice(0, 7);
-                const text = `${best.label} (${best.matched}/${best.total})`;
+                const text = `${best.label} (${HV.matchPercent(best)})`;
                 ctx.font = font(BOLD, bestSize);
                 const lines = wrapShrink(ctx, text, width - bestSize * 1.6, 2, bestSize, BOLD);
                 const ph = Math.max(bestSize * 2.1, lines.lines.length * lines.px * 1.2 + bestSize * 1.1);
@@ -548,7 +548,7 @@ const HVImage = (function () {
             }
             if (next) {
                 const color = visibleOnDark((labelColors[next.label] || '#7a7a7a').slice(0, 7));
-                const text = `Next closest: ${next.label} (${next.matched}/${next.total})`;
+                const text = `Next closest: ${next.label} (${HV.matchPercent(next)})`;
                 const size = bestSize * 0.62;
                 const lines = wrapShrink(ctx, text, width - size * 2, 2, size, BOLD);
                 const ph = Math.max(size * 2.3, lines.lines.length * lines.px * 1.2 + size * 1.2);
@@ -740,7 +740,7 @@ const HVImage = (function () {
             await document.fonts.load(`${BOLD} 30px ${probe}`);
             await document.fonts.load(`${REGULAR} 30px ${probe}`);
         } catch (e) { /* the page font is only nice to have */ }
-        const ranked = guided ? HV.guidedRank(answers).slice(0, 2) : HV.closestIdeologies(answers, null, 1 + HV.CLOSEST_COUNT);
+        const ranked = guided ? HV.rankIdeologies(answers).slice(0, 2) : HV.closestIdeologies(answers, null, 1 + HV.CLOSEST_COUNT);
         const icons = await loadIcons(answers);
         const makeCanvas = (w, h) => {
             const canvas = document.createElement('canvas');
