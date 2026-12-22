@@ -486,8 +486,13 @@ const HV = (function () {
         return 1 - Math.pow(1 - fit, 1.5);
     }
     function matchPercent(item) {
-        const value = Math.max(0, Math.min(1, Number(item && item.match !== undefined ? item.match : item) || 0)) * 100;
-        return Math.round(value) + '%';
+        const raw = Number(item && item.match !== undefined ? item.match : item);
+        const value = Math.max(0, Math.min(1, Number.isFinite(raw) ? raw : 0)) * 100;
+        // Format the actual unrounded match value to one decimal place.
+        // Keep exact endpoints clean while avoiding whole-number rounding.
+        if (value === 0) return '0%';
+        if (value === 100) return '100%';
+        return value.toFixed(1) + '%';
     }
 
     // Guided Path (the classic way): one value per category, and every ideology is scored by how many of those
