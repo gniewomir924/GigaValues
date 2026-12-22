@@ -59,7 +59,8 @@
     <script src="share_image.js?v=icons-210"></script>
     <script src="charts.js"></script>
     <script>
-        const answers = HV.loadAnswers();\n        try { localStorage.setItem("hvResultMode", "custom"); } catch (e) { /* storage unavailable */ }
+        const answers = HV.loadAnswers();
+        try { localStorage.setItem("hvResultMode", "custom"); } catch (e) { /* storage unavailable */ }
         function renderResults() {
             const container = document.getElementById('results-container');
 
