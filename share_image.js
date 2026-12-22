@@ -472,31 +472,27 @@ const HVImage = (function () {
         const pad = 70;
         const version = (document.querySelector('.version-text') || {}).textContent || '';
 
-        // title: cyan -> violet -> pink with a glow, then the version and the GUIDED PATH pill
-        function drawTitle(x, y, size) {
+        // centered title: cyan -> violet -> pink with a glow; no Guided Path badge
+        function drawTitle(centerX, y, size) {
+            ctx.font = font(BOLD, size);
+            const titleWidth = ctx.measureText('GigaValues').width;
+            ctx.font = font(REGULAR, size * 0.28);
+            const versionWidth = ctx.measureText(version).width;
+            const gap = version ? 14 : 0;
+            const startX = centerX - (titleWidth + gap + versionWidth) / 2;
             ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
             ctx.font = font(BOLD, size);
-            const tw = ctx.measureText('GigaValues').width;
-            const grad = ctx.createLinearGradient(x, 0, x + tw, 0);
+            const grad = ctx.createLinearGradient(startX, 0, startX + titleWidth, 0);
             grad.addColorStop(0, '#7b6cff'); grad.addColorStop(0.55, '#a56bff'); grad.addColorStop(1, '#e24bff');
             ctx.save();
             ctx.shadowColor = 'rgba(139,92,246,0.85)'; ctx.shadowBlur = size * 0.35;
             ctx.fillStyle = grad;
-            ctx.fillText('GigaValues', x, y);
+            ctx.fillText('GigaValues', startX, y);
             ctx.restore();
-            ctx.fillStyle = th.dim; ctx.font = font(REGULAR, size * 0.28);
-            ctx.fillText(version, x + tw + 14, y - size * 0.55);
-            const vw = ctx.measureText(version).width;
-            const bx = x + tw + 14 + vw + 16, bh = size * 0.46, by = y - size * 0.58 - bh * 0.62;
-            ctx.font = font(BOLD, size * 0.22);
-            const label = 'GUIDED PATH';
-            const bw = ctx.measureText(label).width + size * 0.5;
-            roundRect(ctx, bx, by, bw, bh, bh / 2);
-            ctx.fillStyle = 'rgba(160,165,180,0.55)'; ctx.fill();
-            ctx.fillStyle = th.text; ctx.textAlign = 'center';
-            ctx.fillText(label, bx + bw / 2, by + bh * 0.68);
-            ctx.textAlign = 'left';
-            return { right: bx + bw };
+            if (version) {
+                ctx.fillStyle = th.dim; ctx.font = font(REGULAR, size * 0.28);
+                ctx.fillText(version, startX + titleWidth + gap, y - size * 0.55);
+            }
         }
 
         // icon grid: icon with its name under it, centred
@@ -569,14 +565,14 @@ const HVImage = (function () {
         }
 
         if (phone) {
-            drawTitle(pad, pad + 90, 100);
+            drawTitle(w / 2, pad + 90, 112);
             const pillTop = h - pad - 340;
             drawGrid({ x: pad, y: pad + 150, w: w - 2 * pad, h: pillTop - (pad + 150) - 40 }, 3, 205, 28);
             drawPills(pad, pillTop, w - 2 * pad, 56);
             drawFooter(ctx, th, pad, h - 40);
         } else {
             const leftW = 760;
-            drawTitle(pad, pad + 80, 92);
+            drawTitle(380, pad + 80, 104);
             drawPills(pad, 330, leftW, 54);
             drawGrid({ x: pad + leftW + 70, y: pad, w: w - (pad + leftW + 70) - pad, h: h - 2 * pad }, 4, 140, 22);
             drawFooter(ctx, th, pad, h - 40);
