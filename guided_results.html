@@ -119,7 +119,7 @@
             });
 
             // main label = best match, secondary label = next closest match (same scoring as Multi Choice)
-            // classic scoring: an ideology is scored by how many of your single values it holds, shown as (matched/total)
+            // Use the exact same percentage-similarity ranking as Multi Choice.
             const ranked = HV.rankIdeologies(answers);
             renderAllIdeologies(ranked);
 
@@ -180,7 +180,8 @@
                     const query = (search.value || '').trim().toLowerCase();
                     list.innerHTML = '';
                     for (const [groupName, names] of Object.entries(ideologyGroups)) {
-                        const matches = names.filter(name => rankedByName.has(name) && name.toLowerCase().includes(query));
+                        const matches = names.filter(name => rankedByName.has(name) && name.toLowerCase().includes(query))
+                            .sort((a, b) => rankedByName.get(b).match - rankedByName.get(a).match);
                         if (!matches.length) continue;
                         const section = document.createElement('section');
                         section.className = 'guided-ideology-group';
