@@ -1230,7 +1230,7 @@ const labelColors = {
     "Savinkovism": "#5c3317",
     "Mosleyism": "#1a1a36",
     "Revolutionary Nationalism": "#59202c",
-    "National Radicalism": "#007B40",
+    "National Radicalism": "corporatism:1|state_corporatism:0.9|dirigisme:0.7|protectionism:0.8|distributism:0.5|laissez_faire:-1|communization:-1|state_socialism:-0.5|religious_traditionalism:1|cultural_nationalism:1|religious_nationalism:0.8|conservatism:0.7|reactionary_modernism:0.5|progressivism:-0.8|civil_liberalism:-1|secular_humanism:-0.7|ethical_statism:1|organic_statism:0.9|disciplinarianism:0.9|legal_moralism:0.8|totalism:0.8|civil_libertarianism:-1|permissivism:-1|autocracy:0.8|centralism:0.8|representative_democracy:-1|anarchism:-1|organic_democracy:0.3|Globalism:-0.8|Internationalism:-0.8|Isolationism:0.3|Imperialism:0.4|irredentism:0.5|ethnic_nationalism:1|racial_nationalism:0.5|romantic_nationalism:0.9|communitarianism:0.8|Cosmopolitanism:-1|multiculturalism:-1|thomism:0.8|idealism:0.6|individualism:-0.8|materialism:-0.4|revolutionism:0.4|reformism:-0.3",
     "Anarcho-Fascism": "#4a3b1f",
     "Volkism": "#3b1515ff",
     "Optimateism": "#21273dff",
