@@ -65,7 +65,7 @@
 
                 <section class="all-ideologies">
                     <h2>All ideologies</h2>
-                    <p class="intro-text">Ideologies are grouped by political category, just like the All Ideologies page. Tap any ideology to reveal its 11 assigned Guided Path values.</p>
+                    <p class="intro-text">Ideologies are ranked using the same percentage-similarity scoring as Multi Choice. Tap any ideology to reveal its 11 assigned Guided Path values.</p>
                     <input id="ideology-search" class="ideology-search" type="search" placeholder="Search ideologies..." aria-label="Search ideologies">
                     <div id="all-ideologies-list"></div>
                     <section id="guided-profile-panel" class="guided-profile-panel" aria-live="polite">
@@ -120,7 +120,7 @@
 
             // main label = best match, secondary label = next closest match (same scoring as Multi Choice)
             // classic scoring: an ideology is scored by how many of your single values it holds, shown as (matched/total)
-            const ranked = HV.guidedRank(answers);
+            const ranked = HV.rankIdeologies(answers);
             renderAllIdeologies(ranked);
 
             function renderAllIdeologies(allRanked) {
@@ -144,7 +144,7 @@
                     selectedName = name;
                     const profile = GUIDED_ASSIGNMENTS.assignments[name] || {};
                     const ranked = rankedByName.get(name);
-                    panelTitle.textContent = name + (ranked ? ' · ' + ranked.matched + '/' + ranked.total + ' matches' : '');
+                    panelTitle.textContent = name + (ranked ? ' · ' + HV.matchPercent(ranked) + ' similarity' : '');
                     panelValues.innerHTML = '';
                     GUIDED_ASSIGNMENTS.categories
                         .filter(category => Object.prototype.hasOwnProperty.call(profile, category))
@@ -195,7 +195,7 @@
                             bubble.className = 'label-bubble guided-ideology-bubble' + (selectedName === name ? ' selected' : '');
                             bubble.dataset.ideology = name;
                             bubble.style.backgroundColor = labelColors[name] || '#7a7a7a';
-                            bubble.textContent = name + ' · ' + item.matched + '/' + item.total;
+                            bubble.textContent = name + ' · ' + HV.matchPercent(item);
                             bubble.addEventListener('click', () => showProfile(name));
                             bubbles.appendChild(bubble);
                         });
@@ -219,12 +219,12 @@
                 const link = document.createElement('a');
                 link.href = `description.html?id=${encodeURIComponent(best.label)}&type=ideology`;
                 link.style.cssText = 'color: inherit; text-decoration: none; display: block;';
-                link.title = `${best.matched} of your ${best.total} values match this ideology`;
+                link.title = `${HV.matchPercent(best)} similarity, calculated with the Multi Choice scoring model`;
                 const nameSpan = document.createElement('span');
                 setName(nameSpan, best.label);
                 const score = document.createElement('span');
                 score.className = 'label-score';
-                score.textContent = `(${best.matched}/${best.total})`;
+                score.textContent = `(${HV.matchPercent(best)})`;
                 link.append(nameSpan, ' ', score);
                 labelDiv.appendChild(link);
             } else {
@@ -259,12 +259,12 @@
                 const link = document.createElement('a');
                 link.href = `description.html?id=${encodeURIComponent(next.label)}&type=ideology`;
                 link.style.cssText = 'color: inherit; text-decoration: none; display: block;';
-                link.title = `${next.matched} of your ${next.total} values match this ideology`;
+                link.title = `${HV.matchPercent(next)} similarity, calculated with the Multi Choice scoring model`;
                 const nameSpan = document.createElement('span');
                 setName(nameSpan, next.label);
                 const score = document.createElement('span');
                 score.className = 'label-score';
-                score.textContent = `(${next.matched}/${next.total})`;
+                score.textContent = `(${HV.matchPercent(next)})`;
                 link.append('Next closest: ', nameSpan, ' ', score);
                 second.appendChild(link);
             }
