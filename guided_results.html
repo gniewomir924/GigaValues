@@ -10,6 +10,8 @@
     <script src="theme.js"></script>
     <script src="linebreak.js"></script>
     <style>
+        .title-container { justify-content: center; text-align: center; }
+        .title-container h1 { font-size: clamp(2.2rem, 5vw, 3rem); text-align: center; }
         /* the classic NeoValues result layout, on this site's variables */
         .main-results-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 30px 0; }
         .top-section, .bottom-section { display: flex; flex-direction: column; align-items: center; width: 100%; }
@@ -39,7 +41,6 @@
                 <div class="title-container">
                     <h1>GigaValues</h1>
                     <span class="version-text">v3.14.1</span>
-                    <span class="mode-badge">GUIDED PATH</span>
                 </div>
                 <div id="results-container"></div>
             </div>
