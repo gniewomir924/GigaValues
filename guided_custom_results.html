@@ -60,6 +60,9 @@
     <script src="charts.js"></script>
     <script>
         const answers = HV.loadAnswers();
+        // Guided Path custom values always count as +1; do not expose agreement controls.
+        categories.forEach(category => (answers[category] || []).forEach(item => { item.agree = 1; }));
+        HV.saveAnswers(answers);
         try { localStorage.setItem("hvResultMode", "custom"); } catch (e) { /* storage unavailable */ }
         function renderResults() {
             const container = document.getElementById('results-container');
@@ -72,7 +75,7 @@
                 wrapper.style.textDecoration = 'none';
                 wrapper.style.color = 'inherit';
                 if (item) {
-                    wrapper.href = `description.html?id=${item.value}&cat=${category}&edit=1`;
+                    wrapper.href = `description.html?id=${item.value}&cat=${category}`;
                     const img = document.createElement('img');
                     img.src = `icons/${category}/${item.value}.svg`;
                     img.className = 'result-icon';
