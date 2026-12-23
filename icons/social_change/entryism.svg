@@ -1,15 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
-  <title>Entryism</title>
-  <desc>A figure crossing through an open doorway, symbolizing entering an established organization to influence it from within.</desc>
-  <circle cx="500" cy="500" r="465" fill="#263B58" stroke="#D9B96E" stroke-width="28"/>
-  <g fill="none" stroke="#D9B96E" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M330 770 V250 H670 V770"/>
-    <path d="M330 250 L590 315 V770"/>
-    <path d="M590 315 V770"/>
-    <path d="M210 770 H790"/>
-    <path d="M160 500 H455"/>
-    <path d="M385 430 L455 500 L385 570"/>
+<?xml encoding="UTF-8" standalone="no"?>
+<svg width="1000" height="1000" viewBox="0 0 264.58333 264.58333" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="132.29167" cy="132.29167" r="125.37917" style="fill:#1c2b4a;fill-opacity:1;stroke:#ffffff;stroke-width:5.29167"/>
+  <g transform="translate(0 12)">
+    <g fill="#ffffff">
+      <path d="M132 52 L206 92 L58 92 Z"/>
+      <rect x="64" y="96" width="136" height="9"/>
+      <rect x="68" y="109" width="16" height="60"/>
+      <rect x="92" y="109" width="16" height="60"/>
+      <rect x="156" y="109" width="16" height="60"/>
+      <rect x="180" y="109" width="16" height="60"/>
+      <rect x="58" y="169" width="148" height="10"/>
+      <rect x="50" y="179" width="164" height="10"/>
+    </g>
+    <g fill="#f2b134">
+      <circle cx="132" cy="127" r="8"/>
+      <path d="M122.5 169 V147 Q122.5 138 132 138 Q141.5 138 141.5 147 V169 Z"/>
+    </g>
   </g>
-  <circle cx="525" cy="430" r="38" fill="#D9B96E"/>
-  <path d="M525 485 V650 M525 535 L465 590 M525 535 L580 585 M525 650 L480 735 M525 650 L575 735" fill="none" stroke="#D9B96E" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
