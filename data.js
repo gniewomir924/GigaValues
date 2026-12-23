@@ -233,6 +233,7 @@ const resultsMapping = {
     "social_change": {
         "reformism": "Reformism",
         "evolutionism": "Evolutionism",
+        "entryism": "Entryism",
         "revolutionism": "Revolutionism",
         "accelerationism": "Accelerationism",
         "guerrilla_warfare": "Guerrilla Warfare",
@@ -1960,6 +1961,7 @@ const descriptions = {
     "general_strike": "Using a coordinated, widespread withdrawal of labour across multiple sectors to exert pressure for political or systemic change.",
     "negotiated_transition": "Transferring or restructuring political authority through formal agreements and bargaining between incumbent authorities and opposition or other political actors.",
     "evolutionism": "The view that societies transform over long periods through cumulative changes in their institutions, social structures, technologies, norms and forms of organization. It understands social development as an evolutionary process that may involve adaptation, differentiation, increasing complexity or movement through historical stages, rather than depending only on a deliberate reform programme or a sudden revolutionary break. Evolution need not be linear, inevitable or uniformly progressive, and this view does not imply Social Darwinism or the ranking of people by biological fitness.",
+    "entryism": "A political strategy in which activists enter an existing political party, trade union, association or other organization, often while retaining a distinct political identity or organized tendency, in order to influence its direction, build support for their programme or change it from within. Entryism concerns the method of political organization and participation; it does not by itself specify whether the intended changes are reformist or revolutionary.",
     "revolutionism": "The view that the deepest problems of a society cannot be solved inside the existing order, which must be fundamentally changed or overthrown and replaced quickly, by a decisive break such as an uprising, a seizure of power or a mass rupture. It holds that those in power do not give it up willingly and that reforms alone only preserve the old structure.",
     "social_darwinism": "The view that human society is shaped by natural competition and the struggle for existence, so that hierarchies and differences in success between individuals, classes, nations or races are natural outcomes of the survival of the fittest. It tends to argue that welfare, equalizing policies and protection of the weak interfere with that process.",
     "guerrilla_warfare": "A way of fighting in which small, mobile irregular forces, rooted in the countryside, mountains or cities, wear down a stronger state or occupier through ambushes, sabotage and the support of the local population. It is a prolonged struggle that avoids open battle and tries to win by exhaustion, legitimacy and control of the ground.",
