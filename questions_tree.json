@@ -940,6 +940,10 @@
         {
           "text": "Through an executive system or a mixed, unstable arrangement",
           "next": "a_exec"
+        },
+        {
+          "text": "Through digital information systems, data and computational infrastructure",
+          "next": "cyberocracy_branch"
         }
       ]
     },
@@ -1372,6 +1376,27 @@
           "next": "anocracy"
         }
       ]
+    },
+    {
+      "id": "cyberocracy_branch",
+      "text": "What role should digital systems play in governing society?",
+      "options": [
+        {
+          "text": "Data systems and algorithms should be central to coordinating public administration and policy",
+          "next": "cyberocracy"
+        },
+        {
+          "text": "Computational models should guide expert decision-making, while remaining subject to institutional oversight",
+          "next": "cyberocracy"
+        },
+        {
+          "text": "Networked information systems should form the core infrastructure through which political authority is exercised",
+          "next": "cyberocracy"
+        }
+      ]
+    },
+    {
+      "id": "cyberocracy"
     }
   ],
   "nation": [
