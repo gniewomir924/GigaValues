@@ -2174,6 +2174,10 @@
         {
           "text": "Through a fundamental rupture with the existing social and political order",
           "next": "sch_break"
+        },
+        {
+          "text": "By accelerating technological, economic and social processes to bring about transformative systemic change",
+          "next": "accelerationism"
         }
       ]
     },
@@ -2318,6 +2322,9 @@
     },
     {
       "id": "democratization"
+    },
+    {
+      "id": "accelerationism"
     }
   ],
   "philosophy": [
