@@ -1467,7 +1467,7 @@ const labelColors = {
     "Nihilist Anarchism": "#5b3a72",
     "TikTokianism": "#FF1744|scientific_socialism:0",
     "Prussian Socialism": "#4A5661",
-    "Polish National Socialism": "#8A6B3D",
+    "Polish National Socialism": "#8A6B3:#8A6B3D|social_solidarity_economy:0.85|state_socialism:0.2|dirigisme:0.2|corporatism:0.1|social_corporatism:0.15|state_corporatism:0.05|mutualism:0.45|guild_socialism:0.3|syndicalism:0.25|market_socialism:0.1|collective_distribution:0.65|Progressive_Taxation:0.3|civic_nationalism:0.25|ethnic_nationalism:0.6|Cosmopolitanism:-0.35|Internationalism:-0.1|multiculturalism:-0.1|representative_democracy:0.9|parliamentary_republic:0.75|organic_democracy:0.35|productive_democracy:0.85|centralism:-0.65|hypercentralism:-0.85|civil_libertarianism:0.35|civil_liberalism:0.25|totalism:-0.85|racial_nationalism:-0.45|social_darwinism:-0.1|reformism:0.85|evolutionism:0.65|revolutionism:-0.25|electoralism:0.6|democratization:0.55|idealism:0.7|historical_materialism:-0.7|materialism:-0.4|pragmatism:0.4|utilitarianism:0.15|Realpolitik:0.2|Isolationism:0.05|Imperialism:-0.65|federalism:0.75|subsidiarity:0.7|regionalism:0.3|municipalism:0.2",
     "Tsarist Socialism": "#6B2432|scientific_socialism:-0.55"
 };
 
