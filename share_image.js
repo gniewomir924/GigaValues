@@ -153,7 +153,11 @@ const HVImage = (function () {
                 maxLines = Math.max(maxLines, wrapFixed(ctx, item.name, textW, fName, BOLD).length);
             }));
             const fTitle = fName * 1.3;
-            const titleH = fTitle + 22 * s;
+            // Category headings can be longer than a narrow phone column (for example,
+            // "Territorial Organization" beside "Resource Management"). Measure wrapped
+            // headings during layout so their extra line is included in the block spacing.
+            const titleLines = Math.max(1, ...blocks.map(block => wrapFixed(ctx, block.title, colW, fTitle, BOLD).length));
+            const titleH = titleLines * fTitle * 1.15 + 22 * s;
             const textH = maxLines * fName * 1.15 + fName * 1.25;
             const rowH = Math.max((ICON + 14) * s, textH) + 12 * s;
             const heights = new Array(columns).fill(0);
@@ -225,10 +229,14 @@ const HVImage = (function () {
             ctx.fillStyle = th.text;
             ctx.textAlign = 'left';
             ctx.textBaseline = 'alphabetic';
+            const titleLines = wrapFixed(ctx, p.block.title, plan.colW, plan.fTitle, BOLD);
             ctx.font = font(BOLD, plan.fTitle);
-            ctx.fillText(p.block.title, x0, y0 + plan.fTitle);
+            titleLines.forEach((line, i) => {
+                ctx.fillText(line, x0, y0 + plan.fTitle + i * plan.fTitle * 1.15);
+            });
             ctx.fillStyle = th.border;
-            ctx.fillRect(x0, y0 + plan.fTitle + 8 * plan.s, plan.colW, Math.max(1, 2 * plan.s));
+            const ruleY = y0 + titleLines.length * plan.fTitle * 1.15 + 8 * plan.s;
+            ctx.fillRect(x0, ruleY, plan.colW, Math.max(1, 2 * plan.s));
             p.block.items.forEach((item, i) => {
                 const col = i % plan.perRow;
                 const row = Math.floor(i / plan.perRow);
