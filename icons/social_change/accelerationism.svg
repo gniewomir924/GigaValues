@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 264.58333 264.58333">
+<title>Accelerationism</title>
+<circle cx="132.29167" cy="132.29167" r="125.37917" fill="#15151a"/>
+<g transform="translate(132.29167 132.29167) scale(1.08) translate(-122 -132)" fill="none" stroke="#ff4d2e">
+<path d="M106 82 L152 132 L106 182" stroke-width="24" stroke-linejoin="miter" stroke-miterlimit="10"/>
+<path d="M152 82 L198 132 L152 182" stroke-width="24" stroke-linejoin="miter" stroke-miterlimit="10"/>
+<path d="M46 106 H86 M30 132 H86 M46 158 H86" stroke-width="11" stroke-linecap="round"/>
+</g>
+<circle cx="132.29167" cy="132.29167" r="125.37917" fill="none" stroke="#ff4d2e" stroke-width="5.29167"/>
+</svg>
