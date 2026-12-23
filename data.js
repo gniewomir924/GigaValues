@@ -1466,7 +1466,7 @@ const labelColors = {
     "Nihilist Anarchism": "#5b3a72",
     "TikTokianism": "#FF1744|scientific_socialism:0",
     "Prussian Socialism": "#4A5661",
-    "Polish National Socialism": "#8A6B3D",
+    "Polish National Socialism": "#B22222",
     "Tsarist Socialism": "#6B2432|scientific_socialism:-0.55"
 };
 
