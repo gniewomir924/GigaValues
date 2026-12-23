@@ -561,6 +561,10 @@
         {
           "text": "Keep materials in productive use through reuse, repair and recycling",
           "next": "circulus"
+        },
+        {
+          "text": "A government issuing its own currency can spend to mobilize resources; taxes help manage inflation and demand",
+          "next": "mmt"
         }
       ]
     },
@@ -685,6 +689,9 @@
     },
     {
       "id": "circulus"
+    },
+    {
+      "id": "mmt"
     },
     {
       "id": "fair_tax"
