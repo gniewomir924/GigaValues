@@ -564,7 +564,7 @@
         },
         {
           "text": "A government issuing its own currency can spend to mobilize resources; taxes help manage inflation and demand",
-          "next": "mmt_branch"
+          "next": "mmt"
         }
       ]
     },
@@ -695,24 +695,6 @@
     },
     {
       "id": "fair_tax"
-    },
-    {
-      "id": "mmt_branch",
-      "text": "Which feature of a sovereign currency system is most important?",
-      "options": [
-        {
-          "text": "The government issues and spends its own currency, while taxes help create demand for that currency and manage inflation",
-          "next": "mmt"
-        },
-        {
-          "text": "Public spending should be adjusted to maintain employment and use available productive capacity, with inflation as the key constraint",
-          "next": "mmt"
-        },
-        {
-          "text": "The state should use fiscal and monetary policy together, recognizing that a currency issuer is not financially constrained like a household",
-          "next": "mmt"
-        }
-      ]
     }
   ],
   "culture": [
@@ -943,7 +925,7 @@
         },
         {
           "text": "Through digital information systems, data and computational infrastructure",
-          "next": "cyberocracy_branch"
+          "next": "cyberocracy"
         }
       ]
     },
@@ -1374,24 +1356,6 @@
         {
           "text": "Political authority is divided or unstable, without a clear accountable arrangement",
           "next": "anocracy"
-        }
-      ]
-    },
-    {
-      "id": "cyberocracy_branch",
-      "text": "What role should digital systems play in governing society?",
-      "options": [
-        {
-          "text": "Data systems and algorithms should be central to coordinating public administration and policy",
-          "next": "cyberocracy"
-        },
-        {
-          "text": "Computational models should guide expert decision-making, while remaining subject to institutional oversight",
-          "next": "cyberocracy"
-        },
-        {
-          "text": "Networked information systems should form the core infrastructure through which political authority is exercised",
-          "next": "cyberocracy"
         }
       ]
     },
@@ -2495,7 +2459,7 @@
         },
         {
           "text": "Moral principles should be justifiable to everyone affected by them, and no one should be subject to rules they could reasonably reject",
-          "next": "contractualism_branch"
+          "next": "contractualism"
         }
       ]
     },
@@ -2623,7 +2587,7 @@
         },
         {
           "text": "Live in harmony with the natural way of things through simplicity, spontaneity and non-forcing action",
-          "next": "taoism_branch"
+          "next": "taoism"
         }
       ]
     },
@@ -2720,42 +2684,6 @@
     },
     {
       "id": "contractualism"
-    },
-    {
-      "id": "contractualism_branch",
-      "text": "What makes a moral principle acceptable to everyone affected by it?",
-      "options": [
-        {
-          "text": "No one could reasonably reject the principle as a basis for informed and mutual agreement",
-          "next": "contractualism"
-        },
-        {
-          "text": "The principle can be justified to each person as someone with equal moral standing",
-          "next": "contractualism"
-        },
-        {
-          "text": "Moral rules must be defensible through reciprocal reasons rather than imposed by authority or personal preference",
-          "next": "contractualism"
-        }
-      ]
-    },
-    {
-      "id": "taoism_branch",
-      "text": "Which aspect of Daoist philosophy is closest to your view?",
-      "options": [
-        {
-          "text": "Wu wei: act without forcing things, allowing action to follow the natural course of events",
-          "next": "taoism"
-        },
-        {
-          "text": "The Dao: reality follows an underlying way or process that cannot be fully captured in rigid concepts",
-          "next": "taoism"
-        },
-        {
-          "text": "Simplicity and naturalness: avoid artificial striving and live in accordance with one's nature",
-          "next": "taoism"
-        }
-      ]
     }
   ]
 }
