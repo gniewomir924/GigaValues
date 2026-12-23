@@ -564,7 +564,7 @@
         },
         {
           "text": "A government issuing its own currency can spend to mobilize resources; taxes help manage inflation and demand",
-          "next": "mmt"
+          "next": "mmt_branch"
         }
       ]
     },
@@ -695,6 +695,24 @@
     },
     {
       "id": "fair_tax"
+    },
+    {
+      "id": "mmt_branch",
+      "text": "Which feature of a sovereign currency system is most important?",
+      "options": [
+        {
+          "text": "The government issues and spends its own currency, while taxes help create demand for that currency and manage inflation",
+          "next": "mmt"
+        },
+        {
+          "text": "Public spending should be adjusted to maintain employment and use available productive capacity, with inflation as the key constraint",
+          "next": "mmt"
+        },
+        {
+          "text": "The state should use fiscal and monetary policy together, recognizing that a currency issuer is not financially constrained like a household",
+          "next": "mmt"
+        }
+      ]
     }
   ],
   "culture": [
@@ -2175,7 +2193,7 @@
         },
         {
           "text": "By entering existing parties, unions or organizations to influence them from within",
-          "next": "entryism"
+          "next": "entryism_branch"
         },
         {
           "text": "Through democratization and broader political participation",
@@ -2346,6 +2364,24 @@
     },
     {
       "id": "accelerationism"
+    },
+    {
+      "id": "entryism_branch",
+      "text": "How should influence be built from within an existing organization?",
+      "options": [
+        {
+          "text": "Join and work through its ordinary membership, committees and formal decision-making structures",
+          "next": "entryism"
+        },
+        {
+          "text": "Build an organized internal tendency or caucus to shift the organization's direction",
+          "next": "entryism"
+        },
+        {
+          "text": "Win support among members and gradually move the organization's programme toward a new position",
+          "next": "entryism"
+        }
+      ]
     }
   ],
   "philosophy": [
@@ -2459,7 +2495,7 @@
         },
         {
           "text": "Moral principles should be justifiable to everyone affected by them, and no one should be subject to rules they could reasonably reject",
-          "next": "contractualism"
+          "next": "contractualism_branch"
         }
       ]
     },
@@ -2587,7 +2623,7 @@
         },
         {
           "text": "Live in harmony with the natural way of things through simplicity, spontaneity and non-forcing action",
-          "next": "taoism"
+          "next": "taoism_branch"
         }
       ]
     },
@@ -2684,6 +2720,42 @@
     },
     {
       "id": "contractualism"
+    },
+    {
+      "id": "contractualism_branch",
+      "text": "What makes a moral principle acceptable to everyone affected by it?",
+      "options": [
+        {
+          "text": "No one could reasonably reject the principle as a basis for informed and mutual agreement",
+          "next": "contractualism"
+        },
+        {
+          "text": "The principle can be justified to each person as someone with equal moral standing",
+          "next": "contractualism"
+        },
+        {
+          "text": "Moral rules must be defensible through reciprocal reasons rather than imposed by authority or personal preference",
+          "next": "contractualism"
+        }
+      ]
+    },
+    {
+      "id": "taoism_branch",
+      "text": "Which aspect of Daoist philosophy is closest to your view?",
+      "options": [
+        {
+          "text": "Wu wei: act without forcing things, allowing action to follow the natural course of events",
+          "next": "taoism"
+        },
+        {
+          "text": "The Dao: reality follows an underlying way or process that cannot be fully captured in rigid concepts",
+          "next": "taoism"
+        },
+        {
+          "text": "Simplicity and naturalness: avoid artificial striving and live in accordance with one's nature",
+          "next": "taoism"
+        }
+      ]
     }
   ]
 }
