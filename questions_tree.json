@@ -2211,7 +2211,7 @@
         },
         {
           "text": "By entering existing parties, unions or organizations to influence them from within",
-          "next": "entryism_branch"
+          "next": "entryism"
         },
         {
           "text": "Through democratization and broader political participation",
@@ -2382,24 +2382,6 @@
     },
     {
       "id": "accelerationism"
-    },
-    {
-      "id": "entryism_branch",
-      "text": "How should influence be built from within an existing organization?",
-      "options": [
-        {
-          "text": "Join and work through its ordinary membership, committees and formal decision-making structures",
-          "next": "entryism"
-        },
-        {
-          "text": "Build an organized internal tendency or caucus to shift the organization's direction",
-          "next": "entryism"
-        },
-        {
-          "text": "Win support among members and gradually move the organization's programme toward a new position",
-          "next": "entryism"
-        }
-      ]
     }
   ],
   "philosophy": [
