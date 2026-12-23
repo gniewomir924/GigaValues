@@ -875,9 +875,6 @@
       "id": "alternative_modernism"
     },
     {
-      "id": "secular_humanism"
-    },
-    {
       "id": "futurism"
     },
     {
@@ -915,10 +912,6 @@
         {
           "text": "Emphasize social equality and collective progress",
           "next": "social_progressivism"
-        },
-        {
-          "text": "Promote human dignity, reason and a secular ethical outlook",
-          "next": "secular_humanism"
         }
       ]
     }
