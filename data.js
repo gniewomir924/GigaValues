@@ -291,7 +291,9 @@ const resultsMapping = {
         "virtue_ethics": "Virtue Ethics",
         "skepticism": "Skepticism",
         "relativism": "Relativism",
-        "post_structuralism": "Post-Structuralism"
+        "post_structuralism": "Post-Structuralism",
+        "taoism": "Taoism",
+        "contractualism": "Contractualism"
     }
 };
 
