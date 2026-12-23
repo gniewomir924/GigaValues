@@ -40,6 +40,10 @@ const HV = (function () {
         const label = labelMapping[key];
         if (!(label in labelOrder)) labelOrder[label] = Object.keys(labelOrder).length;
     });
+    // Include newer ideology profiles that have scores but no legacy labelMapping signature.
+    Object.keys(ideologyScores || {}).forEach(label => {
+        if (!(label in labelOrder)) labelOrder[label] = Object.keys(labelOrder).length;
+    });
 
     // Stances of every ideology: { label: { value: stance } }, parsed from "value:score|value:score"
     // An ideology without scores falls back to the first of its old value sets, every value at +1.
