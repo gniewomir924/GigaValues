@@ -333,7 +333,8 @@ const ideologyGroups = {
         "Revolutionary Nationalism",
         "National Radicalism",
         "Paetel's National Bolshevism",
-        "Gay Techno-Fascism"
+        "Gay Techno-Fascism",
+        "Polish National Socialism"
     ],
     "Reactionary": [
         "Volkism",
@@ -453,9 +454,7 @@ const ideologyGroups = {
         "Liberal Imperialism",
         "Liberal Meritocracy"
     ],
-    "Socialist": [
-        "Polish National Socialism",
-        "Christian Socialism",
+    "Socialist": ["Christian Socialism",
         "National Bolshevism",
         "Democratic Socialism",
         "Conservative Socialism",
@@ -472,6 +471,7 @@ const ideologyGroups = {
         "American Technocracy",
         "Fabian Socialism",
         "Ujamaa"
+    
     ],
     "Marxist": [
         "Italian Left Communism",
