@@ -2174,6 +2174,10 @@
           "next": "sch_gradual"
         },
         {
+          "text": "By entering existing parties, unions or organizations to influence them from within",
+          "next": "entryism"
+        },
+        {
           "text": "Through democratization and broader political participation",
           "next": "democratization"
         },
@@ -2288,6 +2292,9 @@
           "next": "putsch"
         }
       ]
+    },
+    {
+      "id": "entryism"
     },
     {
       "id": "reformism"
