@@ -1467,7 +1467,7 @@ const labelColors = {
     "Nihilist Anarchism": "#5b3a72",
     "TikTokianism": "#FF1744|scientific_socialism:0",
     "Prussian Socialism": "#4A5661",
-    "Polish National Socialism": "#8A6B3D",
+    "Polish National Socialism": "#8A6B3:#8A6B3D|social_market:-0.75|rhine_capitalism:-0.8|stakeholder_capitalism:-0.45|paternalistic_capitalism:-0.8|social_solidarity_economy:0.95|islamic_economics:0|producerism:0.7|ordnungspolitik:-0.65|residualism:-0.8|basic_income_capitalism:-0.45|laissez_faire:-1|countereconomics:-0.9|state_capitalism:0.25|state_socialism:0.75|dirigisme:0.9|keynesianism:0.1|third_way:0.35|neo_corporatism:-0.15|corporatism:-0.1|social_corporatism:0.05|state_corporatism:-0.65|yellow_socialism:-0.75|mutualism:0.3|guild_socialism:0.5|syndicalism:0.55|market_socialism:0.15|free_socialism:0.25|communization:-0.9|utopian_socialism:0.2|mutual_distributism:0.45|social_distributism:0.55|agrarian_socialism:0.85|distributism:0.5|feudalism:-1|cameralism:0.45|free_market_distributism:-0.25|parecon:0.35|corporatocracy:-1|hierarchical_communism:-0.7|cybernetic_socialism:0.1|ghent_system:0|pornocracy:-1|national_distributism:0.8|barter_trade:-0.9|social_credit:0.1|integral_humanism:0.2|scientific_socialism:-0.6",
     "Tsarist Socialism": "#6B2432|scientific_socialism:-0.55"
 };
 
