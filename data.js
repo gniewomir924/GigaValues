@@ -599,10 +599,7 @@ const ideologyGroups = {
         "Soylentism",
         "Burgundian System",
         "Russian Imperial Cult",
-        "Anarcho-Fascism"
-    ],
-    "Giga": [
-        "Gigaism",
+        "Anarcho-Fascism",
         "TikTokianism"
     ]
 };
