@@ -165,7 +165,29 @@
             if (closestMatches.length > 0) {
                 closestSection.style.display = 'flex';
                 closestMatches.forEach((match, index) => {
-                    const color = (labelColors[match.label] || '#7a7a7a').slice(0, 7);
+                    let color = (labelColors[match.label] || '#7a7a7a').slice(0, 7);
+                    // Brighten dark ideology colours so the pill text remains readable on the dark page.
+                    // Keep the original hue while lifting the lightness, matching Guided Results.
+                    {
+                        const [r, g, b] = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16) / 255);
+                        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+                        const lightness = (max + min) / 2;
+                        if (lightness < 0.55) {
+                            let hue = 0, saturation = 0;
+                            if (max !== min) {
+                                const delta = max - min;
+                                saturation = lightness > 0.5
+                                    ? delta / (2 - max - min)
+                                    : delta / (max + min);
+                                hue = (max === r
+                                    ? (g - b) / delta + (g < b ? 6 : 0)
+                                    : max === g
+                                        ? (b - r) / delta + 2
+                                        : (r - g) / delta + 4) * 60;
+                            }
+                            color = `hsl(${Math.round(hue)}, ${Math.round(Math.min(100, Math.max(saturation, 0.45) * 100 + 15))}%, 66%)`;
+                        }
+                    }
 
                     // Same look as the original "Next closest match": an outlined bubble in the ideology's color
                     const pill = document.createElement('a');
