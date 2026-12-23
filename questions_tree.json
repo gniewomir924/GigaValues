@@ -2456,6 +2456,10 @@
         {
           "text": "There are no objectively binding moral principles or universal moral obligations",
           "next": "amoralism"
+        },
+        {
+          "text": "Moral principles should be justifiable to everyone affected by them, and no one should be subject to rules they could reasonably reject",
+          "next": "contractualism"
         }
       ]
     },
@@ -2580,6 +2584,10 @@
         {
           "text": "Political and social order should be understood through a civilizational and traditional synthesis",
           "next": "byzantinism"
+        },
+        {
+          "text": "Live in harmony with the natural way of things through simplicity, spontaneity and non-forcing action",
+          "next": "taoism"
         }
       ]
     },
@@ -2670,6 +2678,12 @@
           "next": "naturalism"
         }
       ]
+    },
+    {
+      "id": "taoism"
+    },
+    {
+      "id": "contractualism"
     }
   ]
 }
