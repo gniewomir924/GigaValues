@@ -1742,6 +1742,10 @@
         {
           "text": "Protect wild nature through legal wilderness zones and strict ecological limits",
           "next": "conservationism"
+        },
+        {
+          "text": "Cut back energy use and material production in rich societies, sharing work and wealth so everyone can live well within ecological limits",
+          "next": "degrowth"
         }
       ]
     },
@@ -1865,6 +1869,9 @@
     },
     {
       "id": "posthumanism"
+    },
+    {
+      "id": "degrowth"
     }
   ],
   "social_control": [
