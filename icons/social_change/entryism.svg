@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <title>Entryism</title>
+  <desc>A figure crossing through an open doorway, symbolizing entering an established organization to influence it from within.</desc>
+  <circle cx="500" cy="500" r="465" fill="#263B58" stroke="#D9B96E" stroke-width="28"/>
+  <g fill="none" stroke="#D9B96E" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 770 V250 H670 V770"/>
+    <path d="M330 250 L590 315 V770"/>
+    <path d="M590 315 V770"/>
+    <path d="M210 770 H790"/>
+    <path d="M160 500 H455"/>
+    <path d="M385 430 L455 500 L385 570"/>
+  </g>
+  <circle cx="525" cy="430" r="38" fill="#D9B96E"/>
+  <path d="M525 485 V650 M525 535 L465 590 M525 535 L580 585 M525 650 L480 735 M525 650 L575 735" fill="none" stroke="#D9B96E" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
