@@ -67,16 +67,19 @@
         try { localStorage.setItem("hvResultMode", "custom"); } catch (e) { /* storage unavailable */ }
         function renderResults() {
             const container = document.getElementById('results-container');
+            container.innerHTML = '';
 
-            // One chosen value per category, with an Add new values tile while the category is empty.
+            // One chosen value per category. A selected value can be removed or replaced.
             categories.forEach(category => {
                 const item = (answers[category] || [])[0];
-                const wrapper = document.createElement('a');
+                const wrapper = document.createElement('div');
                 wrapper.className = 'result-item';
-                wrapper.style.textDecoration = 'none';
-                wrapper.style.color = 'inherit';
+                wrapper.style.position = 'relative';
                 if (item) {
-                    wrapper.href = `description.html?id=${item.value}&cat=${category}`;
+                    const link = document.createElement('a');
+                    link.href = `description.html?id=${item.value}&cat=${category}`;
+                    link.style.textDecoration = 'none';
+                    link.style.color = 'inherit';
                     const img = document.createElement('img');
                     img.src = `icons/${category}/${item.value}.svg`;
                     img.className = 'result-icon';
@@ -85,15 +88,33 @@
                     const name = document.createElement('p');
                     name.className = 'result-text';
                     setName(name, HV.nameOf(category, item.value));
-                    wrapper.append(img, name);
+                    link.append(img, name);
+
+                    const remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.textContent = 'Remove';
+                    remove.title = `Remove ${HV.nameOf(category, item.value)}`;
+                    remove.setAttribute('aria-label', `Remove ${HV.nameOf(category, item.value)}`);
+                    remove.style.cssText = 'margin-top:6px; padding:5px 10px; font-size:.8rem;';
+                    remove.onclick = () => {
+                        delete answers[category];
+                        HV.saveAnswers(answers);
+                        renderResults();
+                        if (typeof HVCharts !== 'undefined') HVCharts.update(answers);
+                    };
+                    wrapper.append(link, remove);
                 } else {
-                    wrapper.href = `pick.html?cat=${category}&return=guided-custom`;
+                    const add = document.createElement('a');
+                    add.href = `pick.html?cat=${category}&return=guided-custom`;
+                    add.style.textDecoration = 'none';
+                    add.style.color = 'inherit';
                     const circle = document.createElement('div');
                     circle.className = 'result-icon result-none add-icon';
                     const name = document.createElement('p');
                     name.className = 'result-text';
                     name.textContent = 'Add new values';
-                    wrapper.append(circle, name);
+                    add.append(circle, name);
+                    wrapper.appendChild(add);
                 }
                 container.appendChild(wrapper);
             });
