@@ -70,14 +70,14 @@
             if (iconSources[itemId] === "ai") {
                 sourceBtn.style.display = 'none';
                 originalSign.innerText = 'AI-generated icon';
-                originalSign.style.display = 'block';
+                originalSign.style.display = 'none';
             } else if (iconSources[itemId] && iconSources[itemId] !== "") {
                 sourceBtn.style.display = 'block';
                 originalSign.style.display = 'none';
             } else {
                 sourceBtn.style.display = 'none';
                 originalSign.innerText = 'Source not provided';
-                originalSign.style.display = 'block';
+                originalSign.style.display = 'none';
             }
         }
 
