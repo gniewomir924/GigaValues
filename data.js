@@ -162,8 +162,7 @@ const resultsMapping = {
     "nation": {
         "Cosmopolitanism": "Cosmopolitanism",
         "state_nationalism": "State Nationalism",
-        "state_nationalism": "ai",
-    "civic_nationalism": "Civic Nationalism",
+        "civic_nationalism": "Civic Nationalism",
         "cultural_nationalism": "Cultural Nationalism",
         "religious_nationalism": "Religious Nationalism",
         "ethnic_nationalism": "Ethnic Nationalism",
@@ -2425,6 +2424,7 @@ const iconSources = {
     "anarcho_monarchism": "https://www.reddit.com/r/vexillology/comments/aqt0of/flag_of_anarchomonarchy/",
     "neocameralism": "",
     "Cosmopolitanism": "https://commons.wikimedia.org/wiki/File:International_Flag_of_Planet_Earth.svg",
+    "state_nationalism": "ai",
     "civic_nationalism": "https://polcompball.wiki/Civic_Nationalism",
     "cultural_nationalism": "https://polcompball.wiki/Cultural_Nationalism",
     "ethnic_nationalism": "https://polcompball.wiki/Ethnonationalism",
