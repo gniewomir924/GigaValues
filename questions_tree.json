@@ -35,6 +35,16 @@
           "next": "e_security"
         },
         {
+          "text": "Actively steer the economy, or reform money and purchasing power",
+          "next": "e_market_more"
+        }
+      ]
+    },
+    {
+      "id": "e_market_more",
+      "text": "Which approach fits best?",
+      "options": [
+        {
           "text": "Steer the economy for stability, growth and national coordination",
           "next": "e_steer"
         },
@@ -88,6 +98,16 @@
           "text": "Direct investment and key industries through state planning, beyond regulating",
           "next": "dirigisme"
         },
+        {
+          "text": "Coordinate through national pacts, or keep competition open with stable money",
+          "next": "e_steer_more"
+        }
+      ]
+    },
+    {
+      "id": "e_steer_more",
+      "text": "Which approach fits best?",
+      "options": [
         {
           "text": "Negotiate national wage and price pacts between government, business and unions",
           "next": "neo_corporatism"
@@ -159,6 +179,16 @@
           "next": "utopian_socialism"
         },
         {
+          "text": "Abolish money altogether: through revolution, or by exchanging goods and services directly",
+          "next": "e_stateless_more"
+        }
+      ]
+    },
+    {
+      "id": "e_stateless_more",
+      "text": "Which approach fits best?",
+      "options": [
+        {
           "text": "Abolish money, wages and classes at once, through revolution",
           "next": "communization"
         },
@@ -184,6 +214,16 @@
           "text": "Use hierarchical or traditional systems of economic management",
           "next": "e_order"
         },
+        {
+          "text": "Build alternatives to the usual market and state, or prioritize a particular productive class",
+          "next": "e_other_more"
+        }
+      ]
+    },
+    {
+      "id": "e_other_more",
+      "text": "Which approach fits best?",
+      "options": [
         {
           "text": "Build alternatives to conventional market and state arrangements",
           "next": "e_alternatives",
@@ -555,6 +595,16 @@
           "next": "r_none"
         },
         {
+          "text": "A different funding principle: tribute, reuse of materials, or a state that issues its own currency",
+          "next": "r1_more"
+        }
+      ]
+    },
+    {
+      "id": "r1_more",
+      "text": "Which principle fits best?",
+      "options": [
+        {
           "text": "Regular tribute from subordinate territories or communities",
           "next": "tributary_system"
         },
@@ -617,16 +667,26 @@
           "next": "mixed_lvt"
         },
         {
+          "text": "Trade-based: import duties only, or wider protection of domestic producers",
+          "next": "r_other_more"
+        },
+        {
+          "text": "Replace income taxes with a broad retail-consumption tax",
+          "next": "fair_tax"
+        }
+      ]
+    },
+    {
+      "id": "r_other_more",
+      "text": "Which trade-based approach fits best?",
+      "options": [
+        {
           "text": "Import duties and customs, with no domestic taxes on citizens",
           "next": "tariff_funding"
         },
         {
           "text": "Protect domestic industries and producers through tariffs, import restrictions, subsidies and other trade barriers",
           "next": "protectionism"
-        },
-        {
-          "text": "Replace income taxes with a broad retail-consumption tax",
-          "next": "fair_tax"
         }
       ]
     },
@@ -795,16 +855,26 @@
           "next": "neoreactionaryism"
         },
         {
+          "text": "Modernity on different terms: using modern industry for heritage, or a new path outside the mainstream",
+          "next": "c_break_more"
+        },
+        {
+          "text": "Sweep the past away: glorify speed, machines, youth and constant renewal, and treat tradition, museums and inherited reverence as obstacles",
+          "next": "futurism"
+        }
+      ]
+    },
+    {
+      "id": "c_break_more",
+      "text": "Which path fits best?",
+      "options": [
+        {
           "text": "Modern industry and science used to strengthen traditional or romantic heritage",
           "next": "reactionary_modernism"
         },
         {
           "text": "A new path to modernity outside the existing mainstream",
           "next": "alternative_modernism"
-        },
-        {
-          "text": "Sweep the past away: glorify speed, machines, youth and constant renewal, and treat tradition, museums and inherited reverence as obstacles",
-          "next": "futurism"
         }
       ]
     },
@@ -916,6 +986,16 @@
           "next": "a_single"
         },
         {
+          "text": "Another structure: a limited or absent state, an executive or mixed system, or rule by information systems",
+          "next": "a1_more"
+        }
+      ]
+    },
+    {
+      "id": "a1_more",
+      "text": "Which structure fits best?",
+      "options": [
+        {
           "text": "With a deliberately limited or absent state",
           "next": "a_none"
         },
@@ -987,6 +1067,16 @@
           "text": "A monarch with a constitution and an elected parliament, but keeping substantial real powers",
           "next": "semi_constitutional"
         },
+        {
+          "text": "A ruling class instead of a monarch: an inherited aristocracy, or a small wealthy clique",
+          "next": "a_hereditary_more"
+        }
+      ]
+    },
+    {
+      "id": "a_hereditary_more",
+      "text": "Which ruling class fits best?",
+      "options": [
         {
           "text": "A ruling class distinguished by inherited status, education and land-based stakes",
           "next": "aristocracy"
@@ -1382,6 +1472,16 @@
           "next": "n_wider"
         },
         {
+          "text": "Control over entry and membership at the border, or loyalty to a ruling house",
+          "next": "n1_more"
+        }
+      ]
+    },
+    {
+      "id": "n1_more",
+      "text": "Which fits best?",
+      "options": [
+        {
           "text": "Control over entry and membership at the border",
           "next": "n_borders"
         },
@@ -1404,16 +1504,26 @@
           "next": "cultural_nationalism"
         },
         {
+          "text": "A shared religious tradition, or the nation's ancestral spirit and mythology",
+          "next": "n_nation_more"
+        },
+        {
+          "text": "Several coexisting communities in one state, each keeping its own language, customs and autonomy",
+          "next": "multiculturalism"
+        }
+      ]
+    },
+    {
+      "id": "n_nation_more",
+      "text": "Which fits best?",
+      "options": [
+        {
           "text": "Adherence to one shared religious tradition",
           "next": "religious_nationalism"
         },
         {
           "text": "The nation's ancestral spirit, folklore and mythology",
           "next": "romantic_nationalism"
-        },
-        {
-          "text": "Several coexisting communities in one state, each keeping its own language, customs and autonomy",
-          "next": "multiculturalism"
         }
       ]
     },
@@ -1743,16 +1853,26 @@
           "next": "neoluddism"
         },
         {
+          "text": "Rural life and nature: farming and land stewardship, or protected wild nature",
+          "next": "t_limit_more"
+        },
+        {
+          "text": "Cut back energy use and material production in rich societies, sharing work and wealth so everyone can live well within ecological limits",
+          "next": "degrowth"
+        }
+      ]
+    },
+    {
+      "id": "t_limit_more",
+      "text": "Which fits best?",
+      "options": [
+        {
           "text": "Center life on farming, land stewardship and rural communities",
           "next": "agrarianism"
         },
         {
           "text": "Protect wild nature through legal wilderness zones and strict ecological limits",
           "next": "conservationism"
-        },
-        {
-          "text": "Cut back energy use and material production in rich societies, sharing work and wealth so everyone can live well within ecological limits",
-          "next": "degrowth"
         }
       ]
     },
@@ -1765,12 +1885,8 @@
           "next": "environmentalism"
         },
         {
-          "text": "Large-scale manufacturing, energy and infrastructure to maximize material abundance",
-          "next": "industrialism"
-        },
-        {
-          "text": "An economy led by services, electronics and communication technologies",
-          "next": "post_industrialism"
+          "text": "Industry or services leading an abundant economy: large-scale manufacturing, or electronics and communication",
+          "next": "t_tool_more"
         },
         {
           "text": "Decentralized, repairable, open-source and human-scale tools that serve personal creativity and local autonomy",
@@ -1779,6 +1895,20 @@
         {
           "text": "A morally neutral practical tool, adopted, regulated or discarded according to immediate human utility",
           "next": "instrumentalism"
+        }
+      ]
+    },
+    {
+      "id": "t_tool_more",
+      "text": "Which fits best?",
+      "options": [
+        {
+          "text": "Large-scale manufacturing, energy and infrastructure to maximize material abundance",
+          "next": "industrialism"
+        },
+        {
+          "text": "An economy led by services, electronics and communication technologies",
+          "next": "post_industrialism"
         }
       ]
     },
@@ -2055,6 +2185,16 @@
           "next": "confederalism"
         },
         {
+          "text": "The extremes: total control from a dominant center, or the smallest local units",
+          "next": "to1_more"
+        }
+      ]
+    },
+    {
+      "id": "to1_more",
+      "text": "Which fits best?",
+      "options": [
+        {
           "text": "Total or hegemonic control from a dominant center",
           "next": "to_extreme"
         },
@@ -2170,6 +2310,28 @@
       "text": "How should fundamental social and political change primarily be achieved?",
       "options": [
         {
+          "text": "Through reform and participation: gradual change, entering existing organizations, democratization or popular action",
+          "next": "sch1_more"
+        },
+        {
+          "text": "Through changes to political sovereignty or the restoration or reorganization of political authority",
+          "next": "sch_sovereignty"
+        },
+        {
+          "text": "Through a fundamental rupture with the existing social and political order",
+          "next": "sch_break"
+        },
+        {
+          "text": "By accelerating technological, economic and social processes to bring about transformative systemic change",
+          "next": "accelerationism"
+        }
+      ]
+    },
+    {
+      "id": "sch1_more",
+      "text": "Which kind of reform fits best?",
+      "options": [
+        {
           "text": "Through gradual change within the existing social and political system",
           "next": "sch_gradual"
         },
@@ -2184,18 +2346,6 @@
         {
           "text": "Through popular participation and collective democratic action",
           "next": "sch_popular"
-        },
-        {
-          "text": "Through changes to political sovereignty or the restoration or reorganization of political authority",
-          "next": "sch_sovereignty"
-        },
-        {
-          "text": "Through a fundamental rupture with the existing social and political order",
-          "next": "sch_break"
-        },
-        {
-          "text": "By accelerating technological, economic and social processes to bring about transformative systemic change",
-          "next": "accelerationism"
         }
       ]
     },
@@ -2265,6 +2415,16 @@
           "text": "A sudden unconstitutional attempt by a faction within or close to the state to seize political power",
           "next": "sch_coup_type"
         },
+        {
+          "text": "Unrest outside the law: a popular uprising, or violence against civilians to coerce authorities",
+          "next": "sch_break_more"
+        }
+      ]
+    },
+    {
+      "id": "sch_break_more",
+      "text": "Which fits best?",
+      "options": [
         {
           "text": "A popular uprising against established political authority outside ordinary constitutional channels",
           "next": "insurrectionism"
@@ -2366,16 +2526,22 @@
           "next": "p_act"
         },
         {
+          "text": "Whether human life has meaning, or how human nature, value and social order should be understood",
+          "next": "p1_more"
+        }
+      ]
+    },
+    {
+      "id": "p1_more",
+      "text": "Which fits best?",
+      "options": [
+        {
           "text": "Whether human existence has meaning or purpose",
           "next": "p_meaning"
         },
         {
           "text": "How human nature, value and social order should be understood",
           "next": "p_other"
-        },
-        {
-          "text": "Which philosophical tradition or method best fits my view?",
-          "next": "p_schools"
         }
       ]
     },
@@ -2454,12 +2620,22 @@
           "next": "stoicism"
         },
         {
+          "text": "Something else: self-interest, no binding morality, or principles everyone could justify to each other",
+          "next": "p_act_more"
+        }
+      ]
+    },
+    {
+      "id": "p_act_more",
+      "text": "Which fits best?",
+      "options": [
+        {
           "text": "The individual's own interests and personal welfare should be the primary basis for moral decisions",
           "next": "egoism"
         },
         {
           "text": "There are no objectively binding moral principles or universal moral obligations",
-          "next": "moral_nihilism"
+          "next": "amoralism"
         },
         {
           "text": "Moral principles should be justifiable to everyone affected by them, and no one should be subject to rules they could reasonably reject",
@@ -2477,7 +2653,7 @@
         },
         {
           "text": "Existence has no inherent meaning, predetermined purpose or objectively established value",
-          "next": "p_meaning_no"
+          "next": "nihilism"
         },
         {
           "text": "People naturally seek meaning, but the universe offers no final answer; we should face this absurdity honestly and live fully anyway",
@@ -2540,7 +2716,13 @@
       "id": "egoism"
     },
     {
+      "id": "amoralism"
+    },
+    {
       "id": "existentialism"
+    },
+    {
+      "id": "nihilism"
     },
     {
       "id": "social_darwinism"
@@ -2579,6 +2761,16 @@
           "text": "Truth or values depend on context, perspectives or frameworks",
           "next": "relativism"
         },
+        {
+          "text": "A civilizational and traditional synthesis, or living in harmony with the natural way of things",
+          "next": "p_other_more"
+        }
+      ]
+    },
+    {
+      "id": "p_other_more",
+      "text": "Which fits best?",
+      "options": [
         {
           "text": "Political and social order should be understood through a civilizational and traditional synthesis",
           "next": "byzantinism"
@@ -2682,133 +2874,6 @@
     },
     {
       "id": "contractualism"
-    },
-    {
-      "id": "p_meaning_no",
-      "text": "What follows most closely from the absence of inherent meaning?",
-      "options": [
-        {
-          "text": "We face the tension between our search for meaning and the universe's silence",
-          "next": "absurdism"
-        },
-        {
-          "text": "People can create meaning through their choices",
-          "next": "existentialism"
-        }
-      ]
-    },
-    {
-      "id": "p_schools",
-      "text": "Which approach is closest to your philosophical outlook?",
-      "options": [
-        {
-          "text": "Experience, society and culture",
-          "next": "p_new_methods"
-        },
-        {
-          "text": "Classical and historical philosophy",
-          "next": "p_new_traditions"
-        },
-        {
-          "text": "Ethical foundations",
-          "next": "p_new_ethics"
-        }
-      ]
-    },
-    {
-      "id": "p_new_methods",
-      "text": "What is most important to understanding human life?",
-      "options": [
-        {
-          "text": "Lived experience as it appears to consciousness",
-          "next": "phenomenology"
-        },
-        {
-          "text": "Underlying structures and relations in culture",
-          "next": "structuralism"
-        },
-        {
-          "text": "Social categories and norms are produced through interaction",
-          "next": "social_constructivism"
-        }
-      ]
-    },
-    {
-      "id": "p_new_traditions",
-      "text": "Which tradition is closest?",
-      "options": [
-        {
-          "text": "Intelligible forms beyond changing appearances",
-          "next": "platonism"
-        },
-        {
-          "text": "Form, purpose and practical reason",
-          "next": "aristotelianism"
-        },
-        {
-          "text": "Dialectical historical development",
-          "next": "hegelianism"
-        },
-        {
-          "text": "Critique of inherited morality and creation of values",
-          "next": "nietzscheanism"
-        },
-        {
-          "text": "The dignity and relational nature of persons",
-          "next": "personalism"
-        }
-      ]
-    },
-    {
-      "id": "p_new_ethics",
-      "text": "Which claim about morality is closest?",
-      "options": [
-        {
-          "text": "Some moral truths hold independently of our opinions",
-          "next": "moral_realism"
-        },
-        {
-          "text": "There are no objective moral truths",
-          "next": "moral_nihilism"
-        },
-        {
-          "text": "Consequences determine whether actions are right",
-          "next": "consequentialism"
-        }
-      ]
-    },
-    {
-      "id": "moral_nihilism"
-    },
-    {
-      "id": "moral_realism"
-    },
-    {
-      "id": "social_constructivism"
-    },
-    {
-      "id": "phenomenology"
-    },
-    {
-      "id": "structuralism"
-    },
-    {
-      "id": "hegelianism"
-    },
-    {
-      "id": "nietzscheanism"
-    },
-    {
-      "id": "platonism"
-    },
-    {
-      "id": "aristotelianism"
-    },
-    {
-      "id": "personalism"
-    },
-    {
-      "id": "consequentialism"
     }
   ]
 }
