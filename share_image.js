@@ -449,6 +449,8 @@ const HVImage = (function () {
             h *= 60;
         }
         if (l >= 0.55) return hex;
+        // Keep neutral greys neutral when brightening for dark backgrounds.
+        if (max - min < 0.025) return `hsl(0, 0%, 66%)`;
         return `hsl(${Math.round(h)}, ${Math.round(Math.min(100, Math.max(sat, 0.45) * 100 + 15))}%, 66%)`;
     }
 
