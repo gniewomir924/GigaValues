@@ -2635,7 +2635,7 @@
         },
         {
           "text": "There are no objectively binding moral principles or universal moral obligations",
-          "next": "amoralism"
+          "next": "moral_nihilism"
         },
         {
           "text": "Moral principles should be justifiable to everyone affected by them, and no one should be subject to rules they could reasonably reject",
@@ -2716,7 +2716,7 @@
       "id": "egoism"
     },
     {
-      "id": "amoralism"
+      "id": "moral_nihilism"
     },
     {
       "id": "existentialism"
