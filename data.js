@@ -2040,6 +2040,9 @@ const philosophyDescriptions = {
     "personalism": "Places the person, their dignity, freedom and relationships at the centre of philosophical inquiry. Its religious and secular variants differ in their foundations.",
     "consequentialism": "Evaluates the moral rightness of actions or rules by their consequences. Utilitarianism is one version, but consequentialists can disagree about which outcomes matter.",
 };
+// Make philosophy value descriptions available to the shared page lookup.
+Object.assign(descriptions, philosophyDescriptions);
+
 
 const ideologyScores = {
     "National Syndicalism": "syndicalism:1|corporatism:0.6|laissez_faire:-1|state_socialism:-0.8|communization:-1|representative_democracy:-1|ethical_statism:0.8|civil_liberalism:-1|reactionary_modernism:0.5|romantic_nationalism:0.8|Cosmopolitanism:-1|Internationalism:-1|regimentalism:0.5|hierarchical_communism:0.7|syndicracy:0.7|organic_democracy:0.4|productive_democracy:0.5|organic_statism:0.6|futurism:0.4|state_corporatism:0.6|protectionism:0.7|actual_idealism:0.6|thomism:0.6|individualism:-0.84|existentialism:-0.65|pluralism:-0.62|naturalism:-0.62|deontology:-0.58|rationalism:-0.57|monism:0.57|electoralism:-1|democratization:-0.28|islamic_economics:-0.02|stakeholder_capitalism:0.03|producerism:0.8|mass_surveillance:-0.4|post_structuralism:-0.65|barter_trade:-0.9|social_credit:0.8|integral_humanism:0.6|negative_income_taxation:-0.9|kratocracy:0.8|noocracy:-0.9|anocracy:-0.9|scientocracy:-0.57|presidential:-0.9|semi_presidential:-0.9|parliamentary_republic:-0.9|scientific_socialism:0.25",
