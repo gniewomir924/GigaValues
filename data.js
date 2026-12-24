@@ -1348,7 +1348,7 @@ const labelColors = {
     "Liberal Meritocracy": "#2b82a3",
     "Christian Socialism": "#8B0000",
     "National Bolshevism": "#690000",
-    "Paetel's National Bolshevism": "#702523",
+    "Paetel's National Bolshevism": "#8B0000",
     "Democratic Socialism": "#E34234",
     "Conservative Socialism": "#7e1e1e",
     "Paleosocialism": "#77223e",
