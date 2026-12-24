@@ -2372,6 +2372,10 @@
         {
           "text": "How human nature, value and social order should be understood",
           "next": "p_other"
+        },
+        {
+          "text": "Which philosophical tradition or method best fits my view?",
+          "next": "p_schools"
         }
       ]
     },
@@ -2455,7 +2459,7 @@
         },
         {
           "text": "There are no objectively binding moral principles or universal moral obligations",
-          "next": "amoralism"
+          "next": "moral_nihilism"
         },
         {
           "text": "Moral principles should be justifiable to everyone affected by them, and no one should be subject to rules they could reasonably reject",
@@ -2473,7 +2477,7 @@
         },
         {
           "text": "Existence has no inherent meaning, predetermined purpose or objectively established value",
-          "next": "nihilism"
+          "next": "p_meaning_no"
         },
         {
           "text": "People naturally seek meaning, but the universe offers no final answer; we should face this absurdity honestly and live fully anyway",
@@ -2536,13 +2540,7 @@
       "id": "egoism"
     },
     {
-      "id": "amoralism"
-    },
-    {
       "id": "existentialism"
-    },
-    {
-      "id": "nihilism"
     },
     {
       "id": "social_darwinism"
@@ -2684,6 +2682,133 @@
     },
     {
       "id": "contractualism"
+    },
+    {
+      "id": "p_meaning_no",
+      "text": "What follows most closely from the absence of inherent meaning?",
+      "options": [
+        {
+          "text": "We face the tension between our search for meaning and the universe's silence",
+          "next": "absurdism"
+        },
+        {
+          "text": "People can create meaning through their choices",
+          "next": "existentialism"
+        }
+      ]
+    },
+    {
+      "id": "p_schools",
+      "text": "Which approach is closest to your philosophical outlook?",
+      "options": [
+        {
+          "text": "Experience, society and culture",
+          "next": "p_new_methods"
+        },
+        {
+          "text": "Classical and historical philosophy",
+          "next": "p_new_traditions"
+        },
+        {
+          "text": "Ethical foundations",
+          "next": "p_new_ethics"
+        }
+      ]
+    },
+    {
+      "id": "p_new_methods",
+      "text": "What is most important to understanding human life?",
+      "options": [
+        {
+          "text": "Lived experience as it appears to consciousness",
+          "next": "phenomenology"
+        },
+        {
+          "text": "Underlying structures and relations in culture",
+          "next": "structuralism"
+        },
+        {
+          "text": "Social categories and norms are produced through interaction",
+          "next": "social_constructivism"
+        }
+      ]
+    },
+    {
+      "id": "p_new_traditions",
+      "text": "Which tradition is closest?",
+      "options": [
+        {
+          "text": "Intelligible forms beyond changing appearances",
+          "next": "platonism"
+        },
+        {
+          "text": "Form, purpose and practical reason",
+          "next": "aristotelianism"
+        },
+        {
+          "text": "Dialectical historical development",
+          "next": "hegelianism"
+        },
+        {
+          "text": "Critique of inherited morality and creation of values",
+          "next": "nietzscheanism"
+        },
+        {
+          "text": "The dignity and relational nature of persons",
+          "next": "personalism"
+        }
+      ]
+    },
+    {
+      "id": "p_new_ethics",
+      "text": "Which claim about morality is closest?",
+      "options": [
+        {
+          "text": "Some moral truths hold independently of our opinions",
+          "next": "moral_realism"
+        },
+        {
+          "text": "There are no objective moral truths",
+          "next": "moral_nihilism"
+        },
+        {
+          "text": "Consequences determine whether actions are right",
+          "next": "consequentialism"
+        }
+      ]
+    },
+    {
+      "id": "moral_nihilism"
+    },
+    {
+      "id": "moral_realism"
+    },
+    {
+      "id": "social_constructivism"
+    },
+    {
+      "id": "phenomenology"
+    },
+    {
+      "id": "structuralism"
+    },
+    {
+      "id": "hegelianism"
+    },
+    {
+      "id": "nietzscheanism"
+    },
+    {
+      "id": "platonism"
+    },
+    {
+      "id": "aristotelianism"
+    },
+    {
+      "id": "personalism"
+    },
+    {
+      "id": "consequentialism"
     }
   ]
 }
