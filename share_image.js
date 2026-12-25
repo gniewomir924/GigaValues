@@ -205,10 +205,10 @@ const HVImage = (function () {
         const tx = x + plan.side * s;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = th.text;
+        ctx.fillStyle = '#f1f5ff';
         ctx.font = font(BOLD, plan.fName);
         lines.forEach(line => { ctx.fillText(line, tx, ty); ty += plan.fName * 1.15; });
-        ctx.fillStyle = th.dim;
+        ctx.fillStyle = '#b7c2e0';
         ctx.font = font(REGULAR, plan.fName);
         if (!guided) ctx.fillText(HV.signed(item.agree), tx, ty + plan.fName * 0.1);
     }
@@ -216,6 +216,7 @@ const HVImage = (function () {
     // Tries each number of columns and keeps the one that lets the text be biggest
     function drawBlocks(ctx, th, icons, blocks, region, columnOptions, gap) {
         if (!blocks.length) return;
+        ctx.globalAlpha = 1;
         const ratio = widestPiece(ctx, blocks);
         let plan = null;
         columnOptions.forEach(columns => {
@@ -226,7 +227,7 @@ const HVImage = (function () {
         plan.placed.forEach(p => {
             const x0 = region.x + p.col * (plan.colW + gap);
             const y0 = region.y + p.y;
-            ctx.fillStyle = th.text;
+            ctx.fillStyle = '#f1f5ff';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'alphabetic';
             const titleLines = wrapFixed(ctx, p.block.title, plan.colW, plan.fTitle, BOLD);
@@ -372,7 +373,7 @@ const HVImage = (function () {
         ctx.globalAlpha = 1;
         let ax = 0, ay = 0, as = 0;
         m.labels.forEach((l, i) => { const p = prob[l] || 0; ax += p * m.pos[i][0]; ay += p * m.pos[i][1]; as += p; });
-        const top = shown.slice(0, 3).map(r => r.label), placed = [];
+        const top = shown.slice(0, 3).map(r => r.label).filter(l => m.labels.includes(l)), placed = [];
         if (as > 0) {
             const cx = sx(ax / as), cy = sy(ay / as);
             ctx.strokeStyle = '#22e6ff'; ctx.globalAlpha = 0.45; ctx.lineWidth = 2; ctx.setLineDash([4, 6]);
@@ -426,7 +427,8 @@ const HVImage = (function () {
         try {
             if (kind === 'phone') {
                 const gap = 24, cw = (w - gap) / 2;
-                drawMapPanel(ctx, th, answers, ranked, x, y, cw, h);
+                ctx.save();
+                try { drawMapPanel(ctx, th, answers, ranked, x, y, cw, h); } catch (e) { console.error(e); } finally { ctx.restore(); }
                 drawFamilyPanel(ctx, th, answers, x + cw + gap, y, cw, h);
             } else {
                 const gap = 20, cw = (w - gap) / 2;
