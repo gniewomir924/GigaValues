@@ -2306,6 +2306,10 @@
         {
           "text": "Decisions should be made at the lowest competent level",
           "next": "subsidiarity"
+        },
+        {
+          "text": "Draw territorial boundaries around ecological regions, such as watersheds and ecosystems",
+          "next": "bioregionalism"
         }
       ]
     },
@@ -2326,6 +2330,9 @@
           "next": "panarchy"
         }
       ]
+    },
+    {
+      "id": "bioregionalism"
     }
   ],
   "social_change": [
