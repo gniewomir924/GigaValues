@@ -2476,8 +2476,8 @@
       "text": "What form should the fundamental break with the existing order take?",
       "options": [
         {
-          "text": "A broad revolution transforming or replacing the existing political and social system",
-          "next": "revolutionism"
+          "text": "A broad revolution transforming society",
+          "next": "sch_revolution_type"
         },
         {
           "text": "A prolonged irregular armed conflict challenging state authority",
@@ -2578,6 +2578,20 @@
     },
     {
       "id": "accelerationism"
+    },
+    {
+      "id": "sch_revolution_type",
+      "text": "What should the revolution primarily transform?",
+      "options": [
+        {
+          "text": "The political and social order, including its institutions and structures",
+          "next": "revolutionism"
+        },
+        {
+          "text": "Inherited cultural norms, values and ways of thinking",
+          "next": "cultural_revolution"
+        }
+      ]
     }
   ],
   "philosophy": [
