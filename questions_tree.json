@@ -804,7 +804,7 @@
       "options": [
         {
           "text": "Preserve established institutions and practices, and be wary of rapid change",
-          "next": "conservatism"
+          "next": "c_preserve"
         },
         {
           "text": "Keep conservative social principles while using reform to fix social problems",
@@ -966,6 +966,23 @@
           "next": "social_progressivism"
         }
       ]
+    },
+    {
+      "id": "c_preserve",
+      "text": "What kind of cultural preservation matters most?",
+      "options": [
+        {
+          "text": "Preserve established social institutions and customs",
+          "next": "conservatism"
+        },
+        {
+          "text": "Uphold classical artistic standards of harmony, proportion and disciplined form",
+          "next": "classicism"
+        }
+      ]
+    },
+    {
+      "id": "classicism"
     }
   ],
   "authority": [
