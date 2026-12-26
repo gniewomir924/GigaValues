@@ -1302,6 +1302,10 @@
         {
           "text": "Citizens make decisions directly or through participatory mechanisms",
           "next": "a_direct"
+        },
+        {
+          "text": "Distinct communities share power through negotiated representation and mutual safeguards",
+          "next": "consociationalism"
         }
       ]
     },
