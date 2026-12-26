@@ -976,13 +976,30 @@
           "next": "conservatism"
         },
         {
-          "text": "Uphold classical artistic standards of harmony, proportion and disciplined form",
-          "next": "classicism"
+          "text": "Prefer classical harmony and disciplined form, or romantic imagination and emotion",
+          "next": "c_aesthetic"
         }
       ]
     },
     {
       "id": "classicism"
+    },
+    {
+      "id": "c_aesthetic",
+      "text": "Which aesthetic ideal is closer?",
+      "options": [
+        {
+          "text": "Clarity, proportion and classical form",
+          "next": "classicism"
+        },
+        {
+          "text": "Emotion, imagination, nature and the sublime",
+          "next": "romanticism"
+        }
+      ]
+    },
+    {
+      "id": "romanticism"
     }
   ],
   "authority": [
