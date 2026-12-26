@@ -2444,12 +2444,16 @@
           "next": "electoralism"
         },
         {
-          "text": "Nonviolent public action, including protest, civil disobedience, boycotts and noncooperation",
+          "text": "Nonviolent public protest and noncooperation",
           "next": "civil_resistance"
         },
         {
           "text": "A coordinated withdrawal of labour across workplaces or sectors to demand political or systemic change",
           "next": "general_strike"
+        },
+        {
+          "text": "Deliberately breaking unjust laws in a nonviolent public protest",
+          "next": "civil_disobedience"
         }
       ]
     },
