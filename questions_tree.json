@@ -1738,6 +1738,10 @@
         {
           "text": "Maximizing state power through trade surpluses, protective tariffs and control of strategic resources",
           "next": "mercantilism"
+        },
+        {
+          "text": "Achieve economic self-sufficiency and reduce dependence on foreign supplies",
+          "next": "autarky"
         }
       ]
     },
@@ -1839,6 +1843,9 @@
           "next": "neo_colonialism"
         }
       ]
+    },
+    {
+      "id": "autarky"
     }
   ],
   "technology": [
