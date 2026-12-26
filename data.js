@@ -164,6 +164,7 @@ const resultsMapping = {
         "state_nationalism": "State Nationalism",
         "civic_nationalism": "Civic Nationalism",
         "cultural_nationalism": "Cultural Nationalism",
+        "linguistic_nationalism": "Linguistic Nationalism",
         "religious_nationalism": "Religious Nationalism",
         "ethnic_nationalism": "Ethnic Nationalism",
         "pan_nationalism": "Pan-Nationalism",
@@ -1850,6 +1851,7 @@ const descriptions = {
     "neocameralism": "A structure where the state functions as a high-performance joint-stock corporation, managed by a professional executive and owned by shareholders to ensure maximum administrative efficiency and social order.",
     "Cosmopolitanism": "The idea that all human beings are members of a single community, based on a shared morality that transcends national and local boundaries. Cosmopolitan outlooks value global citizenship, openness to other cultures and universal human rights, and look beyond national loyalties.",
     "civic_nationalism": "A form of nationalism based on shared political values and citizenship within a state, rather than shared ethnicity or race. The nation is a community of equal citizens who share a secular, constitutional order and a common civic identity, open to anyone who adopts its civic creed.",
+    "linguistic_nationalism": "A form of nationalism that treats a shared language as central to national identity and political unity. It promotes the preservation, development and public use of the national language, which may include official-language policies and standardization.",
     "cultural_nationalism": "A form of nationalism where the nation is defined by a shared culture, language, traditions and heritage, rather than ancestry or race. Preserving national culture and conservative customs, including in the face of immigration and foreign influence, is its central aim.",
     "ethnic_nationalism": "A form of nationalism wherein the nation is defined in terms of ethnicity, which always includes some element of shared descent or ancestry. The national community is a people of common blood and tribal ties, rooted in rural homeland and kinship.",
     "pan_nationalism": "A form of nationalism dedicated to the unification of disparate groups into a single nation based on shared cultural, linguistic, or ethnic ties across borders.",
@@ -2326,6 +2328,7 @@ const ideologyScores = {
 };;;;;
 
 const iconSources = {
+    "linguistic_nationalism": "ai",
     "moral_realism": "ai",
     "social_constructivism": "ai",
     "phenomenology": "ai",
