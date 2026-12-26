@@ -1501,7 +1501,7 @@
         },
         {
           "text": "Shared language, traditions and heritage",
-          "next": "cultural_nationalism"
+          "next": "n_language_culture"
         },
         {
           "text": "A shared religious tradition, or the nation's ancestral spirit and mythology",
@@ -1512,6 +1512,23 @@
           "next": "multiculturalism"
         }
       ]
+    },
+    {
+      "id": "n_language_culture",
+      "text": "What is the main basis of national identity?",
+      "options": [
+        {
+          "text": "A shared language, which should be preserved and promoted as the national language",
+          "next": "linguistic_nationalism"
+        },
+        {
+          "text": "A broader shared culture, traditions and heritage, not language alone",
+          "next": "cultural_nationalism"
+        }
+      ]
+    },
+    {
+      "id": "linguistic_nationalism"
     },
     {
       "id": "n_nation_more",
