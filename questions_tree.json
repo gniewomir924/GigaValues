@@ -2748,15 +2748,15 @@
     },
     {
       "id": "p_meaning",
-      "text": "How do you understand the meaning and purpose of human existence?",
+      "text": "How do you understand meaning and moral value?",
       "options": [
         {
           "text": "Individuals create meaning through their choices, freedom, responsibility and personal commitments",
           "next": "existentialism"
         },
         {
-          "text": "Existence has no inherent meaning, predetermined purpose or objectively established value",
-          "next": "nihilism"
+          "text": "There are no objective moral truths; actions are not inherently morally right or wrong",
+          "next": "moral_nihilism"
         },
         {
           "text": "People naturally seek meaning, but the universe offers no final answer; we should face this absurdity honestly and live fully anyway",
