@@ -581,7 +581,8 @@ const ideologyGroups = {
         "Solarpunk Anarchism",
         "Christian Anarchism",
         "Insurrectionary Anarchism",
-        "Catholic Workerism"
+        "Catholic Workerism",
+        "Guild Anarchism"
     ],
     "Centre-Anarchist": [
         "Mutualism",
@@ -1448,6 +1449,7 @@ const labelColors = {
     "Yarvinism": "#6d5000",
     "Landianism": "#4a3819",
     "Anarcho-Syndicalism": "#941313",
+    "Guild Anarchism": "#8c3434",
     "Platformism": "#7e3535",
     "Left-Agorism": "#632f2f",
     "Lys Noir": "#242424",
@@ -1504,6 +1506,7 @@ const labelColors = {
 };
 
 const descriptions = {
+    "Guild Anarchism": "A synthesis of Guild Socialism and Anarchism advocating a stateless, decentralized socialist society organized through autonomous, democratically self-governing workers' guilds. These guilds manage production and coordinate economic activity through voluntary federations, while local communities retain substantial self-government. It rejects both capitalist ownership and centralized state administration in favor of federated industrial democracy, voluntary association and worker self-management.",
     "consociationalism": "Power-sharing among distinct social, ethnic, religious or political communities through negotiated representation, mutual safeguards and shared government.",
     "civil_disobedience": "Deliberate, nonviolent violation of laws as a public act of protest against laws or policies considered unjust.",
     "cultural_revolution": "Radical transformation of inherited cultural norms, values and institutions as a means of fundamentally changing society, beyond political or economic restructuring.",
