@@ -875,6 +875,10 @@
         {
           "text": "A new path to modernity outside the existing mainstream",
           "next": "alternative_modernism"
+        },
+        {
+          "text": "Fuse selected archaic values and inherited cultural foundations with advanced science and a future-oriented social order",
+          "next": "archeofuturism"
         }
       ]
     },
@@ -1000,6 +1004,9 @@
     },
     {
       "id": "romanticism"
+    },
+    {
+      "id": "archeofuturism"
     }
   ],
   "authority": [
