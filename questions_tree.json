@@ -1725,6 +1725,10 @@
         {
           "text": "Work with other countries and peoples",
           "next": "f_coop"
+        },
+        {
+          "text": "Preserve independent decisions in diplomacy and defence while cooperating selectively with other countries",
+          "next": "strategic_autonomy"
         }
       ]
     },
@@ -1887,6 +1891,9 @@
     },
     {
       "id": "autarky"
+    },
+    {
+      "id": "strategic_autonomy"
     }
   ],
   "technology": [
