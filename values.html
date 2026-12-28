@@ -51,7 +51,11 @@
                 img.alt = resultsMapping[category][id];
 
                 const name = document.createElement('p');
-                setName(name, resultsMapping[category][id]);
+                const valueName = resultsMapping[category][id];
+                // Render the label directly so the All Values page still works if linebreak.js
+                // fails to load or its helper is unavailable in a browser cache.
+                name.textContent = valueName;
+                name.dataset.name = valueName;
                 name.className = 'result-text'; 
 
                 wrapper.appendChild(img);
