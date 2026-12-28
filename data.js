@@ -358,7 +358,7 @@ const ideologyGroups = {
         "National Radicalism",
         "Paetel's National Bolshevism",
         "Niekisch's National Bolshevism",
-        "Laufenberg–Wolffheim National Bolshevism",
+
         
         "Gay Techno-Fascism",
         "Polish National Socialism"
@@ -520,7 +520,8 @@ const ideologyGroups = {
         "Cyber-Communism",
         "De Leonism",
         "Marxism-Kemalism",
-        "National Communism"
+        "National Communism",
+        "Laufenberg–Wolffheim National Bolshevism"
     ],
     "Left-Libertarian": [
         "Communalism",
