@@ -191,6 +191,7 @@ const resultsMapping = {
         "Interventionism": "Interventionism",
         "Globalism": "Globalism",
         "armed_neutrality": "Armed Neutrality",
+        "strategic_autonomy": "Strategic Autonomy",
         "Internationalism": "Internationalism",
         "alter_globalism": "Alter-Globalism",
         "irredentism": "Irredentism",
@@ -1503,6 +1504,7 @@ const descriptions = {
     "romanticism": "A cultural orientation emphasizing imagination, emotion, individuality, nature and the sublime, often challenging the primacy of rational order and classical restraint.",
     "classicism": "A cultural and aesthetic orientation toward classical artistic forms, emphasizing harmony, proportion, clarity and disciplined composition, often drawing on Greco-Roman antiquity. It need not imply political conservatism.",
     "autarky": "The pursuit of national economic self-sufficiency by reducing dependence on foreign trade, supplies and markets, particularly for essential goods and strategic resources. Autarky may be partial or comprehensive and does not necessarily entail diplomatic isolation.",
+    "strategic_autonomy": "The capacity and preference of a state to make its own foreign-policy, diplomatic and defence decisions without being subordinated to, or excessively dependent on, another state or power bloc. It can coexist with trade, alliances and international cooperation; it is distinct from isolationism, autarky and non-interventionism."
     "bioregionalism": "The organization of political and administrative territories around ecological regions, such as watersheds, landforms and ecosystems, rather than primarily inherited political borders. Bioregionalism emphasizes local ecological knowledge and stewardship and often favors self-government within bioregions.",
     "state_nationalism": "Nationalism in which the state is the primary force that creates and unifies the nation through common institutions, political loyalty and public life. It differs from ethnic nationalism, which grounds nationhood in descent, and from civic nationalism, which emphasizes shared citizenship and political principles. State nationalism can coexist with either cultural or civic elements.",
     "cyberocracy": "A form of political organization in which governing authority is exercised substantially through digital information systems, data collection, computational models and networked infrastructures. Cyberocratic arrangements may rely on expert administrators, algorithmic decision-support or automated systems to gather information, coordinate policy and manage public institutions. Cyberocracy is not necessarily democratic or authoritarian: its defining feature is the central role of information technology in the exercise of political power, while questions of accountability, transparency, participation and control remain separate issues.",
