@@ -1988,6 +1988,10 @@
         {
           "text": "An economy led by services, electronics and communication technologies",
           "next": "post_industrialism"
+        },
+        {
+          "text": "Replace human labor with automated machinery and systems as a central priority of technological development",
+          "next": "automationism"
         }
       ]
     },
@@ -2088,6 +2092,9 @@
     },
     {
       "id": "degrowth"
+    },
+    {
+      "id": "automationism"
     }
   ],
   "social_control": [
