@@ -454,8 +454,7 @@ const ideologyGroups = {
         "Left-Social Democracy",
         "Social-Helveticism",
         "Left Kemalism",
-        "Longism"
-        "Limonov's National Bolshevism",
+        "Longism",
     ],
     "Liberal": [
         "Classical Liberalism",
@@ -497,7 +496,8 @@ const ideologyGroups = {
         "Left-State Liberalism",
         "American Technocracy",
         "Fabian Socialism",
-        "Ujamaa"
+        "Ujamaa",
+        "Limonov's National Bolshevism"
     
     ],
     "Marxist": [
