@@ -2885,6 +2885,10 @@
         {
           "text": "Live in harmony with the natural way of things through simplicity, spontaneity and non-forcing action",
           "next": "taoism"
+        },
+        {
+          "text": "Technology should be understood through the distinct cosmologies and cultural traditions that shape it",
+          "next": "cosmotechnics"
         }
       ]
     },
@@ -2984,6 +2988,9 @@
     },
     {
       "id": "existential_nihilism"
+    },
+    {
+      "id": "cosmotechnics"
     }
   ]
 }
