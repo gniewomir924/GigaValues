@@ -116,6 +116,7 @@ const resultsMapping = {
         "secularism": "Secularism",
         "abortionism": "Abortionism",
         "classicism": "Classicism",
+        "archeofuturism": "Archeofuturism",
         "romanticism": "Romanticism"
     },
     "authority": {
@@ -1510,6 +1511,7 @@ const descriptions = {
     "consociationalism": "Power-sharing among distinct social, ethnic, religious or political communities through negotiated representation, mutual safeguards and shared government.",
     "civil_disobedience": "Deliberate, nonviolent violation of laws as a public act of protest against laws or policies considered unjust.",
     "cultural_revolution": "Radical transformation of inherited cultural norms, values and institutions as a means of fundamentally changing society, beyond political or economic restructuring.",
+    "archeofuturism": "A cultural and civilizational outlook that approaches the future through selected archaic and ancestral principles rather than nostalgia for a past era. It seeks to combine inherited cultural foundations and non-modern social values with advanced science and technology, rejecting both conventional modernity and simple restorationism.",
     "romanticism": "A cultural orientation emphasizing imagination, emotion, individuality, nature and the sublime, often challenging the primacy of rational order and classical restraint.",
     "classicism": "A cultural and aesthetic orientation toward classical artistic forms, emphasizing harmony, proportion, clarity and disciplined composition, often drawing on Greco-Roman antiquity. It need not imply political conservatism.",
     "autarky": "The pursuit of national economic self-sufficiency by reducing dependence on foreign trade, supplies and markets, particularly for essential goods and strategic resources. Autarky may be partial or comprehensive and does not necessarily entail diplomatic isolation.",
