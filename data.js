@@ -363,8 +363,7 @@ const ideologyGroups = {
         "Niekisch's National Bolshevism",
 
         
-        "Gay Techno-Fascism",
-        "Polish National Socialism"
+        "Gay Techno-Fascism"
     ],
     "Reactionary": [
         "Volkism",
@@ -458,6 +457,7 @@ const ideologyGroups = {
         "Social-Helveticism",
         "Left Kemalism",
         "Longism",
+        "Polish National Socialism",
     ],
     "Liberal": [
         "Classical Liberalism",
