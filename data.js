@@ -359,7 +359,7 @@ const ideologyGroups = {
         "Paetel's National Bolshevism",
         "Niekisch's National Bolshevism",
         "Laufenberg–Wolffheim National Bolshevism",
-        "Limonov's National Bolshevism",
+        
         "Gay Techno-Fascism",
         "Polish National Socialism"
     ],
@@ -455,6 +455,7 @@ const ideologyGroups = {
         "Social-Helveticism",
         "Left Kemalism",
         "Longism"
+        "Limonov's National Bolshevism",
     ],
     "Liberal": [
         "Classical Liberalism",
