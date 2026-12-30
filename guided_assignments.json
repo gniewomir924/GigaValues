@@ -456,19 +456,6 @@
       "resource_management": "circulus",
       "philosophy": "monism"
     },
-    "Nazi-Maoism": {
-      "economics": "agrarian_socialism",
-      "technology": "instrumentalism",
-      "culture": "reactionary_modernism",
-      "social_control": "totalism",
-      "social_change": "revolutionism",
-      "authority": "autocracy",
-      "foreign": "alter_globalism",
-      "nation": "racial_nationalism",
-      "territorial_organization": "centralism",
-      "resource_management": "circulus",
-      "philosophy": "monism"
-    },
     "Savinkovism": {
       "economics": "corporatism",
       "technology": "industrialism",
@@ -3601,6 +3588,19 @@
       "territorial_organization": "federalism",
       "resource_management": "collective_distribution",
       "philosophy": "pluralism"
+    },
+    "Fredism": {
+      "economics": "agrarian_socialism",
+      "technology": "instrumentalism",
+      "culture": "reactionary_modernism",
+      "social_control": "totalism",
+      "social_change": "revolutionism",
+      "authority": "autocracy",
+      "foreign": "alter_globalism",
+      "nation": "racial_nationalism",
+      "territorial_organization": "centralism",
+      "resource_management": "circulus",
+      "philosophy": "monism"
     }
   }
 }
