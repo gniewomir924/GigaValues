@@ -465,29 +465,24 @@ const HV = (function () {
         );
     }
 
-    // Match: how well one ideology fits your answers, 0 to 1. For every value you answered, your agreement is
-    // compared with the ideology's stance (its guessed stance, halved, when it does not list the value), and the
-    // comparisons are averaged, weighting strong answers more. Opposing what it holds counts against it, so it
-    // reads like "how much of you does this ideology cover" and is not spread over hundreds of ideologies
-    // the way the probability is.
+    // Compatibility: the percentage of the selected values that align with an ideology's recorded positions.
+    // Each selected value contributes equally. A full agreement with a +1 stance (or disagreement with -1)
+    // contributes 100%; the opposite contributes 0%; a neutral answer or an unrecorded stance contributes 50%.
+    // Unrecorded positions are treated as unknown, not guessed or counted as agreement/disagreement.
+    // The result is a direct arithmetic average, with no nonlinear inflation or normalization across ideologies.
     function matchOf(answers, label) {
         const stances = stancesOf[label] || {};
-        const j = model.labels.indexOf(label);
-        let sum = 0, weight = 0;
+        let sum = 0, count = 0;
         Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
             const a = Number(item.agree);
-            const i = model.values.indexOf(item.value);
-            if (!Number.isFinite(a) || i < 0) return;
-            let s = stances[item.value];
-            if (s === undefined) s = j >= 0 ? 0.5 * (model.plus[j][i] - model.minus[j][i]) : 0;
-            const w = Math.abs(a);
-            if (w === 0) return; // Neutral answers provide no evidence and must not dilute the match.
-            sum += w * a * s;
-            weight += w;
+            if (!Number.isFinite(a) || !categoryOf[item.value]) return;
+            const agreement = Math.max(-1, Math.min(1, a));
+            const stance = stances[item.value] === undefined ? 0 : stances[item.value];
+            const compatibility = (1 + agreement * stance) / 2;
+            sum += compatibility;
+            count++;
         }));
-        // an ideology never holds every value at 1.0, so the raw average is lifted a little: 0.6 reads as about 0.74
-        const fit = weight > 0 ? Math.max(0, Math.min(1, sum / weight)) : 0;
-        return 1 - Math.pow(1 - fit, 1.5);
+        return count ? sum / count : 0.5;
     }
     function matchPercent(item) {
         const raw = Number(item && item.match !== undefined ? item.match : item);
@@ -564,12 +559,11 @@ const HV = (function () {
         return result.sort((x, y) => y.probability - x.probability).slice(0, count || 10);
     }
 
-    // The best ideologies other than excludeLabel; each must have at least one of your values
+    // The closest ideologies are ordered by their direct compatibility score. Do not discard
+    // ideologies merely because their compatible answers involve opposing a value they also oppose,
+    // and do not cap their percentages to force a descending sequence.
     function closestIdeologies(answers, excludeLabel, count) {
-        let ceiling = 1;
         return rankIdeologies(answers)
-            .filter(item => item.identicalCount > 0)
-            .map(item => { ceiling = item.match = Math.min(ceiling, item.match); return item; })   // the list is ordered by likelihood, so no ideology shows a higher match than one above it
             .filter(item => item.label !== excludeLabel)
             .slice(0, count);
     }
