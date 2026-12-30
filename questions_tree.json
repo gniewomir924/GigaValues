@@ -2764,6 +2764,14 @@
         {
           "text": "Moral principles should be justifiable to everyone affected by them, and no one should be subject to rules they could reasonably reject",
           "next": "contractualism"
+        },
+        {
+          "text": "The moral worth of an action depends primarily on its consequences",
+          "next": "consequentialism"
+        },
+        {
+          "text": "Whether moral claims can be objectively true or are grounded in human practices",
+          "next": "p_metaethics"
         }
       ]
     },
@@ -2903,6 +2911,14 @@
         {
           "text": "Technology should be understood through the distinct cosmologies and cultural traditions that shape it",
           "next": "cosmotechnics"
+        },
+        {
+          "text": "Critique inherited values and emphasize self-overcoming and the creation of values",
+          "next": "nietzscheanism"
+        },
+        {
+          "text": "Explore classical and personalist accounts of reality, form and human existence",
+          "next": "p_classical"
         }
       ]
     },
@@ -2945,6 +2961,14 @@
         {
           "text": "Question how language, power and social structures shape knowledge",
           "next": "post_structuralism"
+        },
+        {
+          "text": "Describe the structures of lived experience and consciousness",
+          "next": "phenomenology"
+        },
+        {
+          "text": "Understand phenomena through the underlying systems and relations that organize them",
+          "next": "structuralism"
         }
       ]
     },
@@ -2977,6 +3001,10 @@
         {
           "text": "Thought, being and reality form an interconnected rational whole",
           "next": "absolute_idealism"
+        },
+        {
+          "text": "Thought and reality develop dialectically through contradiction and historical mediation",
+          "next": "hegelianism"
         }
       ]
     },
@@ -3005,6 +3033,76 @@
     },
     {
       "id": "cosmotechnics"
+    },
+    {
+      "id": "p_metaethics",
+      "text": "What is the basis or status of moral claims?",
+      "options": [
+        {
+          "text": "Moral claims can be objectively true or false, independently of individual or cultural approval",
+          "next": "moral_realism"
+        },
+        {
+          "text": "Moral values and norms are formed through social practices and shared human interpretations",
+          "next": "social_constructivism"
+        },
+        {
+          "text": "There are no objectively binding moral truths or universal obligations",
+          "next": "moral_nihilism"
+        },
+        {
+          "text": "Moral truth or justification depends on context, perspectives or frameworks",
+          "next": "relativism"
+        }
+      ]
+    },
+    {
+      "id": "p_classical",
+      "text": "Which philosophical tradition is closest to your understanding?",
+      "options": [
+        {
+          "text": "A realm of enduring Forms provides the foundation for knowledge and reality",
+          "next": "platonism"
+        },
+        {
+          "text": "Form, matter, causation and purpose are central to understanding beings",
+          "next": "aristotelianism"
+        },
+        {
+          "text": "The person, personal dignity and relationships are fundamental to philosophy",
+          "next": "personalism"
+        }
+      ]
+    },
+    {
+      "id": "moral_realism"
+    },
+    {
+      "id": "social_constructivism"
+    },
+    {
+      "id": "phenomenology"
+    },
+    {
+      "id": "structuralism"
+    },
+    {
+      "id": "hegelianism"
+    },
+    {
+      "id": "nietzscheanism"
+    },
+    {
+      "id": "platonism"
+    },
+    {
+      "id": "aristotelianism"
+    },
+    {
+      "id": "personalism"
+    },
+    {
+      "id": "consequentialism"
     }
   ]
 }
