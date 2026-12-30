@@ -2732,8 +2732,8 @@
       "text": "What should fundamentally determine whether an action is morally right?",
       "options": [
         {
-          "text": "The consequences of an action, particularly how much overall well-being or suffering it produces",
-          "next": "utilitarianism"
+          "text": "The consequences of actions are central to moral evaluation",
+          "next": "p_consequential"
         },
         {
           "text": "Moral duties, principles and obligations that should be respected regardless of their consequences",
@@ -2764,10 +2764,6 @@
         {
           "text": "Moral principles should be justifiable to everyone affected by them, and no one should be subject to rules they could reasonably reject",
           "next": "contractualism"
-        },
-        {
-          "text": "The moral worth of an action depends primarily on its consequences",
-          "next": "consequentialism"
         },
         {
           "text": "Whether moral claims can be objectively true or are grounded in human practices",
@@ -2879,8 +2875,8 @@
       "text": "Which broader philosophical position is closest to your view?",
       "options": [
         {
-          "text": "Human societies are shaped by competition and struggle",
-          "next": "social_darwinism"
+          "text": "The role of struggle, critique and the transformation of values",
+          "next": "p_struggle"
         },
         {
           "text": "Good character and moral excellence are central",
@@ -2911,10 +2907,6 @@
         {
           "text": "Technology should be understood through the distinct cosmologies and cultural traditions that shape it",
           "next": "cosmotechnics"
-        },
-        {
-          "text": "Critique inherited values and emphasize self-overcoming and the creation of values",
-          "next": "nietzscheanism"
         },
         {
           "text": "Explore classical and personalist accounts of reality, form and human existence",
@@ -3103,6 +3095,34 @@
     },
     {
       "id": "consequentialism"
+    },
+    {
+      "id": "p_consequential",
+      "text": "Which consequence-based ethical approach is closest to your view?",
+      "options": [
+        {
+          "text": "Maximize overall well-being and reduce suffering",
+          "next": "utilitarianism"
+        },
+        {
+          "text": "Evaluate actions through their consequences without committing to utilitarian aggregation",
+          "next": "consequentialism"
+        }
+      ]
+    },
+    {
+      "id": "p_struggle",
+      "text": "Which account of struggle and value is closest to your view?",
+      "options": [
+        {
+          "text": "Human societies are shaped by competition and struggle",
+          "next": "social_darwinism"
+        },
+        {
+          "text": "Critique inherited values and emphasize self-overcoming and the creation of values",
+          "next": "nietzscheanism"
+        }
+      ]
     }
   ]
 }
