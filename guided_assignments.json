@@ -2926,19 +2926,6 @@
       "resource_management": "negative_income_taxation",
       "philosophy": "social_darwinism"
     },
-    "Anarcho-Syndicalism": {
-      "economics": "syndicalism",
-      "technology": "industrialism",
-      "culture": "social_progressivism",
-      "social_control": "civil_libertarianism",
-      "social_change": "general_strike",
-      "authority": "anarchism",
-      "foreign": "Internationalism",
-      "nation": "individualism",
-      "territorial_organization": "confederalism",
-      "resource_management": "circulus",
-      "philosophy": "existentialism"
-    },
     "Platformism": {
       "economics": "communization",
       "technology": "industrialism",
@@ -3575,6 +3562,45 @@
       "territorial_organization": "hypercentralism",
       "resource_management": "regressive_taxation",
       "philosophy": "social_darwinism"
+    },
+    "Rockerian Anarcho-Syndicalism": {
+      "economics": "syndicalism",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "general_strike",
+      "authority": "anarchism",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "federalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "rationalism"
+    },
+    "Durrutismo": {
+      "economics": "communization",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "insurrectionism",
+      "authority": "anarchism",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "confederalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "materialism"
+    },
+    "Borghismo": {
+      "economics": "syndicalism",
+      "technology": "industrialism",
+      "culture": "social_progressivism",
+      "social_control": "civil_libertarianism",
+      "social_change": "general_strike",
+      "authority": "anarchism",
+      "foreign": "Internationalism",
+      "nation": "Cosmopolitanism",
+      "territorial_organization": "federalism",
+      "resource_management": "collective_distribution",
+      "philosophy": "pluralism"
     }
   }
 }
