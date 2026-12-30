@@ -2666,6 +2666,10 @@
         {
           "text": "How human nature, value and social order should be understood",
           "next": "p_other"
+        },
+        {
+          "text": "Whether philosophy should move beyond human-centered assumptions and explain people through impersonal structures, systems or nonhuman forces",
+          "next": "anti_humanism"
         }
       ]
     },
@@ -3123,6 +3127,9 @@
           "next": "nietzscheanism"
         }
       ]
+    },
+    {
+      "id": "anti_humanism"
     }
   ]
 }
