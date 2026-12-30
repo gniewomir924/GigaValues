@@ -21,10 +21,10 @@
 // tau and epsilon (BAYES below) instead of picking one. The ideologies are ranked by that average likelihood,
 // from the best to the worst. Adding an ideology or a value to data.js is enough: the guesses are worked out from
 // the definitions and the table every time the page loads, so there is nothing to train.
-// The number shown is each ideology's probability: its likelihood divided by the sum over all ideologies, with equal chances
-// to start with. It is relative to the other ideologies: answers that fit none of them still give the best one a share.
-// Ties go to the ideology with more values you picked that it holds, then with more values listed, then to the
-// order in data.js. closestIdeologies keeps only ideologies that hold at least one value you picked.
+// The main result percentage is direct compatibility: the arithmetic mean of (1 + your answer * ideology stance) / 2
+// across every selected value. A known full match is 100%, a direct contradiction is 0%, and a neutral or
+// unrecorded position contributes 50%. This is not normalized across ideologies. Bayesian probabilities remain
+// available internally for group-level summaries, but they do not determine the displayed compatibility percentage.
 
 const HV = (function () {
     const categoryOf = {};
