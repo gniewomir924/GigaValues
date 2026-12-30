@@ -1261,7 +1261,7 @@ const labelColors = {
     "Tridemism": "#002b80",
     "Nationalist Kemalism": "#5c2020",
     "National Collectivism": "#421212",
-    "Fredaism": "A revolutionary and anti-system doctrine developed by Franco Freda and articulated in La disintegrazione del sistema (1969). Freda described himself as a “reactionary nihilist” and rejected the conventional label of fascist. The doctrine attacks the capitalist-bourgeois order and liberal democracy, proposing instead a hierarchical People’s State grounded in spiritual, Platonic and traditional principles. Its distinctive strategic proposal is a united revolutionary front bringing together anti-system forces from the radical right and radical left against the existing bourgeois order. Freda’s thought also engaged with aspects of Maoist China, without amounting to conventional Maoism or Marxism. Freda's wider writings also developed what he called “morphological racism”: a racial and ethnic worldview that treated human groups as distinct spiritual and cultural forms, each assigned a differentiated place within an ordered whole. This later material should be distinguished from the specific programme set out in the 1969 book.|racial_nationalism:1|pan_nationalism:0.85|cultural_nationalism:0.15|linguistic_nationalism:0",
+    "Fredaism": "#4B263A",
     "Savinkovism": "#5c3317",
     "Mosleyism": "#1a1a36",
     "Revolutionary Nationalism": "#59202c",
