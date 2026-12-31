@@ -648,7 +648,7 @@ const labelMapping = {
     "corporatism|religious_traditionalism|religious_authoritarianism|cultural_nationalism|disciplinarianism|centralism": "Brazilian Integralism",
     "corporatism|reactionary_modernism|ethical_statism|romantic_nationalism|Imperialism|industrialism|totalism|centralism": "Italian Fascism",
     "feudalism|perennial_traditionalism|aristocracy|civilizationism|Imperialism|techno_fatalism|disciplinarianism": "Evolianism",
-    "corporatism|alternative_modernism|technocracy|romantic_nationalism|Imperialism|prometheanism": "Futurism",
+    "laissez_faire|industrialism|futurism|pan_nationalism|Imperialism|accelerationism": "Futurism",
     "dirigisme|reactionary_modernism|ethical_statism|pan_nationalism|Imperialism|industrialism|totalism|hypercentralism": "National-Socialism",
     "state_capitalism|reactionary_modernism|ethical_statism|pan_nationalism|Imperialism|industrialism|totalism|hypercentralism": "National-Socialism",
     "corporatism|reactionary_modernism|ethical_statism|racial_nationalism|totalism|hypercentralism": "Neo-Nazism",
