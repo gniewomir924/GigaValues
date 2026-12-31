@@ -466,11 +466,11 @@ const HV = (function () {
     }
 
     // Compatibility: the weighted percentage of selected values that align with an ideology's recorded positions.
-    // Economics has 2x weight; every other category has 1x weight. A full agreement with a +1 stance
+    // Economics has 1.75x weight; every other category has 1x weight. A full agreement with a +1 stance
     // (or disagreement with -1) contributes 100%; the opposite contributes 0%; neutral or unrecorded = 50%.
     // Unrecorded positions are unknown, not guessed or counted as agreement/disagreement.
     function categoryWeight(category) {
-        return category === 'economics' ? 2 : 1;
+        return category === 'economics' ? 1.75 : 1;
     }
     function matchOf(answers, label) {
         const stances = stancesOf[label] || {};
