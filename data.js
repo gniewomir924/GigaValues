@@ -1231,6 +1231,7 @@ const labelColors = {
     "Clerical Fascism": "#58542c",
     "Brazilian Integralism": "#253f50",
     "Italian Fascism": "#663718",
+    "Futurism": "#D4A017",
     "Peronism": "#23506e",
     "Ba'athism": "#1e4d2b",
     "Sansepolcrismo": "#59331e",
