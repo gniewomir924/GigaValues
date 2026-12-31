@@ -465,24 +465,27 @@ const HV = (function () {
         );
     }
 
-    // Compatibility: the percentage of the selected values that align with an ideology's recorded positions.
-    // Each selected value contributes equally. A full agreement with a +1 stance (or disagreement with -1)
-    // contributes 100%; the opposite contributes 0%; a neutral answer or an unrecorded stance contributes 50%.
-    // Unrecorded positions are treated as unknown, not guessed or counted as agreement/disagreement.
-    // The result is a direct arithmetic average, with no nonlinear inflation or normalization across ideologies.
+    // Compatibility: the weighted percentage of selected values that align with an ideology's recorded positions.
+    // Economics has 2x weight; every other category has 1x weight. A full agreement with a +1 stance
+    // (or disagreement with -1) contributes 100%; the opposite contributes 0%; neutral or unrecorded = 50%.
+    // Unrecorded positions are unknown, not guessed or counted as agreement/disagreement.
+    function categoryWeight(category) {
+        return category === 'economics' ? 2 : 1;
+    }
     function matchOf(answers, label) {
         const stances = stancesOf[label] || {};
-        let sum = 0, count = 0;
+        let sum = 0, totalWeight = 0;
         Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
             const a = Number(item.agree);
             if (!Number.isFinite(a) || !categoryOf[item.value]) return;
             const agreement = Math.max(-1, Math.min(1, a));
             const stance = stances[item.value] === undefined ? 0 : stances[item.value];
             const compatibility = (1 + agreement * stance) / 2;
-            sum += compatibility;
-            count++;
+            const weight = categoryWeight(categoryOf[item.value]);
+            sum += compatibility * weight;
+            totalWeight += weight;
         }));
-        return count ? sum / count : 0.5;
+        return totalWeight ? sum / totalWeight : 0.5;
     }
     function matchPercent(item) {
         const raw = Number(item && item.match !== undefined ? item.match : item);
@@ -513,12 +516,17 @@ const HV = (function () {
             const profile = profiles[label] || {};
             const stances = stancesOf[label] || {};
             const j = model.labels.indexOf(label);
-            let exactMatches = 0, similarity = 0;
+            let exactMatches = 0, similarity = 0, weightedScore = 0, totalWeight = 0;
             chosen.forEach(answer => {
+                const weight = categoryWeight(answer.category);
+                totalWeight += weight;
                 if (Object.prototype.hasOwnProperty.call(profile, answer.category)) {
                     const raw = profile[answer.category];
                     const allowed = Array.isArray(raw) ? raw : [raw];
-                    if (allowed.includes(answer.value) && answer.agree > 0) exactMatches++;
+                    if (allowed.includes(answer.value) && answer.agree > 0) {
+                        exactMatches++;
+                        weightedScore += weight;
+                    }
                     // Explicit assignments are authoritative: a different selected value is not a match.
                     return;
                 }
@@ -528,11 +536,13 @@ const HV = (function () {
                 if (i === undefined) return;
                 let stance = stances[answer.value];
                 if (stance === undefined) stance = j >= 0 ? 0.5 * (model.plus[j][i] - model.minus[j][i]) : 0;
-                similarity += Math.max(0, Math.min(1, (1 + answer.agree * stance) / 2));
+                const contribution = Math.max(0, Math.min(1, (1 + answer.agree * stance) / 2));
+                similarity += contribution;
+                weightedScore += contribution * weight;
             });
             const unspecified = chosen.filter(answer => !Object.prototype.hasOwnProperty.call(profile, answer.category)).length;
             const total = chosen.length;
-            const score = total ? (exactMatches + similarity) / total : 0;
+            const score = totalWeight ? weightedScore / totalWeight : 0;
             return {
                 label, matched: exactMatches, clash: total - exactMatches,
                 evaluated: total, total, score,
