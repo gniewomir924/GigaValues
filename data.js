@@ -1376,7 +1376,7 @@ const labelColors = {
     "Liberal Imperialism": "#2a5f78",
     "Liberal Meritocracy": "#2b82a3",
     "Christian Socialism": "#8B0000",
-    "Paetel's National Bolshevism": "#8B0000",
+    "Paetel's National Bolshevism": "producerism:0.9|laissez_faire:-1|state_socialism:1|dirigisme:0.95|neo_corporatism:-0.85|corporatism:-0.95|state_corporatism:-0.9|mutualism:-0.5|market_socialism:-0.6|free_socialism:-0.75|communization:-0.45|agrarian_socialism:0.85|feudalism:-0.9|scientific_socialism:0.35|protectionism:0.7|collective_distribution:0.8|civil_liberalism:-0.85|ethical_statism:0.35|absolute:-0.9|autocracy:-0.6|anarchism:-0.9|partocracy:-1|representative_democracy:-0.85|councilism:1|communalism:0.8|meritocracy:0.8|productive_democracy:1|organic_statism:0.9|cosmopolitanism:-0.85|cultural_nationalism:1|ethnic_nationalism:1|racial_nationalism:-0.64|communitarianism:1|romantic_nationalism:0.8|multiculturalism:-0.5|state_nationalism:0.8|linguistic_nationalism:0.6|realpolitik:0.55|imperialism:-0.7|globalism:-0.65|internationalism:-0.55|irredentism:0.9|pacifism:-0.85|reactionaryism:-0.85|reformism:-0.85|revolutionism:1|insurrectionism:0.6|electoralism:-0.75|federalism:0.45|hypercentralism:-0.5|subsidiarity:0.7|agrarianism:0.55|industrialism:0.65|materialism:-0.85|idealism:0.9",
     "Niekisch's National Bolshevism": "#4b1826",
     "Laufenberg–Wolffheim National Bolshevism": "#6b2525",
     "Limonov's National Bolshevism": "#9b2638",
