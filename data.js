@@ -1253,6 +1253,7 @@ const labelColors = {
     "Cosmist Vanguardism": "#36214f",
     "Duginism": "#3d1833",
     "Fiumanism": "#542238",
+    "Futurism": "#00008B",
     "Pekerism": "#583939",
     "Ethnonationalist Kemalism": "#5e3838",
     "Eneasism": "#1e4638",
