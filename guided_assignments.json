@@ -67,17 +67,17 @@
       "philosophy": "idealism"
     },
     "Futurism": {
-      "economics": "laissez_faire",
+      "economics": "producerism",
       "technology": "industrialism",
       "culture": "futurism",
       "social_control": "civil_libertarianism",
-      "social_change": "revolutionism",
+      "social_change": "reformism",
       "authority": "technocracy",
-      "foreign": "Imperialism",
-      "nation": "romantic_nationalism",
-      "territorial_organization": "centralism",
-      "resource_management": "producerism",
-      "philosophy": "materialism"
+      "foreign": "strategic_autonomy",
+      "nation": "state_nationalism",
+      "territorial_organization": "municipalism",
+      "resource_management": "Progressive_Taxation",
+      "philosophy": "pragmatism"
     },
     "National-Socialism": {
       "economics": "dirigisme",
